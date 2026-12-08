@@ -26,7 +26,7 @@ jobs:
       - name: Baixar o site
         uses: actions/checkout@v4
         with:
-          # com GH_PAT o envio dispara a publicação do GitHub Pages
+          # o Cloudflare publica sozinho a cada envio para o main
           token: ${{ secrets.GH_PAT || github.token }}
 
       - name: Preparar o Python

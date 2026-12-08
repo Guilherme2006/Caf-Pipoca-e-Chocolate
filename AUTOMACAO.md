@@ -6,7 +6,7 @@ Todo dia às **20h17** (horário de Brasília), um robô do GitHub:
 2. transforma em página do site cada post que é **resenha**, **leitura atual/sinopse** ou **recebido**;
 3. baixa a foto do post para usar no card;
 4. atualiza o número de seguidores e de posts;
-5. publica o site atualizado no GitHub Pages.
+5. envia para o GitHub, e o Cloudflare publica o site atualizado (veja CLOUDFLARE.md).
 
 Posts de unhas, bastidores, memes etc. são ignorados automaticamente.
 
@@ -27,7 +27,7 @@ Posts de unhas, bastidores, memes etc. são ignorados automaticamente.
 
 > ⚠️ Essa chave é como uma senha: não cole em lugar nenhum além do GitHub.
 
-### 2. Criar a chave do GitHub (para publicar e renovar sozinho)
+### 2. Criar a chave do GitHub (para o robô renovar a chave do Instagram sozinho)
 
 1. Abra <https://github.com/settings/personal-access-tokens/new>.
 2. Nome: `robo-cafe-pipoca` · Validade: a maior possível.
