@@ -3,69 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resenha do Livro - Título do Livro</title>
+    <title>O Poderoso Chefão | Resenha | Café Pipoca &amp; Chocolate</title>
+    <meta name="description" content="Resenha de O Poderoso Chefão, de Mario Puzo no Café Pipoca &amp; Chocolate.">
+    <meta name="theme-color" content="#341f1f">
+    <meta property="og:title" content="O Poderoso Chefão | Resenha | Café Pipoca &amp; Chocolate">
+    <meta property="og:description" content="Resenha de O Poderoso Chefão, de Mario Puzo no Café Pipoca &amp; Chocolate.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="./images/logo.png.svg" alt="Logo do site">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <div class="container">
+            <a href="./index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
+                <span class="logo-text">Café Pipoca &amp; Chocolate</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./resenhas.html" aria-current="page">Resenhas</a></li>
+                    <li><a href="./sobre.html">Sobre</a></li>
+                    <li><a href="./sobre.html#parcerias">Parcerias</a></li>
+                    <li><a href="./contato.html" class="nav-cta">Fale comigo</a></li>
+                </ul>
+            </nav>
         </div>
-        <nav>
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./resenhas.html">Resenhas</a></li>
-                <li><a href="./contato.html">Contato</a></li>
-            </ul>
-        </nav>
     </header>
 
-    <main>
-        <section class="resenha-livro">
-            <div class="book-container">
-                <div class="book-image">
-                    <img src="./images/capadolivro5.jpg" alt="O Poderoso Chefão">
-                    <h3>O Poderoso Chefão</h3>
-                </div>
-                <div class="book-details">
-                    <p><strong>Autor:</strong> Mario Puzo</p>
-                    <p><strong>Editora:</strong> Record</p>
-                    <p><strong>Gênero:</strong> Policial</p>
-                    <p><strong>Páginas:</strong> 464</p>
-                    <p><strong>Data de Publicação:</strong> 1969</p>
+    <main id="conteudo">
+        <section class="resenha-topo">
+            <div class="container">
+                <a class="voltar" href="./resenhas.html">← Todas as resenhas</a>
+                <div class="resenha-cabeca">
+                    <img class="capa" src="./images/capadolivro5.jpg" alt="Capa de O Poderoso Chefão">
+                    <div>
+                        <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><a class="etiqueta" href="./resenhas.html?cat=classicos" style="text-decoration:none">Clássicos</a><a class="etiqueta" href="./resenhas.html?cat=suspense" style="text-decoration:none">Suspense</a></div>
+                        <h1>O Poderoso Chefão</h1>
+                        <p class="por">por <strong>Mario Puzo</strong></p><span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <div class="resenha-corpo">
+            <article class="papel">
+                <blockquote>“Se a vida lhe negar um sonho, seja forte o suficiente para lhe negar uma lágrima.”</blockquote>
+                <p>Este livro é um mergulho no mundo da máfia ítalo-americana, concentrando-se na família Corleone e seu líder, Don Vito Corleone</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>O enredo gira em torno de como a família Corleone opera nos bastidores do crime organizado, lidando com disputas internas, rivais e a política dos anos 1940 e 1950. Explora temas como lealdade, vingança, poder e corrupção, retratando o lado humano dos personagens, mesmo aqueles envolvidos em atos de brutalidade</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>Don Vito é um homem de princípios rígidos, com um código de honra, que se vê obrigado a fazer escolhas complexas em prol de sua família e seu legado. Temido e respeitado, é hábil na resolução de problemas de forma “extra-judicial”, preferindo sempre a diplomacia à violência</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>O autor habilmente apresenta os dilemas morais enfrentados pelos personagens enquanto eles tomam decisões difíceis para proteger seus interesses e sua reputação. Criou personagens complexos, como Michael Corleone, o filho mais novo de Don Vito, que vai de alguém que tenta se afastar dos negócios da família a um líder implacável.</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>A narrativa é densa e repleta de detalhes, se aprofundando nos pensamentos e motivações dos personagens principais e secundários. Os diálogos são afiados e cheios de significados, contribuindo para a atmosfera intensa da história, oferecendo uma visão íntima do funcionamento da máfia, suas regras e códigos.</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>A obra é tanto um estudo sobre o poder e suas consequências, quanto um drama familiar, com conflitos emocionais profundos e dilemas éticos que ressoam com os leitores, que mergulha no coração sombrio da máfia e na complexidade das relações humanas, dentro e fora da lei</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>Em 1972 o livro ganhou uma adaptação cinematográfica, que viria a ser uma trilogia, dirigida pelo aclamado Francis Ford Coppola, reforçando o status de culto da obra, tornando-a ainda mais icônica</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>O primeiro filme da trilogia é considerado por muitos como uma obra-prima cinematográfica. Acompanhando a maior parte dos acontecimentos do livro. A narrativa gira em torno de Don Vito Corleone, o patriarca da família, que tenta equilibrar a gestão de seus negócios ilícitos com a proteção de seus entes queridos. A história também foca em Michael Corleone, o filho mais novo de Vito, que inicialmente quer se distanciar do império criminoso da família, mas é inevitavelmente atraído para ele.</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>Já o segundo filme parte para duas ramificações que não necessariamente são explicadas na leitura, um lado narra o passado de Vito Corleone e sua ascensão ao poder como imigrante na Nova York do início do século XX. Por outro lado, segue Michael Corleone nos anos 1950 enquanto luta para consolidar e expandir o império da família</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>O capítulo final da trilogia, embora considerado o mais fraco dos três, ainda assim oferece um encerramento digno para a saga dos Corleone. Agora envelhecido e cansado, Michael Corleone tenta legitimar os negócios da família e se redimir pelos pecados do passado. A trama envolve a tentativa de Michael de sair do mundo do crime e de proteger sua família de novas ameaças, enquanto lida com a culpa e o arrependimento que acumulou ao longo dos anos</p>
+                <span class="assinatura">Com amor, Giu ☕🍿🍫</span>
+            </article>
+            <aside class="lateral">
+                <div class="caixa"><h2>Ficha do livro</h2><dl class="ficha"><dt>Autor</dt><dd>Mario Puzo</dd><dt>Editora</dt><dd>Record</dd><dt>Gênero</dt><dd>Policial</dd><dt>Páginas</dt><dd>464</dd><dt>Data de Publicação</dt><dd>1969</dd></dl></div><div class="caixa"><h2>Mais resenhas</h2><p style="margin-bottom:12px">Tem resenha nova todo dia no Instagram!</p><a class="btn" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener">Seguir @cafepipocaechocolate</a></div>
+            </aside>
+        </div>
+
+        <nav class="navegacao" aria-label="Outras resenhas">
+            <a href="./resenha-livro4.html"><small>← Anterior</small><strong>Cuidado com o que Vem das Águas</strong></a>
+            <a href="./resenha-livro6.html" class="prox"><small>Próxima →</small><strong>Harry Potter e o Prisioneiro de Azkaban</strong></a>
+        </nav>
         
-        <section class="resenha-detalhada">
-            <h2>Resenha</h2>
-            <p>
-                “Se a vida lhe negar um sonho, seja forte o suficiente para lhe negar uma lágrima.”
-                ☕
-                Este livro é um mergulho no mundo da máfia ítalo-americana, concentrando-se na família Corleone e seu líder, Don Vito Corleone
-                🍿
-                O enredo gira em torno de como a família Corleone opera nos bastidores do crime organizado, lidando com disputas internas, rivais e a política dos anos 1940 e 1950. Explora temas como lealdade, vingança, poder e corrupção, retratando o lado humano dos personagens, mesmo aqueles envolvidos em atos de brutalidade
-                🍫
-                Don Vito é um homem de princípios rígidos, com um código de honra, que se vê obrigado a fazer escolhas complexas em prol de sua família e seu legado. Temido e respeitado, é hábil na resolução de problemas de forma “extra-judicial”, preferindo sempre a diplomacia à violência
-                ☕
-                O autor habilmente apresenta os dilemas morais enfrentados pelos personagens enquanto eles tomam decisões difíceis para proteger seus interesses e sua reputação. Criou personagens complexos, como Michael Corleone, o filho mais novo de Don Vito, que vai de alguém que tenta se afastar dos negócios da família a um líder implacável.
-                🍿
-                A narrativa é densa e repleta de detalhes, se aprofundando nos pensamentos e motivações dos personagens principais e secundários. Os diálogos são afiados e cheios de significados, contribuindo para a atmosfera intensa da história, oferecendo uma visão íntima do funcionamento da máfia, suas regras e códigos.
-                🍫
-                A obra é tanto um estudo sobre o poder e suas consequências, quanto um drama familiar, com conflitos emocionais profundos e dilemas éticos que ressoam com os leitores, que mergulha no coração sombrio da máfia e na complexidade das relações humanas, dentro e fora da lei
-                ☕
-                Em 1972 o livro ganhou uma adaptação cinematográfica, que viria a ser uma trilogia, dirigida pelo aclamado Francis Ford Coppola, reforçando o status de culto da obra, tornando-a ainda mais icônica
-                O primeiro filme da trilogia é considerado por muitos como uma obra-prima cinematográfica. Acompanhando a maior parte dos acontecimentos do livro. A narrativa gira em torno de Don Vito Corleone, o patriarca da família, que tenta equilibrar a gestão de seus negócios ilícitos com a proteção de seus entes queridos. A história também foca em Michael Corleone, o filho mais novo de Vito, que inicialmente quer se distanciar do império criminoso da família, mas é inevitavelmente atraído para ele.
-                🍫
-                Já o segundo filme parte para duas ramificações que não necessariamente são explicadas na leitura, um lado narra o passado de Vito Corleone e sua ascensão ao poder como imigrante na Nova York do início do século XX. Por outro lado, segue Michael Corleone nos anos 1950 enquanto luta para consolidar e expandir o império da família
-                ☕
-                O capítulo final da trilogia, embora considerado o mais fraco dos três, ainda assim oferece um encerramento digno para a saga dos Corleone. Agora envelhecido e cansado, Michael Corleone tenta legitimar os negócios da família e se redimir pelos pecados do passado. A trama envolve a tentativa de Michael de sair do mundo do crime e de proteger sua família de novas ameaças, enquanto lida com a culpa e o arrependimento que acumulou ao longo dos anos                
-            </p>
-        </section>
     </main>
 
     <footer>
-        <p>&copy; 2024 Café pipoca e chocolate</p>
+        <div class="container">
+            <p class="rodape-grande">Histórias<br><em>em cartaz.</em></p>
+            <div class="rodape-grid">
+                <div>
+                    <h3>Café, Pipoca &amp; Chocolate</h3>
+                    <p style="margin-bottom:18px;max-width:380px">Transformando histórias em experiências. Resenhas de livros e filmes feitas com café meio frio, chocolate quente e muito carinho, direto de Tietê/SP. ☕🍿🍫</p>
+                    <div class="redes"><a class="rede" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.svg" alt="">Instagram</a><a class="rede" href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank" rel="noopener noreferrer"><img src="./images/youtube-icon.webp" alt="">YouTube</a><a class="rede" href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank" rel="noopener noreferrer"><img src="./images/tiktok.svg" alt="">TikTok</a><a class="rede" href="https://www.facebook.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/facebook.svg" alt="">Facebook</a><a class="rede" href="https://www.skoob.com.br/usuario/5628193" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span>Skoob</a><a class="rede" href="https://br.pinterest.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📌</span>Pinterest</a><a class="rede" href="https://k.kwai.com/u/@cafepipocaechocolate/B9CLl1fL" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>Kwai</a></div>
+                </div>
+                <div>
+                    <h3>Navegue</h3>
+                    <ul>
+                        <li><a href="./index.html">Início</a></li>
+                        <li><a href="./resenhas.html">Todas as resenhas</a></li>
+                        <li><a href="./sobre.html">Sobre a Giu</a></li>
+                        <li><a href="./sobre.html#parcerias">Parcerias &amp; Mídia Kit</a></li>
+                        <li><a href="./contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Categorias</h3>
+                    <ul><li><a href="./resenhas.html?cat=romance">💕 Romance</a></li><li><a href="./resenhas.html?cat=fantasia">🐉 Fantasia</a></li><li><a href="./resenhas.html?cat=classicos">🏛️ Clássicos</a></li><li><a href="./resenhas.html?cat=suspense">🌑 Suspense & sombrios</a></li><li><a href="./resenhas.html?cat=nacionais">🇧🇷 Nacionais</a></li><li><a href="./resenhas.html?cat=historias-reais">🕯️ Histórias reais</a></li><li><a href="./resenhas.html?cat=lendo-agora">📖 Lendo agora</a></li></ul>
+                </div>
+            </div>
+            <div class="copy">
+                <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
+                <span>Feito com ☕ 🍿 🍫</span>
+            </div>
+        </div>
     </footer>
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+    <script src="./js/script.js" defer></script>
 </body>
 </html>

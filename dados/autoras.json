@@ -1,0 +1,52 @@
+[
+  {
+    "caminho": "AutoresNacionais/SilvanaBarosa/SilvanaBarbosa.html",
+    "nome": "Silvana Barbosa",
+    "foto": "SilvanaBarbosa.jpg",
+    "origem": "autora nacional 🇧🇷",
+    "filtro": "Silvana",
+    "bio": "Silvana Barbosa é uma escritora brasileira apaixonada pela literatura e reconhecida por suas histórias cativantes e emocionantes. Com um estilo único, suas obras exploram temas diversos, sempre com uma profundidade que ressoa com seus leitores. Ao longo de sua carreira, Silvana conquistou um público fiel e se estabeleceu como uma das autoras mais influentes no cenário literário nacional.",
+    "obras": [
+      {
+        "titulo": "Por Você",
+        "imagem": "por-você.jpg",
+        "url": "https://www.amazon.com.br/voc%C3%AA-Libertinos-Portuguese-Silvana-Barbosa/dp/1520162049/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=O3NY5JJYW1C2&dib=eyJ2IjoiMSJ9.DmRwn9rE7WfgNTVg-7X3TV8nkZhkAVGMvt6zDUZb8QnGjHj071QN20LucGBJIEps.9spB9l1e2NQBsy7H0xWR5ZuEVcB_UH3vuFnF_2uTL1I&dib_tag=se&keywords=por+voce+silvana&qid=1726407282&sprefix=por+voce+silvana%2Caps%2C172&sr=8-1&ufe=app_do%3Aamzn1.fos.a492fd4a-f54d-4e8d-8c31-35e0a04ce61e"
+      },
+      {
+        "titulo": "Ouça Meu Coração",
+        "imagem": "ouça-meu-coração.jpg",
+        "url": "https://www.amazon.com.br/Ou%C3%A7a-meu-cora%C3%A7%C3%A3o-Libertinos-Livro-ebook/dp/B07HFM87G3/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=3G0J6LETZJ5G2&dib=eyJ2IjoiMSJ9.SlCCD8CCEgHm889g96onxA.l3iHiy3EwTRvSc8zFegm_OkOdyYnyZqhlWZSbhM4sh8&dib_tag=se&keywords=ou%C3%A7a+meu+cora%C3%A7%C3%A3o+silvana&qid=1726407392&sprefix=ou%C3%A7a+meu+cora%C3%A7ao+silvana%2Caps%2C205&sr=8-1"
+      },
+      {
+        "titulo": "Somente Em Teus Braços",
+        "imagem": "somente-em-teus-braços.jpg",
+        "url": "https://www.amazon.com.br/Somente-teus-bra%C3%A7os-Libertinos-Livro-ebook/dp/B06XZBW5HX/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=8VBJOPOK6ZTU&dib=eyJ2IjoiMSJ9.2zOC4Igd3ZIrAlVkcfNevmYVtK5eY0EueKjqunA2eZHGjHj071QN20LucGBJIEps.evgzZbU-s15LWyOsUtoE6mzGMW5R89-9SM-Amf3w7tE&dib_tag=se&keywords=Somente+Em+Teus+Bra%C3%A7os&qid=1726407877&sprefix=somente+em+teus+bra%C3%A7os%2Caps%2C298&sr=8-1"
+      }
+    ]
+  },
+  {
+    "caminho": "AutoresInternacionais/SarahJMaas/SarahJMaas.html",
+    "nome": "Sarah J. Maas",
+    "foto": "SarahJMaas.jpg",
+    "origem": "autora internacional 🌎",
+    "filtro": "Maas",
+    "bio": "Sarah J. Maas é uma escritora americana conhecida por suas séries de fantasia \"Trono de Vidro\" e \"Corte de Espinhos e Rosas\". Nascida em Nova York, ela começou a escrever \"Trono de Vidro\" ainda adolescente, e publicou a série que a tornou mundialmente famosa. Com obras que misturam fantasia, romance e ação, Sarah é amplamente apreciada por suas personagens femininas fortes e mundos complexos. Seus livros frequentemente figuram nas listas de mais vendidos e possuem milhões de fãs ao redor do mundo.",
+    "obras": [
+      {
+        "titulo": "Trono de Vidro",
+        "imagem": "trono-de-vidro.jpg",
+        "url": "https://www.amazon.com.br/Trono-vidro-vol-ebook/dp/B00FACP8NC/ref=sr_1_4?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=2TMTO5PADF02S&dib=eyJ2IjoiMSJ9.SQOfMl_rQ8mEhk7X3A-OgqdAs2pr1WjyKx1Bo40DG4FKDgZeI8yI79SlLshpIBnXduxRwZvCWll1NBFkN8akFFZ83eIK5v893E4E0blayfIy2S-r-PQmMeGsBYRVrvGsU-Cr9_Ogw11nw6c5lmJbcYyzznO6WqlHB6XaNtCt0RcKyql7Da3rPUOGCIDXbiOr2D3zJVJv2ocrKMNWxXJygddJkojllbpgmDy6ohvkLvCOvwadJA80ql3OIoVEmOSvEwI8vajZS5yWC-0PhC5J_VufEhj2pLbJOQj9qSglZqc.dbsP7zdoDp5M0pk3gqDhinFLsz-y3672nBGWBnyWo5Q&dib_tag=se&keywords=Trono+de+Vidro&qid=1726407959&sprefix=trono+de+vidro%2Caps%2C303&sr=8-4"
+      },
+      {
+        "titulo": "Corte de Espinhos e Rosas",
+        "imagem": "corte-de-espinhos-e-rosas.jpg",
+        "url": "https://www.amazon.com.br/Corte-espinhos-rosas-vol-ebook/dp/B01ACFIWT8/ref=sr_1_2?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=1EFHVKMP0PYKY&dib=eyJ2IjoiMSJ9.m4FMlwb30sTCxN-eco0gpeZUDpARwvSVkv4yZS4KX3J6gKyKGoYUjKDrhFPMBScpSmwsRXVQ06cLW-Ki_RnSTh8o2Ue77Arffa9IKO1R-rWP-lZybwq4ME_TLoqUNDjOw3ZS0m4pa7Oc6tjAA4bKY6JhjUbEQ79BYCHnzBN6QkZT9XX1BsC7d7unKWQGOFOokhmw0BzOuN1hbgN1Nng25q1SNXBGV-4FBYDy2ncG57WH7N0Vqyq3oCsWqlR_f4d3_iCjkUwL-qIi4sWega17BTF5qeBF7Ya1Ps04T3zWuIw.9d0F1KSPkfDhTTlOv7F_CV8IN8VofnKiTYnWOvyxh0w&dib_tag=se&keywords=Corte+de+Espinhos+e+Rosas&qid=1726408017&sprefix=corte+de+espinhos+e+rosas%2Caps%2C311&sr=8-2"
+      },
+      {
+        "titulo": "Cidade da Lua Crescente",
+        "imagem": "crescent-city.jpg",
+        "url": "https://www.amazon.com.br/Cidade-Lua-Crescente-sangue-Revista/dp/6555871709/ref=sr_1_2?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=1PGLVGEK1Z9WB&dib=eyJ2IjoiMSJ9.TmYxrgWTua5s8ie4Vzs4DQMe2fTzWIlA9H46sd67zalyeiuFwC8ijv6z30e6ALVHLgnR_y_015lHfX_PzA-H_U2EMnaqSFpHZVKGeMFSqDLfboJUIoem7fZsxRmxYSUHrMNzdVAb1AIhtABTvNyJHYys0dEAJUdA1j7CY3CqjzcnMR18wEzCMnyREOLNRuNH.PRQvZwcpEqJfK2f2Q_cprKmG5XW40a6mcQ4OzENBq3E&dib_tag=se&keywords=Cidade+da+Lua+Crescente&qid=1726408062&sprefix=cidade+da+lua+crescente%2Caps%2C305&sr=8-2"
+      }
+    ]
+  }
+]

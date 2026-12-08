@@ -1,0 +1,75 @@
+"""Testes do leitor de legendas. Rodar com:  python -m pytest automacao/testes"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from legenda import analisar
+
+RESENHA = """Olá, queridos leitores! 🖤
+
+Existem histórias que atravessam gerações não apenas pelo que contam, mas por tudo aquilo que nos fazem questionar.
+
+Um daqueles clássicos que vão muito além da fama.
+Por trás do horror, encontrei uma história que ensina.
+
+Um livro para quem gosta de:
+🤎Clássicos da literatura gótica
+🤎 Terror com reflexões filosóficas;
+
+Aqui no CPC, falo de histórias que nos levam a diferentes mundos.
+
+E você, já leu Frankenstein, ou também tem esse clássico esperando na estante?
+
+Com amor, Giu ☕🍿🍫
+
+Leitura coletiva da @classicos_paraler ♥
+
+#frankenstein #livrosclássicos #resenhadelivros"""
+
+COM_TITULO = RESENHA.replace("Existem histórias", "📖 Livro: Frankenstein\n✍️ Autora: Mary Shelley\n\nExistem histórias")
+
+LENDO = """O clima está mudando e os amores, meu bem, acompanham a dança das estações.
+
+Ele viajou o mundo fotografando o outono.
+
+Leitura atual da @fabulosalcde_jacke
+Disponível no Kindle+
+@escritoralucianafalcao
+
+#livroderomance #cozyromance #autoranacional"""
+
+OUTRO = """Unhas da semana inspiradas em Corte de Espinhos e Rosas 💅
+
+#unhasliterarias #nailart"""
+
+
+def test_resenha_completa():
+    r = analisar(RESENHA)
+    assert r['tipo'] == 'Resenha'
+    assert r['texto'][0].startswith('Existem histórias')
+    assert r['texto'][1] == 'Um daqueles clássicos que vão muito além da fama. Por trás do horror, encontrei uma história que ensina.'
+    assert r['gosta'] == ['Clássicos da literatura gótica', 'Terror com reflexões filosóficas']
+    assert r['pergunta'].startswith('E você, já leu Frankenstein')
+    assert 'Clássicos' in r['cats'] and 'Suspense' in r['cats']
+    assert r['nota'].startswith('Leitura coletiva da @classicos_paraler')
+    assert not any('Aqui no CPC' in p for p in r['texto'])
+    assert r['titulo_automatico'] is True
+
+
+def test_titulo_e_autora_na_legenda():
+    r = analisar(COM_TITULO)
+    assert r['titulo'] == 'Frankenstein'
+    assert r['autor'] == 'Mary Shelley'
+    assert r['titulo_automatico'] is False
+    assert r['gancho'].startswith('Existem histórias')
+
+
+def test_lendo_agora():
+    r = analisar(LENDO)
+    assert r['tipo'] == 'Lendo agora'
+    assert 'Lendo agora' in r['cats'] and 'Romance' in r['cats'] and 'Nacionais' in r['cats']
+    assert len(r['texto']) == 2
+    assert '@escritoralucianafalcao' in r['nota']
+
+
+def test_post_que_nao_e_resenha_e_ignorado():
+    assert analisar(OUTRO) is None
+    assert analisar('') is None

@@ -3,132 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Café Pipoca e Chocolate - Resenhas</title>
+    <title>Resenhas | Café Pipoca &amp; Chocolate</title>
+    <meta name="description" content="Todas as resenhas do Café Pipoca &amp; Chocolate: romance, fantasia, clássicos, nacionais e muito mais.">
+    <meta name="theme-color" content="#341f1f">
+    <meta property="og:title" content="Resenhas | Café Pipoca &amp; Chocolate">
+    <meta property="og:description" content="Todas as resenhas do Café Pipoca &amp; Chocolate: romance, fantasia, clássicos, nacionais e muito mais.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <img src="./images/logo.png.svg" alt="Logo do site">
+    <header class="topo">
+        <div class="container">
+            <a href="./index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
+                <span class="logo-text">Café Pipoca &amp; Chocolate</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./resenhas.html" aria-current="page">Resenhas</a></li>
+                    <li><a href="./sobre.html">Sobre</a></li>
+                    <li><a href="./sobre.html#parcerias">Parcerias</a></li>
+                    <li><a href="./contato.html" class="nav-cta">Fale comigo</a></li>
+                </ul>
+            </nav>
         </div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./resenhas.html">Resenhas</a></li>
-                <li><a href="./contato.html">Contato</a></li>
-            </ul>
-        </nav>
-            <div class="search-bar" style="animation: fadeInUp 1.5s;">
-                <input type="text" id="search-input" placeholder="Pesquisar...">
-            </div>
-        </nav>
     </header>
 
-    <main style="animation: fadeInUp 1s;">
-        <h1>Lista de Resenhas</h1>
-        <div class="resenhas-grid" id="resenha-list" style="animation: fadeInUp 1.5s;">
-            <div class="resenha-tipo">
-                <a href="./resenha-livro1.html">
-                    <img src="./images/capadolivro1.jpg" alt="Capa do Livro 1">
-                    <p>Harry Potter e a Pedra Filosofal</p>
-                </a>
+    <main id="conteudo">
+        <section class="cabecalho-pagina">
+            <div class="container">
+                <span class="sobretitulo">programação completa</span>
+                <h1>Tudo que está <em>em cartaz</em></h1>
+                <p>23 histórias resenhadas com café, pipoca e chocolate.</p>
             </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro2.html">
-                    <img src="./images/capadolivro2.jpg" alt="Capa do Livro 2">
-                    <p>Harry Potter e a Câmara Secreta</p>
-                </a>
+        </section>
+        <div class="container">
+            <div class="filtros">
+                <div class="busca" role="search">
+                    <span aria-hidden="true">🔎</span>
+                    <label for="busca" class="sr">Buscar resenhas</label>
+                    <input type="search" id="busca" placeholder="Busque por título, autor, clima… (ex.: enemies to lovers)" autocomplete="off">
+                </div>
+                <div class="nuvem" role="group" aria-label="Categorias"><button class="chip" data-cat="todas">✨ Todas</button><button class="chip" data-cat="romance">💕 Romance</button><button class="chip" data-cat="fantasia">🐉 Fantasia</button><button class="chip" data-cat="classicos">🏛️ Clássicos</button><button class="chip" data-cat="suspense">🌑 Suspense & sombrios</button><button class="chip" data-cat="nacionais">🇧🇷 Nacionais</button><button class="chip" data-cat="historias-reais">🕯️ Histórias reais</button><button class="chip" data-cat="lendo-agora">📖 Lendo agora</button></div>
+                <div class="filtro-tag" id="filtro-tag"><span></span><button type="button">limpar filtro ✕</button></div>
             </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro3.html">
-                    <img src="./images/capadolivro3.jpg" alt="Capa do Livro 3">
-                    <p>Luz latente sobre o subterrâneo dos anti-humanos vol 1</p>
-                </a>
+            <span hidden data-tag-nome="contos" data-tag-label="Contos"></span><span hidden data-tag-nome="ancestralidade" data-tag-label="Ancestralidade"></span><span hidden data-tag-nome="literatura-afro-brasileira" data-tag-label="Literatura afro-brasileira"></span><span hidden data-tag-nome="mulheres-fortes" data-tag-label="Mulheres fortes"></span><span hidden data-tag-nome="narrativas-abstratas-e-fora-do-convencional" data-tag-label="Narrativas abstratas e fora do convencional"></span><span hidden data-tag-nome="jogos-psicologicos-e-conflitos-internos" data-tag-label="Jogos psicológicos e conflitos internos"></span><span hidden data-tag-nome="fantasia-sombria-e-atmosferas-perturbadoras" data-tag-label="Fantasia sombria e atmosferas perturbadoras"></span><span hidden data-tag-nome="historias-que-deixam-espaco-para-interpretacoes" data-tag-label="Histórias que deixam espaço para interpretações"></span><span hidden data-tag-nome="leituras-que-desafiam-a-mente-e-provocam-sensacoes" data-tag-label="Leituras que desafiam a mente e provocam sensações"></span><span hidden data-tag-nome="romances-universitarios" data-tag-label="Romances universitários"></span><span hidden data-tag-nome="enemies-to-lovers" data-tag-label="Enemies to lovers"></span><span hidden data-tag-nome="mocinho-arrogante-mas-vulneravel" data-tag-label="Mocinho arrogante mas vulnerável"></span><span hidden data-tag-nome="amizade-que-se-transforma-em-algo-mais" data-tag-label="Amizade que se transforma em algo mais"></span><span hidden data-tag-nome="segredos-conflitos-familiares-e-descobertas" data-tag-label="Segredos, conflitos familiares e descobertas"></span><span hidden data-tag-nome="cozy-romance" data-tag-label="Cozy romance"></span><span hidden data-tag-nome="slow-burn" data-tag-label="Slow burn"></span><span hidden data-tag-nome="segundas-chances" data-tag-label="Segundas chances"></span><span hidden data-tag-nome="autora-nacional" data-tag-label="Autora nacional"></span><span hidden data-tag-nome="cowboys-de-temperamento-dificil-e-coracao-apaixonado" data-tag-label="Cowboys de temperamento difícil e coração apaixonado"></span><span hidden data-tag-nome="romances-de-segunda-chance" data-tag-label="Romances de segunda chance"></span><span hidden data-tag-nome="cidades-pequenas-e-fazendas" data-tag-label="Cidades pequenas e fazendas"></span><span hidden data-tag-nome="sagas-familiares-inspiradas-em-historias-reais" data-tag-label="Sagas familiares inspiradas em histórias reais"></span><span hidden data-tag-nome="mulheres-fortes-e-suas-trajetorias" data-tag-label="Mulheres fortes e suas trajetórias"></span><span hidden data-tag-nome="maternidade-perdas-e-luto" data-tag-label="Maternidade, perdas e luto"></span><span hidden data-tag-nome="literatura-que-provoca-reflexoes-sociais" data-tag-label="Literatura que provoca reflexões sociais"></span><span hidden data-tag-nome="coragem-resistencia-e-recomecos" data-tag-label="Coragem, resistência e recomeços"></span><span hidden data-tag-nome="fantasias-com-guerras-e-grandes-ameacas" data-tag-label="Fantasias com guerras e grandes ameaças"></span><span hidden data-tag-nome="protagonistas-com-poderes-extraordinarios" data-tag-label="Protagonistas com poderes extraordinários"></span><span hidden data-tag-nome="treinamentos-e-desafios-intensos" data-tag-label="Treinamentos e desafios intensos"></span><span hidden data-tag-nome="mundos-sombrios-e-cheios-de-misterios" data-tag-label="Mundos sombrios e cheios de mistérios"></span><span hidden data-tag-nome="conspiracoes-e-sentimentos-inesperados" data-tag-label="Conspirações e sentimentos inesperados"></span><span hidden data-tag-nome="fantasia-nacional" data-tag-label="Fantasia nacional"></span><span hidden data-tag-nome="ficcao-cientifica" data-tag-label="Ficção científica"></span><span hidden data-tag-nome="realidade-paralela" data-tag-label="Realidade paralela"></span><span hidden data-tag-nome="sociedades-secretas" data-tag-label="Sociedades secretas"></span><span hidden data-tag-nome="classicos-da-literatura-gotica" data-tag-label="Clássicos da literatura gótica"></span><span hidden data-tag-nome="terror-com-reflexoes-filosoficas" data-tag-label="Terror com reflexões filosóficas"></span><span hidden data-tag-nome="solidao-rejeicao-e-pertencimento" data-tag-label="Solidão, rejeição e pertencimento"></span><span hidden data-tag-nome="narrativas-que-questionam-a-natureza-humana" data-tag-label="Narrativas que questionam a natureza humana"></span><span hidden data-tag-nome="romances-contemporaneos-e-maduros" data-tag-label="Romances contemporâneos e maduros"></span><span hidden data-tag-nome="recomecos-e-segundas-oportunidades" data-tag-label="Recomeços e segundas oportunidades"></span><span hidden data-tag-nome="personagens-com-bagagem-emocional" data-tag-label="Personagens com bagagem emocional"></span><span hidden data-tag-nome="relacionamentos-construidos-com-dialogo" data-tag-label="Relacionamentos construídos com diálogo"></span><span hidden data-tag-nome="maternidade-e-amadurecimento" data-tag-label="Maternidade e amadurecimento"></span>
+            <p class="contador" id="contador" aria-live="polite"></p>
+            <div class="ingressos" id="lista-resenhas">
+            <a class="ingresso" href="./resenha-corpos-herdados.html" data-cats="nacionais|historias-reais" data-tags="contos|ancestralidade|literatura-afro-brasileira|mulheres-fortes">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌿</span><span class="dia">08</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Recebido</span><span class="etiqueta">Nacionais</span><span class="etiqueta">Histórias reais</span></div>
+                    <h3>Corpos Herdados: Reza, Cicatriz e Ancestralidade</h3>
+                    <p class="por">por Vânia dos Santos Silva</p>
+                    <p class="gancho">Contos que atravessam gerações de mulheres negras, entre memória, ancestralidade e resistência.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-fantasia-sombria-criatura.html" data-cats="fantasia|suspense" data-tags="narrativas-abstratas-e-fora-do-convencional|jogos-psicologicos-e-conflitos-internos|fantasia-sombria-e-atmosferas-perturbadoras|historias-que-deixam-espaco-para-interpretacoes|leituras-que-desafiam-a-mente-e-provocam-sensacoes">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌗</span><span class="dia">04</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Suspense</span></div>
+                    <h3>E se a realidade fosse só mais uma versão da nossa mente?</h3>
+                    
+                    <p class="gancho">Uma criatura em conflito psicológico, uma narrativa em atos e muitas camadas.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-maven-e-elara.html" data-cats="romance|nacionais" data-tags="romances-universitarios|enemies-to-lovers|mocinho-arrogante-mas-vulneravel|amizade-que-se-transforma-em-algo-mais|segredos-conflitos-familiares-e-descobertas">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🏈</span><span class="dia">04</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Maven &amp; Elara: o astro do futebol e a futura jornalista</h3>
+                    
+                    <p class="gancho">E se quem você quer longe fosse justamente quem desperta os sentimentos mais inesperados?</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-outono-a-dois.html" data-cats="romance|nacionais|lendo-agora" data-tags="cozy-romance|slow-burn|segundas-chances|autora-nacional">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🍂</span><span class="dia">02</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Lendo agora</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Outono a Dois</h3>
+                    <p class="por">por Luciana Falcão</p>
+                    <p class="gancho">Um fotógrafo do outono, uma cidade serrana e um amor que chega devagar, como folhas ao vento.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-teo-e-maya.html" data-cats="romance" data-tags="cowboys-de-temperamento-dificil-e-coracao-apaixonado|romances-de-segunda-chance|enemies-to-lovers|slow-burn|cidades-pequenas-e-fazendas">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🤠</span><span class="dia">02</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Romance</span></div>
+                    <h3>Téo &amp; Maya: botas, poeira e um amor mal resolvido</h3>
+                    
+                    <p class="gancho">Uma herança de terras coloca frente a frente um cowboy orgulhoso e uma mulher que não abre mão do que é seu.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-maria-das-dores.html" data-cats="historias-reais|nacionais" data-tags="sagas-familiares-inspiradas-em-historias-reais|mulheres-fortes-e-suas-trajetorias|maternidade-perdas-e-luto|literatura-que-provoca-reflexoes-sociais|coragem-resistencia-e-recomecos">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🕯️</span><span class="dia">02</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Histórias reais</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Maria das Dores: uma saga familiar real</h3>
+                    
+                    <p class="gancho">Um relato real que começa em 1915, no interior de Minas Gerais, sobre coragem e recomeço.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-vanessa-energia-negra.html" data-cats="fantasia" data-tags="fantasias-com-guerras-e-grandes-ameacas|protagonistas-com-poderes-extraordinarios|treinamentos-e-desafios-intensos|mundos-sombrios-e-cheios-de-misterios|conspiracoes-e-sentimentos-inesperados">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">⚔️</span><span class="dia">01</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Fantasia</span></div>
+                    <h3>Vanessa e a Energia Negra</h3>
+                    
+                    <p class="gancho">Ela nunca sonhou em ser heroína, até uma convocação militar revelar um poder que precisa esconder.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-sao-paulo-entre-dimensoes.html" data-cats="fantasia|suspense|nacionais|lendo-agora" data-tags="fantasia-nacional|ficcao-cientifica|realidade-paralela|sociedades-secretas">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌃</span><span class="dia">01</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Lendo agora</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Suspense</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>São Paulo entre dimensões</h3>
+                    <p class="por">por Idalina</p>
+                    <p class="gancho">Uma sociedade secreta no centro velho de SP e quatro vidas prestes a colidir além do véu da realidade.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-frankenstein.html" data-cats="classicos|suspense" data-tags="classicos-da-literatura-gotica|terror-com-reflexoes-filosoficas|ficcao-cientifica|solidao-rejeicao-e-pertencimento|narrativas-que-questionam-a-natureza-humana">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">⚡</span><span class="dia">30</span><span class="mes">nov</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Clássicos</span><span class="etiqueta">Suspense</span></div>
+                    <h3>Frankenstein</h3>
+                    <p class="por">por Mary Shelley</p>
+                    <p class="gancho">Por trás do horror, uma pergunta que atravessa gerações: o que torna alguém monstruoso?</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-emy-e-tom.html" data-cats="romance|nacionais" data-tags="romances-contemporaneos-e-maduros|recomecos-e-segundas-oportunidades|personagens-com-bagagem-emocional|relacionamentos-construidos-com-dialogo|maternidade-e-amadurecimento">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">☁️</span><span class="dia">26</span><span class="mes">nov</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Emy &amp; Tom: o amor que ninguém planejou</h3>
+                    
+                    <p class="gancho">Nem todo amor chega como uma grande reviravolta; alguns chegam com calma.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro1.html" data-cats="fantasia" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🪄</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/capadolivro1.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span></div>
+                    <h3>Harry Potter e a Pedra Filosofal</h3>
+                    <p class="por">por J. K. Rowling</p><span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                    <p class="gancho">“Há coisas que não se pode fazer junto sem acabar gostando um do outro, e derrubar um trasgo montanhês de quase…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro2.html" data-cats="fantasia" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🐍</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/capadolivro2.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span></div>
+                    <h3>Harry Potter e a Câmara Secreta</h3>
+                    <p class="por">por J. K. Rowling</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“São as nossas escolhas, Harry, que revelam quem realmente somos, muito mais do que as nossas qualidades.”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro3.html" data-cats="fantasia|nacionais" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">💡</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/capadolivro3.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Luz Latente sobre o Subterrâneo dos Anti-Humanos — Vol. 1</h3>
+                    <p class="por">por Everton Gullar</p><span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                    <p class="gancho">“Nunca mais tinha conseguido sonhar com ela, mas nesses dias voltei a revê-la nos sonhos. Fiquei perto da morte e…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro4.html" data-cats="fantasia|nacionais" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌊</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/capadolivro4.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Cuidado com o que Vem das Águas</h3>
+                    <p class="por">por Josy Souza</p><span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                    <p class="gancho">“Ele era o mais belo entre todos os homens. Arrancava suspiros até das mais sérias e comprometidas. Lena não…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro5.html" data-cats="classicos|suspense" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌹</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/capadolivro5.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Clássicos</span><span class="etiqueta">Suspense</span></div>
+                    <h3>O Poderoso Chefão</h3>
+                    <p class="por">por Mario Puzo</p><span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                    <p class="gancho">“Se a vida lhe negar um sonho, seja forte o suficiente para lhe negar uma lágrima.”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro6.html" data-cats="fantasia" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🦌</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/capadolivro6.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span></div>
+                    <h3>Harry Potter e o Prisioneiro de Azkaban</h3>
+                    <p class="por">por J. K. Rowling</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“Aqueles que nos amam nunca nos deixam de verdade.”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro7.html" data-cats="fantasia|romance" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌌</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/corte-de-nevoa-e-furia.png" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Romance</span></div>
+                    <h3>Corte de Névoa e Fúria</h3>
+                    <p class="por">por Sarah J. Maas</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“Às pessoas que olham para as estrelas e desejam, Rhys. -Às estrelas que ouvem e aos sonhos que são atendidos.”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro8.html" data-cats="romance|nacionais" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🚒</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/um-paraiso-para-dante.png" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Um Paraíso para Dante</h3>
+                    <p class="por">por Silvana Barbosa</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“Uma família. Filhos. O amor incondicional deles. Ele compreendia Caitlin. Era tudo o que ele também queria. Não…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro9.html" data-cats="romance|nacionais" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">⚓</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/para-casar-com-um-capitao.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Para Casar com um Capitão</h3>
+                    <p class="por">por Silvana Barbosa</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“Isso mesmo. Um bom marido. O seu marido. E o mais apaixonado dos homens. Eu te amo, Stephie. - Alexander encostou…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro10.html" data-cats="classicos" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🛡️</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/Dom-Quixote.png" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Clássicos</span></div>
+                    <h3>Dom Quixote</h3>
+                    <p class="por">por Miguel de Cervantes</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“À força de tanto ler e imaginar, fui me distanciando da realidade ao ponto de já não poder distinguir em que…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro11.html" data-cats="fantasia|romance" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🪽</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/corte-de-Asas-e-Ruina.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Romance</span></div>
+                    <h3>Corte de Asas e Ruína</h3>
+                    <p class="por">por Sarah J. Maas</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“Sempre considerei a morte como um tipo de boas-vindas pacífico; uma cantiga doce e triste que me atrairia para o…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro12.html" data-cats="romance|suspense" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🧚</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/o-rei-da-terra-do-nunca.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Romance</span><span class="etiqueta">Suspense</span></div>
+                    <h3>O Rei da Terra do Nunca</h3>
+                    <p class="por">por Nikki St. Crowe</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“Bom. Ela precisa saber... não há cavaleiros brancos aqui. Apenas monstros. E eu sou o pior”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-livro13.html" data-cats="suspense" data-tags="">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🖋️</span><span class="mes">acervo</span></div>
+                <div class="ingresso-corpo">
+                    <img class="ingresso-capa" src="./images/Verity.jpg" alt="" loading="lazy">
+                    <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Suspense</span></div>
+                    <h3>Verity</h3>
+                    <p class="por">por Colleen Hoover</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="gancho">“O que você vai ler às vezes terá um gosto tão ruim que terá vontade de cuspir. Mas vai engolir essas palavras a…”</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a>
             </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro4.html">
-                    <img src="./images/capadolivro4.jpg" alt="Capa do Livro 4">
-                    <p>Cuidado com o que vem das Águas</p>
-                </a>
+            <p class="vazio" id="vazio" hidden>Nenhuma sessão encontrada 😢 Tenta outra busca!</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="rodape-grande">Histórias<br><em>em cartaz.</em></p>
+            <div class="rodape-grid">
+                <div>
+                    <h3>Café, Pipoca &amp; Chocolate</h3>
+                    <p style="margin-bottom:18px;max-width:380px">Transformando histórias em experiências. Resenhas de livros e filmes feitas com café meio frio, chocolate quente e muito carinho, direto de Tietê/SP. ☕🍿🍫</p>
+                    <div class="redes"><a class="rede" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.svg" alt="">Instagram</a><a class="rede" href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank" rel="noopener noreferrer"><img src="./images/youtube-icon.webp" alt="">YouTube</a><a class="rede" href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank" rel="noopener noreferrer"><img src="./images/tiktok.svg" alt="">TikTok</a><a class="rede" href="https://www.facebook.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/facebook.svg" alt="">Facebook</a><a class="rede" href="https://www.skoob.com.br/usuario/5628193" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span>Skoob</a><a class="rede" href="https://br.pinterest.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📌</span>Pinterest</a><a class="rede" href="https://k.kwai.com/u/@cafepipocaechocolate/B9CLl1fL" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>Kwai</a></div>
+                </div>
+                <div>
+                    <h3>Navegue</h3>
+                    <ul>
+                        <li><a href="./index.html">Início</a></li>
+                        <li><a href="./resenhas.html">Todas as resenhas</a></li>
+                        <li><a href="./sobre.html">Sobre a Giu</a></li>
+                        <li><a href="./sobre.html#parcerias">Parcerias &amp; Mídia Kit</a></li>
+                        <li><a href="./contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Categorias</h3>
+                    <ul><li><a href="./resenhas.html?cat=romance">💕 Romance</a></li><li><a href="./resenhas.html?cat=fantasia">🐉 Fantasia</a></li><li><a href="./resenhas.html?cat=classicos">🏛️ Clássicos</a></li><li><a href="./resenhas.html?cat=suspense">🌑 Suspense & sombrios</a></li><li><a href="./resenhas.html?cat=nacionais">🇧🇷 Nacionais</a></li><li><a href="./resenhas.html?cat=historias-reais">🕯️ Histórias reais</a></li><li><a href="./resenhas.html?cat=lendo-agora">📖 Lendo agora</a></li></ul>
+                </div>
             </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro5.html">
-                    <img src="./images/capadolivro5.jpg" alt="Capa do Livro 5">
-                    <p>O Poderoso Chefão</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro6.html">
-                    <img src="./images/capadolivro6.jpg" alt="Capa do Livro 6">
-                    <p>Harry Potter e o Prisioneiro de Azkaban</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro7.html">
-                    <img src="./images/corte-de-nevoa-e-furia.png" alt="capa do livro 7">
-                    <p>corte de nevoa e furia</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro8.html">
-                    <img src="./images/um-paraiso-para-dante.png" alt="Capa do Livro 8">
-                    <p>Um um paraiso para Dante</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro9.html">
-                    <img src="./images/para-casar-com-um-capitao.jpg" alt="Capa do Livro 9">
-                    <p>Para Casar com um Capitão</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro10.html">
-                    <img src="./images/Dom-Quixote.png" alt="Dom Quixote">
-                    <p>Dom Quixote</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro11.html">
-                    <img src="./images/corte-de-Asas-e-Ruina.jpg" alt="Corte de Asas e Ruina">
-                    <p>Corte de Asas e Ruina</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro12.html">
-                    <img src="./images/o-rei-da-terra-do-nunca.jpg" alt="O rei da terra do Nunca">
-                    <p>O rei da terra do Nunca</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro13.html">
-                    <img src="./images/Verity.jpg" alt="Verity">
-                    <p>Verity</p>
-                </a>
-            </div>
-            <div class="resenha-tipo">
-                <a href="./resenha-livro14.html">
-                    <img src="./images/corte-de-Asas-e-Ruina.jpg" alt="Corte de Asas e Ruina">
-                    <p>Corte de Asas e Ruina</p>
-                </a>
+            <div class="copy">
+                <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
+                <span>Feito com ☕ 🍿 🍫</span>
             </div>
         </div>
-    </main>  
-    <script>
-            document.getElementById('search-input').addEventListener('input', function () {
-            var searchTerm = this.value.toLowerCase();
-            var resenhaItems = document.querySelectorAll('.resenha-tipo');
-
-            resenhaItems.forEach(function (item) {
-            var text = item.textContent.toLowerCase();
-            if (text.includes(searchTerm)) {
-            item.style.display = 'block';
-            } else {
-            item.style.display = 'none';
-            }
-            });
-            });
-    </script>
+    </footer>
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+    <script src="./js/script.js" defer></script>
 </body>
 </html>

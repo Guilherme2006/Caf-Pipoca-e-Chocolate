@@ -3,60 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Café Pipoca e Chocolate - Resenhas</title>
+    <title>Contato | Café Pipoca &amp; Chocolate</title>
+    <meta name="description" content="Fale com a Giu: parcerias, indicações de leitura, leituras coletivas ou só um oi.">
+    <meta name="theme-color" content="#341f1f">
+    <meta property="og:title" content="Contato | Café Pipoca &amp; Chocolate">
+    <meta property="og:description" content="Fale com a Giu: parcerias, indicações de leitura, leituras coletivas ou só um oi.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">
-            <img src="./images/logo.png.svg" alt="Logo do site">
+    <header class="topo">
+        <div class="container">
+            <a href="./index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
+                <span class="logo-text">Café Pipoca &amp; Chocolate</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./resenhas.html">Resenhas</a></li>
+                    <li><a href="./sobre.html">Sobre</a></li>
+                    <li><a href="./sobre.html#parcerias">Parcerias</a></li>
+                    <li><a href="./contato.html" aria-current="page" class="nav-cta">Fale comigo</a></li>
+                </ul>
+            </nav>
         </div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./resenhas.html">Resenhas</a></li>
-                <li><a href="./contato.html">Contato</a></li>
-            </ul>
-        </nav>
     </header>
 
-    <main>
-        <h1>Entre em Contato</h1>
-        <form id="contact-form">
-            <label for="nome">Nome:</label>
-            <input type="text" id="nome" name="nome" required>
-
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-
-            <label for="mensagem">Mensagem:</label>
-            <textarea id="mensagem" name="mensagem" required></textarea>
-
-            <button type="submit">Enviar</button>
-        </form>
+    <main id="conteudo">
+        <section class="cabecalho-pagina">
+            <div class="container">
+                <span class="sobretitulo">bilheteria</span>
+                <h1>Fale <em>comigo</em></h1>
+                <p>Parcerias, indicações, leituras coletivas ou só um oi: adoro receber mensagens!</p>
+            </div>
+        </section>
+        <div class="container contato-grid">
+            <div class="contato-info">
+                <div class="caixa"><h2>📬 Parcerias e publis</h2><p style="margin-bottom:14px">Dá uma olhada no Mídia Kit antes. Lá tem números, público e formatos.</p><a class="btn" href="https://www.canva.com/design/DAGxpnKWgfw/kjb_tZuNjoydwgPKHaBOYw/view?utm_content=DAGxpnKWgfw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he28617f59e" target="_blank" rel="noopener">Abrir Mídia Kit</a></div>
+                <div class="caixa"><h2>💬 Respondo mais rápido no direct</h2><div class="redes"><a class="rede" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.svg" alt="">Instagram</a><a class="rede" href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank" rel="noopener noreferrer"><img src="./images/youtube-icon.webp" alt="">YouTube</a><a class="rede" href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank" rel="noopener noreferrer"><img src="./images/tiktok.svg" alt="">TikTok</a><a class="rede" href="https://www.facebook.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/facebook.svg" alt="">Facebook</a></div></div>
+                <div class="caixa nota">📍 Tietê/SP · post novo todo dia no Instagram</div>
+            </div>
+            <form id="contact-form">
+                <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
+                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="assunto">Assunto</label>
+                    <select id="assunto" name="assunto">
+                        <option>Parceria ou publi</option><option>Indicação de leitura</option>
+                        <option>Leitura coletiva</option><option>Só passei para dar um oi</option>
+                    </select></div>
+                <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required></textarea></div>
+                <button type="submit" class="btn">Enviar mensagem ✉️</button>
+                <p id="status" class="status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
     </main>
 
-    <!-- Script do EmailJS -->
+    <footer>
+        <div class="container">
+            <p class="rodape-grande">Histórias<br><em>em cartaz.</em></p>
+            <div class="rodape-grid">
+                <div>
+                    <h3>Café, Pipoca &amp; Chocolate</h3>
+                    <p style="margin-bottom:18px;max-width:380px">Transformando histórias em experiências. Resenhas de livros e filmes feitas com café meio frio, chocolate quente e muito carinho, direto de Tietê/SP. ☕🍿🍫</p>
+                    <div class="redes"><a class="rede" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.svg" alt="">Instagram</a><a class="rede" href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank" rel="noopener noreferrer"><img src="./images/youtube-icon.webp" alt="">YouTube</a><a class="rede" href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank" rel="noopener noreferrer"><img src="./images/tiktok.svg" alt="">TikTok</a><a class="rede" href="https://www.facebook.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/facebook.svg" alt="">Facebook</a><a class="rede" href="https://www.skoob.com.br/usuario/5628193" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span>Skoob</a><a class="rede" href="https://br.pinterest.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📌</span>Pinterest</a><a class="rede" href="https://k.kwai.com/u/@cafepipocaechocolate/B9CLl1fL" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>Kwai</a></div>
+                </div>
+                <div>
+                    <h3>Navegue</h3>
+                    <ul>
+                        <li><a href="./index.html">Início</a></li>
+                        <li><a href="./resenhas.html">Todas as resenhas</a></li>
+                        <li><a href="./sobre.html">Sobre a Giu</a></li>
+                        <li><a href="./sobre.html#parcerias">Parcerias &amp; Mídia Kit</a></li>
+                        <li><a href="./contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Categorias</h3>
+                    <ul><li><a href="./resenhas.html?cat=romance">💕 Romance</a></li><li><a href="./resenhas.html?cat=fantasia">🐉 Fantasia</a></li><li><a href="./resenhas.html?cat=classicos">🏛️ Clássicos</a></li><li><a href="./resenhas.html?cat=suspense">🌑 Suspense & sombrios</a></li><li><a href="./resenhas.html?cat=nacionais">🇧🇷 Nacionais</a></li><li><a href="./resenhas.html?cat=historias-reais">🕯️ Histórias reais</a></li><li><a href="./resenhas.html?cat=lendo-agora">📖 Lendo agora</a></li></ul>
+                </div>
+            </div>
+            <div class="copy">
+                <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
+                <span>Feito com ☕ 🍿 🍫</span>
+            </div>
+        </div>
+    </footer>
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+    <script src="./js/script.js" defer></script>
     <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-    <script>
-        // Inicializar EmailJS com sua Public Key
-        (function () {
-            emailjs.init('blI8cJkOP5gKIbZZC'); // Substitua por sua Public Key correta
-        })();
-
-        // Enviar o formulário usando EmailJS
-        document.getElementById('contact-form').addEventListener('submit', function (event) {
-            event.preventDefault(); // Prevenir o comportamento padrão do formulário
-
-            emailjs.sendForm('service_3d0j0yn', 'template_ofoyvju', this) // Substitua pelos seus IDs
-                .then(function () {
-                    alert('Mensagem enviada com sucesso!');
-                }, function (error) {
-                    alert('Ocorreu um erro ao enviar a mensagem: ' + JSON.stringify(error));
-                });
-        });
-    </script>
+    <script>window.emailjs && emailjs.init('blI8cJkOP5gKIbZZC');</script>
 </body>
 </html>
