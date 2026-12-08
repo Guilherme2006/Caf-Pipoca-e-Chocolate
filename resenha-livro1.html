@@ -3,80 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resenha do Livro - Título do Livro</title>
+    <title>Harry Potter e a Pedra Filosofal | Resenha | Café Pipoca &amp; Chocolate</title>
+    <meta name="description" content="Resenha de Harry Potter e a Pedra Filosofal, de J. K. Rowling no Café Pipoca &amp; Chocolate.">
+    <meta name="theme-color" content="#341f1f">
+    <meta property="og:title" content="Harry Potter e a Pedra Filosofal | Resenha | Café Pipoca &amp; Chocolate">
+    <meta property="og:description" content="Resenha de Harry Potter e a Pedra Filosofal, de J. K. Rowling no Café Pipoca &amp; Chocolate.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="./images/logo.png.svg" alt="Logo do site">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <div class="container">
+            <a href="./index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
+                <span class="logo-text">Café Pipoca &amp; Chocolate</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="./index.html">Início</a></li>
+                    <li><a href="./resenhas.html" aria-current="page">Resenhas</a></li>
+                    <li><a href="./sobre.html">Sobre</a></li>
+                    <li><a href="./sobre.html#parcerias">Parcerias</a></li>
+                    <li><a href="./contato.html" class="nav-cta">Fale comigo</a></li>
+                </ul>
+            </nav>
         </div>
-        <nav>
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./resenhas.html">Resenhas</a></li>
-                <li><a href="./contato.html">Contato</a></li>
-            </ul>
-        </nav>
     </header>
 
-    <main>
-        <section class="resenha-livro">
-            <div class="book-container">
-                <div class="book-image">
-                    <img src="./images/capadolivro1.jpg" alt="Harry Potter e a Pedra Filosofal">
-                    <h3>Harry Potter e a Pedra Filosofal</h3>
-                </div>
-                <div class="book-details">
-                    <p><strong>Autor:</strong> J. K. Rowling</p>
-                    <p><strong>Editora:</strong> Rocco</p>
-                    <p><strong>Gênero:</strong> Fantasia</p>
-                    <p><strong>Páginas:</strong> 264</p>
-                    <p><strong>Data de Publicação:</strong> 1997</p>
+    <main id="conteudo">
+        <section class="resenha-topo">
+            <div class="container">
+                <a class="voltar" href="./resenhas.html">← Todas as resenhas</a>
+                <div class="resenha-cabeca">
+                    <img class="capa" src="./images/capadolivro1.jpg" alt="Capa de Harry Potter e a Pedra Filosofal">
+                    <div>
+                        <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><a class="etiqueta" href="./resenhas.html?cat=fantasia" style="text-decoration:none">Fantasia</a></div>
+                        <h1>Harry Potter e a Pedra Filosofal</h1>
+                        <p class="por">por <strong>J. K. Rowling</strong></p><span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <div class="resenha-corpo">
+            <article class="papel">
+                <blockquote>&quot;Há coisas que não se pode fazer junto sem acabar gostando um do outro, e derrubar um trasgo montanhês de quase quatro metros de altura é uma dessas coisas&quot;</blockquote>
+                <p>Nossa história começa com a vida difícil de Harry Potter, um garoto órfão que vive com seus tios, os Dursley, que o tratam com grande indiferença e crueldade</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>Em seu décimo primeiro aniversário, depois de receber inúmeras cartas que seus tios o proíbem de ler, Harry descobre que é, na verdade, um bruxo e que foi aceito na Escola de Magia e Bruxaria de Hogwarts</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>Este revelação vem através de Hagrid, o guarda-caça de Hogwarts, que também revela a Harry que seus pais eram bruxos famosos, mortos por um bruxo das trevas chamado Voldemort</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>Em Hogwarts, ele conhece Rony Weasley, um garoto que vem de uma família bruxa muito humilde, mas que acolhem Harry como parte deles</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>Lá ele também conhece Hermione Granger, uma garota nascida "trouxa" (não bruxos), muito inteligente e estudiosa, e acabam se tornando grandes amigos</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>Somos introduzidos ao mundo bruxo e à escola, onde Harry é selecionado para a Grifinória, uma das quatro casas que a escola possui, e acaba se destacando em algumas coisas, como o Quadribol (esporte bruxo), se tornando até parte do time de sua casa</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>Sua fama por ter sobrevivido ao massacre de Voldemort que matou seus pais desperta o interesse de alguns e a ira de outros, como Draco Malfoy, um garoto arrogante e rico, que acaba se tornando rival de Harry na escola e o professor de poções, Severo Snape</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>A trama principal do livro gira em torno da Pedra Filosofal, um objeto mágico que concede a imortalidade e riqueza infinita, criada pelo diretor de Hogwarts, Alvo Dumbledore</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>Harry e seus amigos descobrem que a Pedra está escondida em Hogwarts e que alguém está tentando roubá-la com o objetivo de trazer Voldemort de volta</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>Com a ajuda de Hermione e Rony, Harry desvenda pistas e enfrenta vários desafios que protegem a Pedra, demonstrando a importância da amizade e do trabalho em equipe</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>Harry, então, confronta Quirrell, o professor de Defesa Contra as Artes das Trevas, que está sendo controlado por Voldemort</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>O livro aborda diversos temas como amizade, coragem e a descoberta da identidade de Harry, ele começa a entender quem é, e o papel que tem no mundo mágico, além de descobrir mais sobre sua família e conhecer a sensação de pertencimento, até então desconhecida</p>
+                <div class="divisor" aria-hidden="true">🍫</div>
+                <p>É um livro que combina fantasia, mistério e aventura de forma magistral. J.K. Rowling cria um mundo rico e detalhado que continua a ganhar mais e mais leitores ao longo dos anos</p>
+                <div class="divisor" aria-hidden="true">☕</div>
+                <p>Uma leitura essencial para os fãs de fantasia de todas as idades, é o livro que nos coloca dentro do mundo mágico e nos introduz à jornada de Harry</p>
+                <div class="divisor" aria-hidden="true">🍿</div>
+                <p>Em 2001, o livro ganhou uma adaptação cinematográfica que trouxe um grande e novo público ao livro do menino bruxo, apresentando-o definitivamente ao mundo, embora tenha algumas diferenças do livro, a história do filme se mantém fiel aos acontecimentos narrados.</p>
+                <span class="assinatura">Com amor, Giu ☕🍿🍫</span>
+            </article>
+            <aside class="lateral">
+                <div class="caixa"><h2>Ficha do livro</h2><dl class="ficha"><dt>Autor</dt><dd>J. K. Rowling</dd><dt>Editora</dt><dd>Rocco</dd><dt>Gênero</dt><dd>Fantasia</dd><dt>Páginas</dt><dd>264</dd><dt>Data de Publicação</dt><dd>1997</dd></dl></div><div class="caixa"><h2>Mais resenhas</h2><p style="margin-bottom:12px">Tem resenha nova todo dia no Instagram!</p><a class="btn" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener">Seguir @cafepipocaechocolate</a></div>
+            </aside>
+        </div>
+
+        <nav class="navegacao" aria-label="Outras resenhas">
+            <a href="./resenha-emy-e-tom.html"><small>← Anterior</small><strong>Emy &amp; Tom: o amor que ninguém planejou</strong></a>
+            <a href="./resenha-livro2.html" class="prox"><small>Próxima →</small><strong>Harry Potter e a Câmara Secreta</strong></a>
+        </nav>
         
-        <section class="resenha-detalhada">
-            <h2>Resenha</h2>
-            <p>
-                "Há coisas que não se pode fazer junto sem acabar gostando um do outro, e derrubar um trasgo montanhês de quase quatro metros de altura é uma dessas coisas"
-☕
-Nossa história começa com a vida difícil de Harry Potter, um garoto órfão que vive com seus tios, os Dursley, que o tratam com grande indiferença e crueldade
-🍿
-Em seu décimo primeiro aniversário, depois de receber inúmeras cartas que seus tios o proíbem de ler, Harry descobre que é, na verdade, um bruxo e que foi aceito na Escola de Magia e Bruxaria de Hogwarts
-🍫
-Este revelação vem através de Hagrid, o guarda-caça de Hogwarts, que também revela a Harry que seus pais eram bruxos famosos, mortos por um bruxo das trevas chamado Voldemort
-☕
-Em Hogwarts, ele conhece Rony Weasley, um garoto que vem de uma família bruxa muito humilde, mas que acolhem Harry como parte deles
-🍿
-Lá ele também conhece Hermione Granger, uma garota nascida "trouxa" (não bruxos), muito inteligente e estudiosa, e acabam se tornando grandes amigos
-🍫
-Somos introduzidos ao mundo bruxo e à escola, onde Harry é selecionado para a Grifinória, uma das quatro casas que a escola possui, e acaba se destacando em
-algumas coisas, como o Quadribol (esporte bruxo), se tornando até parte do time de sua casa
-☕
-Sua fama por ter sobrevivido ao massacre de Voldemort que matou seus pais desperta o interesse de alguns e a ira de outros, como Draco Malfoy, um garoto arrogante e rico, que acaba se tornando rival de Harry na escola e o professor de poções, Severo Snape
-🍿
-A trama principal do livro gira em torno da Pedra Filosofal, um objeto mágico que concede a imortalidade e riqueza infinita, criada pelo diretor de Hogwarts, Alvo Dumbledore
-🍫
-Harry e seus amigos descobrem que a Pedra está escondida em Hogwarts e que alguém está tentando roubá-la com o objetivo de trazer Voldemort de volta
-☕
-Com a ajuda de Hermione e Rony, Harry desvenda pistas e enfrenta vários desafios que protegem a Pedra, demonstrando a importância da amizade e do trabalho em equipe
-Harry, então, confronta Quirrell, o professor de Defesa Contra as Artes das Trevas, que está sendo controlado por Voldemort
-🍫
-O livro aborda diversos temas como amizade, coragem e a descoberta da identidade de Harry, ele começa a entender quem é, e o papel que tem no mundo mágico, além de descobrir mais sobre sua família e conhecer a sensação de pertencimento, até então desconhecida
-☕
-É um livro que combina fantasia, mistério e aventura de forma magistral. J.K. Rowling cria um mundo rico e detalhado que continua a ganhar mais e mais leitores ao longo dos anos
-🍿
-Uma leitura essencial para os fãs de fantasia de todas as idades, é o livro que nos coloca dentro do mundo mágico e nos introduz à jornada de Harry
-🍫
-Em 2001, o livro ganhou uma adaptação cinematográfica que trouxe um grande e novo público ao livro do menino bruxo, apresentando-o definitivamente ao mundo, embora tenha algumas diferenças do livro, a história do filme se mantém fiel aos acontecimentos narrados.
-            </p>
-        </section>
     </main>
 
     <footer>
-        <p>&copy; 2024 Café pipoca e chocolate</p>
+        <div class="container">
+            <p class="rodape-grande">Histórias<br><em>em cartaz.</em></p>
+            <div class="rodape-grid">
+                <div>
+                    <h3>Café, Pipoca &amp; Chocolate</h3>
+                    <p style="margin-bottom:18px;max-width:380px">Transformando histórias em experiências. Resenhas de livros e filmes feitas com café meio frio, chocolate quente e muito carinho, direto de Tietê/SP. ☕🍿🍫</p>
+                    <div class="redes"><a class="rede" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.svg" alt="">Instagram</a><a class="rede" href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank" rel="noopener noreferrer"><img src="./images/youtube-icon.webp" alt="">YouTube</a><a class="rede" href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank" rel="noopener noreferrer"><img src="./images/tiktok.svg" alt="">TikTok</a><a class="rede" href="https://www.facebook.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/facebook.svg" alt="">Facebook</a><a class="rede" href="https://www.skoob.com.br/usuario/5628193" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span>Skoob</a><a class="rede" href="https://br.pinterest.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📌</span>Pinterest</a><a class="rede" href="https://k.kwai.com/u/@cafepipocaechocolate/B9CLl1fL" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>Kwai</a></div>
+                </div>
+                <div>
+                    <h3>Navegue</h3>
+                    <ul>
+                        <li><a href="./index.html">Início</a></li>
+                        <li><a href="./resenhas.html">Todas as resenhas</a></li>
+                        <li><a href="./sobre.html">Sobre a Giu</a></li>
+                        <li><a href="./sobre.html#parcerias">Parcerias &amp; Mídia Kit</a></li>
+                        <li><a href="./contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Categorias</h3>
+                    <ul><li><a href="./resenhas.html?cat=romance">💕 Romance</a></li><li><a href="./resenhas.html?cat=fantasia">🐉 Fantasia</a></li><li><a href="./resenhas.html?cat=classicos">🏛️ Clássicos</a></li><li><a href="./resenhas.html?cat=suspense">🌑 Suspense & sombrios</a></li><li><a href="./resenhas.html?cat=nacionais">🇧🇷 Nacionais</a></li><li><a href="./resenhas.html?cat=historias-reais">🕯️ Histórias reais</a></li><li><a href="./resenhas.html?cat=lendo-agora">📖 Lendo agora</a></li></ul>
+                </div>
+            </div>
+            <div class="copy">
+                <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
+                <span>Feito com ☕ 🍿 🍫</span>
+            </div>
+        </div>
     </footer>
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+    <script src="./js/script.js" defer></script>
 </body>
 </html>

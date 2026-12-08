@@ -1,0 +1,426 @@
+[
+  {
+    "num": 1,
+    "titulo": "Harry Potter e a Pedra Filosofal",
+    "autor": "J. K. Rowling",
+    "emoji": "🪄",
+    "cats": [
+      "Fantasia"
+    ],
+    "gancho": "“Há coisas que não se pode fazer junto sem acabar gostando um do outro, e derrubar um trasgo montanhês de quase…”",
+    "capa": "capadolivro1.jpg",
+    "nota": 4,
+    "ficha": {
+      "Autor": "J. K. Rowling",
+      "Editora": "Rocco",
+      "Gênero": "Fantasia",
+      "Páginas": "264",
+      "Data de Publicação": "1997"
+    },
+    "citacao": "\"Há coisas que não se pode fazer junto sem acabar gostando um do outro, e derrubar um trasgo montanhês de quase quatro metros de altura é uma dessas coisas\"",
+    "paragrafos": [
+      "Nossa história começa com a vida difícil de Harry Potter, um garoto órfão que vive com seus tios, os Dursley, que o tratam com grande indiferença e crueldade",
+      "Em seu décimo primeiro aniversário, depois de receber inúmeras cartas que seus tios o proíbem de ler, Harry descobre que é, na verdade, um bruxo e que foi aceito na Escola de Magia e Bruxaria de Hogwarts",
+      "Este revelação vem através de Hagrid, o guarda-caça de Hogwarts, que também revela a Harry que seus pais eram bruxos famosos, mortos por um bruxo das trevas chamado Voldemort",
+      "Em Hogwarts, ele conhece Rony Weasley, um garoto que vem de uma família bruxa muito humilde, mas que acolhem Harry como parte deles",
+      "Lá ele também conhece Hermione Granger, uma garota nascida \"trouxa\" (não bruxos), muito inteligente e estudiosa, e acabam se tornando grandes amigos",
+      "Somos introduzidos ao mundo bruxo e à escola, onde Harry é selecionado para a Grifinória, uma das quatro casas que a escola possui, e acaba se destacando em algumas coisas, como o Quadribol (esporte bruxo), se tornando até parte do time de sua casa",
+      "Sua fama por ter sobrevivido ao massacre de Voldemort que matou seus pais desperta o interesse de alguns e a ira de outros, como Draco Malfoy, um garoto arrogante e rico, que acaba se tornando rival de Harry na escola e o professor de poções, Severo Snape",
+      "A trama principal do livro gira em torno da Pedra Filosofal, um objeto mágico que concede a imortalidade e riqueza infinita, criada pelo diretor de Hogwarts, Alvo Dumbledore",
+      "Harry e seus amigos descobrem que a Pedra está escondida em Hogwarts e que alguém está tentando roubá-la com o objetivo de trazer Voldemort de volta",
+      "Com a ajuda de Hermione e Rony, Harry desvenda pistas e enfrenta vários desafios que protegem a Pedra, demonstrando a importância da amizade e do trabalho em equipe",
+      "Harry, então, confronta Quirrell, o professor de Defesa Contra as Artes das Trevas, que está sendo controlado por Voldemort",
+      "O livro aborda diversos temas como amizade, coragem e a descoberta da identidade de Harry, ele começa a entender quem é, e o papel que tem no mundo mágico, além de descobrir mais sobre sua família e conhecer a sensação de pertencimento, até então desconhecida",
+      "É um livro que combina fantasia, mistério e aventura de forma magistral. J.K. Rowling cria um mundo rico e detalhado que continua a ganhar mais e mais leitores ao longo dos anos",
+      "Uma leitura essencial para os fãs de fantasia de todas as idades, é o livro que nos coloca dentro do mundo mágico e nos introduz à jornada de Harry",
+      "Em 2001, o livro ganhou uma adaptação cinematográfica que trouxe um grande e novo público ao livro do menino bruxo, apresentando-o definitivamente ao mundo, embora tenha algumas diferenças do livro, a história do filme se mantém fiel aos acontecimentos narrados."
+    ]
+  },
+  {
+    "num": 2,
+    "titulo": "Harry Potter e a Câmara Secreta",
+    "autor": "J. K. Rowling",
+    "emoji": "🐍",
+    "cats": [
+      "Fantasia"
+    ],
+    "gancho": "“São as nossas escolhas, Harry, que revelam quem realmente somos, muito mais do que as nossas qualidades.”",
+    "capa": "capadolivro2.jpg",
+    "nota": 5,
+    "ficha": {
+      "Autor": "J. K. Rowling",
+      "Editora": "Rocco",
+      "Gênero": "Fantasia",
+      "Páginas": "288",
+      "Data de Publicação": "1998"
+    },
+    "citacao": "“ – São as nossas escolhas, Harry, que revelam quem realmente somos, muito mais do que as nossas qualidades.”",
+    "paragrafos": [
+      "Essa é a segunda parte da história de Harry, e ela começa com ele passando mais um verão desagradável na casa dos tios. Após um episódio desastroso, que contou com a aparição de um elfo doméstico chamado Dobby insistindo em evitar que Harry fosse para a escola de magia naquele ano, o garoto é resgatado por seu amigo Rony e os irmãos dele em um carro voador",
+      "Uma série de eventos perturbadores começa a ocorrer: vários alunos, animais e até fantasmas são encontrados petrificados. Somos apresentados á lenda da Câmara Secreta, e convidados a mergulhar mais fundo no passado da escola, revelando segredos e ameaças antigas",
+      "De acordo com a lenda, a Câmara pode ser aberta pelo herdeiro de Salazar Slytherin, fundador de Hogwarts e da casa Sonserina, e o monstro que reside nela “limparia” a escola dos “sangue-ruins” (bruxos nascidos trouxas)",
+      "Harry e seus amigos começam a investigar, e nosso protagonista descobre que é ofidioglota (alguém que fala a língua das cobras) e começa a ser apontado como suspeito dos acontecimentos, mas eles não desistem de seus objetivos, e continuam a busca pela Câmara Secreta",
+      "Somos apresentados ao novo professor de Defesa Contra as Artes das Trevas, já que no ano anterior, o professor Quirrell foi morto por Harry na batalha final. Gilderoy Lockhart é um bruxo vaidoso, famoso por seus livros, mas que acaba sendo descoberto como mentiroso no decorrer dos acontecimentos",
+      "Harry encontra, então, o diário de alguém chamado “Tom Riddle”, que mostra ao jovem bruxo que a Câmara foi aberta há 50 anos atrás e que o culpado tinha sido o guarda-caças de Hogwarts, e seu amigo, Hagrid",
+      "Desconfiado de que existe algo a mais, eles vão mais fundo na investigação para descobrir a verdade. Mas, em um dia, a irmã de Rony, Gina, é levada pelo monstro",
+      "Ele e Rony vão atrás dela seguindo algumas pistas e encontram a entrada da Câmara. Lá, Harry descobre que o herdeiro de Slytherin é o próprio Tom Riddle, que não passa de uma versão mais jovem de Lord Voldemort, revivido pelo diário, e que o monstro da Câmara é um basilisco",
+      "O livro continua focado nos temas que aborda, como a amizade, a coragem, o preconceito, a inclusão, e o amadurecimento dos personagens, além dos adicionais de mistério e investigação. Aprofundando os laços entre os personagens principais e superando novos desafios",
+      "É uma continuação emocionante, que adiciona camadas de complexidade, expandindo o universo. Com uma narrativa rica, personagens memoráveis e elementos cativantes, é uma leitura essencial para todas as idades e fãs de fantasia, que nos convida cada vez mais a mergulhar na jornada de Harry",
+      "Em 2002, o livro foi adaptado, assim como o seu anterior, e foi bem recebido pelo público e pela crítica, embora alguns tenham notado que o filme, assim como o livro, é um pouco mais complexo que o primeiro"
+    ]
+  },
+  {
+    "num": 3,
+    "titulo": "Luz Latente sobre o Subterrâneo dos Anti-Humanos — Vol. 1",
+    "autor": "Everton Gullar",
+    "emoji": "💡",
+    "cats": [
+      "Fantasia",
+      "Nacionais"
+    ],
+    "gancho": "“Nunca mais tinha conseguido sonhar com ela, mas nesses dias voltei a revê-la nos sonhos. Fiquei perto da morte e…”",
+    "capa": "capadolivro3.jpg",
+    "nota": 4,
+    "ficha": {
+      "Autor": "Everton Gullar",
+      "Editora": "Independente",
+      "Gênero": "Ficção",
+      "Páginas": "110",
+      "Data de Publicação": "2023"
+    },
+    "citacao": "“Nunca mais tinha conseguido sonhar com ela, mas nesses dias voltei a revê-la nos sonhos. Fiquei perto da morte e consegui sonhar com ela. E nos sonhos ela dizia para não desistir. Por isso eu decidi morrer lá fora, por ela.”",
+    "paragrafos": [
+      "O livro é uma obra que mergulha nas profundezas da emoção humana, explorando temas de amor, perda, vingança e justiça",
+      "A história gira em torno de Solum Vindex, um homem que retorna à sua vida após anos de escuridão e desespero, impulsionado pelo amor por sua filha, Dulcis",
+      "No entanto, ele se vê confrontado com um mundo cruel e injusto, onde o sistema destruiu tudo o que ele tentava reconstruir",
+      "A narrativa mescla ficção e realidade de forma habilidosa, levando o leitor a refletir sobre questões profundas de moralidade e ética",
+      "A jornada emocional de Solum é intensamente cativante, enquanto ele luta para encontrar sua própria versão de justiça dentro da escuridão que o cercou",
+      "Um dos aspectos mais marcantes do livro é a maneira como ele provoca discussões entre razão e emoção. Os leitores são desafiados a questionar o que é certo e o que é errado, quem são os verdadeiros vilões e até onde vai o amor de um pai por sua filha",
+      "A decisão de Solum de buscar vingança pela injustiça cometida contra sua filha levanta questões éticas complexas, deixando o leitor envolvido em um debate interno emocionalmente intenso",
+      "A escrita do autor é descrita como viciante, simples, comovente e surpreendente. Cada página é uma jornada emocional, deixando o leitor ansioso para descobrir como os eventos a seguir e quais serão as consequências das escolhas dos personagens",
+      "Os personagens são habilmente construídos, com destaque para Calavera, uma mulher forte e determinada que revela seu lado mais suave ao longo da narrativa",
+      "Sua relação com Solum adiciona uma dimensão adicional à história, destacando os laços de amizade e solidariedade que transcendem as circunstâncias",
+      "Com uma escrita envolvente e personagens cativantes, é uma leitura que deixa uma marca duradoura na mente e no coração do leitor."
+    ]
+  },
+  {
+    "num": 4,
+    "titulo": "Cuidado com o que Vem das Águas",
+    "autor": "Josy Souza",
+    "emoji": "🌊",
+    "cats": [
+      "Fantasia",
+      "Nacionais"
+    ],
+    "gancho": "“Ele era o mais belo entre todos os homens. Arrancava suspiros até das mais sérias e comprometidas. Lena não…”",
+    "capa": "capadolivro4.jpg",
+    "nota": 4,
+    "ficha": {
+      "Autor": "Josy Souza",
+      "Editora": "Códice",
+      "Gênero": "Mitos e Lendas",
+      "Páginas": "7",
+      "Data de Publicação": "2022"
+    },
+    "citacao": "\"Ele era o mais belo entre todos os homens. Arrancava suspiros até das mais sérias e comprometidas. Lena não conseguia desviar o olhar, como todas as demais mulheres ali.\"",
+    "paragrafos": [
+      "Um conto envolvente que mergulha nas profundezas do folclore brasileiro para criar uma história cativante e misteriosa",
+      "Inspirado na rica tradição de contos populares, a história nos apresenta uma jovem protagonista que se vê envolvida com seres misteriosos das águas, desafiando as crenças e os limites da realidade",
+      "Lena, é uma jovem corajosa e curiosa, e ao auge dos seus 15 anos enfrenta as consequências de seu envolvimento com um homem, desconhecido, que a seduziu e depois desapareceu",
+      "Ela se vê grávida, e sozinha, sem nenhum sinal daquele que tirou sua pureza e lhe deu um filho. Tentando de tudo para que ambos sobrevivam",
+      "Anos depois, com seu filho doente, ela recebe uma visita e uma ajuda que jamais imaginaria, vendo, pela primeira vez, uma perspectiva de esperança de um final feliz em sua vida",
+      "Uma das maiores qualidades do conto é sua habilidade em criar uma ambientação rica e vívida, que nos transporta para as margens dos rios e as profundezas das águas",
+      "A narrativa flui suavemente, mantendo o leitor cativado do início ao fim",
+      "Um dos pontos altos do conto é seu final surpreendente, que pega o leitor de surpresa e adiciona uma camada adicional de complexidade e profundidade à história",
+      "É um desfecho que provoca reflexão e deixa uma impressão duradoura, convidando o leitor a questionar sobre os limites da realidade e da ficção."
+    ]
+  },
+  {
+    "num": 5,
+    "titulo": "O Poderoso Chefão",
+    "autor": "Mario Puzo",
+    "emoji": "🌹",
+    "cats": [
+      "Clássicos",
+      "Suspense"
+    ],
+    "gancho": "“Se a vida lhe negar um sonho, seja forte o suficiente para lhe negar uma lágrima.”",
+    "capa": "capadolivro5.jpg",
+    "nota": 4,
+    "ficha": {
+      "Autor": "Mario Puzo",
+      "Editora": "Record",
+      "Gênero": "Policial",
+      "Páginas": "464",
+      "Data de Publicação": "1969"
+    },
+    "citacao": "“Se a vida lhe negar um sonho, seja forte o suficiente para lhe negar uma lágrima.”",
+    "paragrafos": [
+      "Este livro é um mergulho no mundo da máfia ítalo-americana, concentrando-se na família Corleone e seu líder, Don Vito Corleone",
+      "O enredo gira em torno de como a família Corleone opera nos bastidores do crime organizado, lidando com disputas internas, rivais e a política dos anos 1940 e 1950. Explora temas como lealdade, vingança, poder e corrupção, retratando o lado humano dos personagens, mesmo aqueles envolvidos em atos de brutalidade",
+      "Don Vito é um homem de princípios rígidos, com um código de honra, que se vê obrigado a fazer escolhas complexas em prol de sua família e seu legado. Temido e respeitado, é hábil na resolução de problemas de forma “extra-judicial”, preferindo sempre a diplomacia à violência",
+      "O autor habilmente apresenta os dilemas morais enfrentados pelos personagens enquanto eles tomam decisões difíceis para proteger seus interesses e sua reputação. Criou personagens complexos, como Michael Corleone, o filho mais novo de Don Vito, que vai de alguém que tenta se afastar dos negócios da família a um líder implacável.",
+      "A narrativa é densa e repleta de detalhes, se aprofundando nos pensamentos e motivações dos personagens principais e secundários. Os diálogos são afiados e cheios de significados, contribuindo para a atmosfera intensa da história, oferecendo uma visão íntima do funcionamento da máfia, suas regras e códigos.",
+      "A obra é tanto um estudo sobre o poder e suas consequências, quanto um drama familiar, com conflitos emocionais profundos e dilemas éticos que ressoam com os leitores, que mergulha no coração sombrio da máfia e na complexidade das relações humanas, dentro e fora da lei",
+      "Em 1972 o livro ganhou uma adaptação cinematográfica, que viria a ser uma trilogia, dirigida pelo aclamado Francis Ford Coppola, reforçando o status de culto da obra, tornando-a ainda mais icônica",
+      "O primeiro filme da trilogia é considerado por muitos como uma obra-prima cinematográfica. Acompanhando a maior parte dos acontecimentos do livro. A narrativa gira em torno de Don Vito Corleone, o patriarca da família, que tenta equilibrar a gestão de seus negócios ilícitos com a proteção de seus entes queridos. A história também foca em Michael Corleone, o filho mais novo de Vito, que inicialmente quer se distanciar do império criminoso da família, mas é inevitavelmente atraído para ele.",
+      "Já o segundo filme parte para duas ramificações que não necessariamente são explicadas na leitura, um lado narra o passado de Vito Corleone e sua ascensão ao poder como imigrante na Nova York do início do século XX. Por outro lado, segue Michael Corleone nos anos 1950 enquanto luta para consolidar e expandir o império da família",
+      "O capítulo final da trilogia, embora considerado o mais fraco dos três, ainda assim oferece um encerramento digno para a saga dos Corleone. Agora envelhecido e cansado, Michael Corleone tenta legitimar os negócios da família e se redimir pelos pecados do passado. A trama envolve a tentativa de Michael de sair do mundo do crime e de proteger sua família de novas ameaças, enquanto lida com a culpa e o arrependimento que acumulou ao longo dos anos"
+    ]
+  },
+  {
+    "num": 6,
+    "titulo": "Harry Potter e o Prisioneiro de Azkaban",
+    "autor": "J. K. Rowling",
+    "emoji": "🦌",
+    "cats": [
+      "Fantasia"
+    ],
+    "gancho": "“Aqueles que nos amam nunca nos deixam de verdade.”",
+    "capa": "capadolivro6.jpg",
+    "nota": 5,
+    "ficha": {
+      "Autor": "J. K. Rowling",
+      "Editora": "Rocco",
+      "Gênero": "Fantasia",
+      "Páginas": "384",
+      "Data de Publicação": "1999"
+    },
+    "citacao": "“Aqueles que nos amam nunca nos deixam de verdade.”",
+    "paragrafos": [
+      "O terceiro livro da série continua a acompanhar o bruxo Harry Potter, desta vez durante seu terceiro ano na Escola de Magia",
+      "Neste ano, a escola está sob a vigilância dos guardas da prisão dos bruxos, os Dementadores, criaturas cruéis e sombrias, que foram trazidos para proteger os estudantes de um prisioneiro perigoso que escapou: Sirius Black, conhecido por ser um leal seguidor de Voldemort e que supostamente traiu os pais de Harry",
+      "Mais um ano, somos apresentados a um novo professor da matéria de Defesa Contra as Artes das Trevas, Remo Lupin, amigo antigo dos pais de Harry",
+      "Os Dementadores são criaturas que se alimentam de lembranças ruins e conturbadas, por isso demonstram interesse em Harry, já que o seu passado contém diversos acontecimentos",
+      "Nosso protagonista começa a descobrir mais sobre a verdade a respeito de Sirius Black e mais sobre a sua própria família. Conforme ele e sua amigos investigam, ele descobre que Black é seu padrinho e que talvez não seja tão vilão assim",
+      "Eles confrontam o verdadeiro traidor de seus pais, Pedro Pettigrew, que está em busca do retorno de seu mestre, o Lord Voldemort. Mais uma vez, somos convidados a visitar o passado de Hogwarts, e o passado de alguns personagens. Um novo elemento muito bem inserido são as viagens no tempo, que Harry e Hermione usam para tentar inocentar o nome de Sirius",
+      "Este livro é amplamente considerado um ponto de virada na série, introduzindo elementos mais sombrios e expandindo significativamente o mundo mágico, elevando a série a novos patamares emocionais e trazendo informações que têm um impacto duradouro dentro do desenvolvimento da série",
+      "Explora, além dos temas já conhecidos, perdas, traumas e complexidades. Os personagens começam a demonstrar amadurecimento, deixando para trás os traços infantis e começando a se tornarem adolescentes, e seguem cativando os leitores ao redor do mundo, explorando, também, o mundo mágico criado pela autora e seus elementos",
+      "Em 2004 o livro ganha a sua adaptação, que é considerado o melhor filme por uma grande maioria de fãs, e que, assim como o livro, traz esse aspecto mais adulto e não tão infantil à saga do menino bruxo, e com muito mais detalhes sobre a história que seus anteriores."
+    ]
+  },
+  {
+    "num": 7,
+    "titulo": "Corte de Névoa e Fúria",
+    "autor": "Sarah J. Maas",
+    "emoji": "🌌",
+    "cats": [
+      "Fantasia",
+      "Romance"
+    ],
+    "gancho": "“Às pessoas que olham para as estrelas e desejam, Rhys. -Às estrelas que ouvem e aos sonhos que são atendidos.”",
+    "capa": "corte-de-nevoa-e-furia.png",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Sarah J. Maas",
+      "Editora": "Galera",
+      "Gênero": "Romance & Fantasia",
+      "Páginas": "658",
+      "Data de Publicação": "2016"
+    },
+    "citacao": "\"-Às pessoas que olham para as estrelas e desejam, Rhys. -Às estrelas que ouvem e aos sonhos que são atendidos.”",
+    "paragrafos": [
+      "É o segundo livro da série da história de Feyre Archeron, que começou em \"Corte de Espinhos e Rosas\".",
+      "A história continua após os eventos do primeiro livro, onde Feyre, uma jovem caçadora, foi transformada em uma feérica e levada para a corte de Tamlin, o Grão-Senhor da Corte Primaveril",
+      "No entanto, apesar de sua aparente felicidade, Feyre enfrentou traumas significativos e perigos mortais e mergulha profundamente nas consequências emocionais desses traumas",
+      "Ela está comprometida com Tamlin, mas a relação deles se tornou tensa e sufocante. Quando Feyre é resgatada por Rhysand, o Grão-Senhor da Corte Noturna, em uma reviravolta surpreendente, a história ganha um novo rumo",
+      "A partir desse ponto, a trama se desenrola em uma intrincada rede de política, poder e traição nas cortes e  Feyre é levada para a Corte Noturna, onde ela descobre que há muito mais acontecendo do que ela imaginava",
+      "Ela começa a treinar suas habilidades e a se envolver mais profundamente com Rhysand, que começa a mudar na visão da jovem, e ela começa a perceber que não conhece metade da história que agora faz parte",
+      "O cruel e temido Grão-Senhor, agora estranhamente sedutor e não tão mal assim, mostra para ela a vida que ela realmente merece ter e o local onde ela parece pertencer",
+      "Uma das forças deste livro é o desenvolvimento dos personagens. Feyre cresce consideravelmente à medida que enfrenta desafios e descobre mais sobre si mesma",
+      "Além disso, a autora explora relacionamentos complexos e desenvolve personagens secundários que desempenham papéis significativos na história",
+      "Sarah J. Maas cria um mundo rico e envolvente, repleto de magia, criaturas fantásticas e intriga política. Sua escrita é descritiva e emotiva, fazendo com que os leitores se sintam profundamente conectados aos personagens e ao universo que ela criou",
+      "A trama é cheia de reviravoltas surpreendentes e momentos emocionantes que mantêm os leitores ansiosos por mais."
+    ]
+  },
+  {
+    "num": 8,
+    "titulo": "Um Paraíso para Dante",
+    "autor": "Silvana Barbosa",
+    "emoji": "🚒",
+    "cats": [
+      "Romance",
+      "Nacionais"
+    ],
+    "gancho": "“Uma família. Filhos. O amor incondicional deles. Ele compreendia Caitlin. Era tudo o que ele também queria. Não…”",
+    "capa": "um-paraiso-para-dante.png",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Silvana Barbosa",
+      "Editora": "Independente",
+      "Gênero": "Comédia Romântica",
+      "Páginas": "178",
+      "Data de Publicação": "2021"
+    },
+    "citacao": "\"Uma família. Filhos. O amor incondicional deles. Ele compreendia Caitlin. Era tudo o que ele também queria. Não imediatamente, mas... agora que ela falava sobre isso... Parecia bom demais!\"",
+    "paragrafos": [
+      "O nosso protagonista Dante é um homem criado através de muita dificuldade por sua mãe sozinha, e hoje é capitão dos bombeiros",
+      "Ele vive muito bem, consegue ajudar sua mãe, adora seu trabalho e amigos",
+      "Caitlin, é  uma das melhores amigas de Dante, é gerente de livraria e ama o que faz, mas sente falta de uma coisa que a faria muito feliz: ser mãe",
+      "Porém nenhum de seus relacionamentos anteriores foram bons o suficiente para isso, então ela decide que vai fazer uma inseminação artificial",
+      "Quando ela conta a ideia para Dante, ele faz uma proposta que dificilmente recusaria: ser o pai do bebê",
+      "Ele gostava muito dela e adoraria ter um filho, mas não tinha interesse em relacionamento sério, então achou uma ótima oportunidade",
+      "Dante já sentia algo por Caitlin, e já tinha planos de avançar na amizade com ela, mas esse novo \"plano\" em conjunto só os aproximou",
+      "O romance entre eles acontece de maneira muito natural, divertida e gostosa, e é muito legal acompanhar o desenvolvimento do relacionamento deles durante a gravidez",
+      "Os amigos Mike, Noelle, Lila e Logan roubam a cena por diversas vezes e deixam a história mais divertida",
+      "Dona Glória, mãe de Dante, também tem uma grande importância na formação dessa família, com todo o seu apoio e experiência",
+      "A autora tem uma escrita muito fluida e leve. É um livro curto, mas ótimo para descontrair, e para quem é fã de um romance com um final gostoso e de deixar o coração quentinho"
+    ]
+  },
+  {
+    "num": 9,
+    "titulo": "Para Casar com um Capitão",
+    "autor": "Silvana Barbosa",
+    "emoji": "⚓",
+    "cats": [
+      "Romance",
+      "Nacionais"
+    ],
+    "gancho": "“Isso mesmo. Um bom marido. O seu marido. E o mais apaixonado dos homens. Eu te amo, Stephie. - Alexander encostou…”",
+    "capa": "para-casar-com-um-capitao.jpg",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Silvana Barbosa",
+      "Editora": "Independente",
+      "Gênero": "Romance de Época",
+      "Páginas": "186",
+      "Data de Publicação": "2023"
+    },
+    "citacao": "\"-Isso mesmo. Um bom marido. O seu marido. E o mais apaixonado dos homens. Eu te amo, Stephie. - Alexander encostou sua testa na de Stephanie. - Por favor, me aceite. Nem que seja para ter oportunidade de se vingar e puxar minha orelha todos os dias.\"",
+    "paragrafos": [
+      "Esse é o primeiro livro da trilogia spin-off da série Libertinos. Nele acompanhamos a história de Stephanie, irmã de Matthew do livro \"Eu Fico com Ela\" e Alexander, irmão de Juliet do livro \"Por Você\"",
+      "Alex, um capitão em busca de descanso, vê seus planos mudarem ao cruzar o caminho da incomum Stephanie. Enquanto a sociedade a vê como uma senhorita pouco sociável, ela tem ambições literárias audaciosas",
+      "Eles tinham muitos conhecidos em comum, mas não se conheciam oficialmente, e é aí que os planos de Lady Verre e Lady Price entram em ação para juntar os dois, já que ambos eram solteiros e a última coisa que pensavam era em casamento",
+      "Alexander era exatamente o que Stephanie precisava em seus assuntos literários, já que seu sonho era ver seus livros de ação e suspense publicados",
+      "À medida que os protagonistas se veem envolvidos em uma parceria inusitada, a conexão entre eles começa a ficar clara, e somos envolvidos nesse romance que surge",
+      "O contexto de uma Londres cheia de intrigas sociais e personalidades marcantes, uma mocinha convicta,  de personalidade forte e um libertino que só procurava sossego, aliado à intervenção de madrinhas casamenteiras, cria uma atmosfera cativante",
+      "A autora nos apresenta uma trama explosiva, repleta de reviravoltas e paixões, tornando a obra cativante para os amantes de romances históricos"
+    ]
+  },
+  {
+    "num": 10,
+    "titulo": "Dom Quixote",
+    "autor": "Miguel de Cervantes",
+    "emoji": "🛡️",
+    "cats": [
+      "Clássicos"
+    ],
+    "gancho": "“À força de tanto ler e imaginar, fui me distanciando da realidade ao ponto de já não poder distinguir em que…”",
+    "capa": "Dom-Quixote.png",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Miguel de Cervantes",
+      "Editora": "Pé da letra",
+      "Gênero": "Ficção",
+      "Páginas": "239",
+      "Data de Publicação": "1605"
+    },
+    "citacao": "\"À força de tanto ler e imaginar, fui me distanciando da realidade ao ponto de já não poder distinguir em que dimensão vivo\"",
+    "paragrafos": [
+      "A história é uma sátira brilhante dos romances de cavalaria que eram populares na época, mas transcende seu contexto histórico para abordar questões mais amplas da natureza da realidade e da busca da verdade",
+      "A trama central gira em torno de Alonso Quixano, um nobre rural que enlouquece após a leitura excessiva de romances de cavalaria",
+      "Adotando o nome de Dom Quixote, ele decide se tornar um cavaleiro andante e parte em uma série de aventuras idealizadas. Ele acredita que está destinado a reviver a era de ouro dos cavaleiros, combatendo o mal e protegendo os oprimidos",
+      "Ele é simultaneamente um sonhador idealista e um homem desequilibrado, cujas percepções distorcidas da realidade o levam a empreender aventuras absurdas",
+      "Seu fiel escudeiro, Sancho Pança, é um contraponto perfeito, representando o senso comum e a visão pragmática da vida",
+      "A relação entre esses dois personagens é a espinha dorsal do romance, proporcionando momentos de comédia, ternura e reflexão",
+      "O autor adota uma abordagem metaficcional, apresentando Dom Quixote como um personagem que está ciente de sua própria existência como personagem em um romance",
+      "Aborda temas como loucura, idealismo, verdade e ilusão. Ele questiona a validade das histórias românticas e destaca as consequências da busca incessante por um ideal inatingível",
+      "Sua prosa é rica em ironia e humor, proporcionando uma experiência de leitura rica e multifacetada",
+      "Com sua complexidade narrativa, personagens memoráveis e profundidade filosófica, o romance de Miguel de Cervantes é uma leitura essencial para qualquer amante da literatura clássica."
+    ]
+  },
+  {
+    "num": 11,
+    "titulo": "Corte de Asas e Ruína",
+    "autor": "Sarah J. Maas",
+    "emoji": "🪽",
+    "cats": [
+      "Fantasia",
+      "Romance"
+    ],
+    "gancho": "“Sempre considerei a morte como um tipo de boas-vindas pacífico; uma cantiga doce e triste que me atrairia para o…”",
+    "capa": "corte-de-Asas-e-Ruina.jpg",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Sarah J. Maas",
+      "Editora": "Galera Record",
+      "Gênero": "Romance & Fantasia",
+      "Páginas": "689",
+      "Data de Publicação": "2017"
+    },
+    "citacao": "\"Sempre considerei a morte como um tipo de boas-vindas pacífico; uma cantiga doce e triste que me atrairia para o que quer que esperasse depois.\"",
+    "paragrafos": [
+      "\"Corte de Asas e Ruína\" é o terceiro livro da série \"Corte de Espinhos e Rosas\" da autora Sarah J. Maas",
+      "Neste livro, Feyre enfrenta desafios ainda maiores, pois ela tenta conciliar seu passado humano e sua nova identidade como feérica",
+      "A tensão política entre as diferentes cortes atinge seu auge, enquanto Feyre se envolve em tramas e conspirações que moldam o destino de seu mundo",
+      "Ela amadurece ainda mais à medida que enfrenta suas próprias inseguranças e traumas passados. A relação entre Feyre e Rhysand, continua a ser um destaque, com Maas explorando as complexidades do amor, da confiança e do comprometimento",
+      "Os personagens secundários, em especial o círculo íntimo de Feyre e Rhysand, são desenvolvidos e explorados, fazendo com que os leitores acabem se apaixonando por eles, se envolvendo em seus desafios e relacionamentos",
+      "A guerra, que chega as cortes nesse livro, é bem elaborada descrita. Com sentimentos e acontecimentos intensos. Assim como novas tomadas de decisões e novos elementos surpresas são adicionados à história",
+      "Além disso, o mundo rico e vibrante que a autora criou é mais uma vez um elemento fundamental da narrativa. A exploração de diferentes cortes, cada uma com sua própria cultura e desafios únicos, enriquece o cenário e oferece uma variedade de experiências para os personagens e leitores",
+      "A trama é repleta de reviravoltas, ação intensa e momentos emocionantes, mantendo uma atmosfera de suspense ao longo do livro. Elementos de romance, magia e política são habilmente entrelaçados, criando uma narrativa envolvente",
+      "Para aqueles que apreciam romances de fantasia épicos com uma dose saudável de intriga política e paixão arrebatadora, este livro é uma leitura obrigatória."
+    ]
+  },
+  {
+    "num": 12,
+    "titulo": "O Rei da Terra do Nunca",
+    "autor": "Nikki St. Crowe",
+    "emoji": "🧚",
+    "cats": [
+      "Romance",
+      "Suspense"
+    ],
+    "gancho": "“Bom. Ela precisa saber... não há cavaleiros brancos aqui. Apenas monstros. E eu sou o pior”",
+    "capa": "o-rei-da-terra-do-nunca.jpg",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Nikki St. Crowe",
+      "Editora": "Universo dos livros",
+      "Gênero": "Dark Romance",
+      "Páginas": "208",
+      "Data de Publicação": "2023"
+    },
+    "citacao": "\"Bom. Ela precisa saber... não há cavaleiros brancos aqui. Apenas monstros. E eu sou o pior\"",
+    "paragrafos": [
+      "O livro é  uma imersão audaciosa e envolvente em uma releitura sombria e sensual da clássica história de Peter Pan, Wendy e os Garotos Perdidos",
+      "A história é centrada na família Darling, onde todas as mulheres desaparecem ao atingirem a idade de dezoito anos, voltando posteriormente destruídas",
+      "A tensão cresce na véspera do aniversário de dezoito anos de Winnie Darling, quando sua mãe toma medidas desesperadas para protegê-la do destino sombrio que assola a linhagem familiar",
+      "A narrativa promete uma abordagem única, desafiando a percepção tradicional de Hook como o vilão e desvendando camadas mais complexas nos personagens",
+      "A ambientação sombria e perversa do clássico conto de fadas adiciona uma nova dimensão à trama, enquanto os Garotos Perdidos assumem papéis intrigantes e perturbadores",
+      "A fusão de elementos dark, relacionamentos quentes e conturbados, juntamente com personagens impiedosos, promete criar uma atmosfera intensa e cheia de reviravoltas",
+      "À medida que o rei da Terra do Nunca se prepara para capturar Winnie, as expectativas do leitor são alimentadas por uma narrativa que promete explorar a psicologia dos personagens e os limites morais de suas ações",
+      "É uma leitura emocionante e sexy, redefinindo um clássico para os amantes de romances dark e fãs de histórias que desafiam convenções."
+    ]
+  },
+  {
+    "num": 13,
+    "titulo": "Verity",
+    "autor": "Colleen Hoover",
+    "emoji": "🖋️",
+    "cats": [
+      "Suspense"
+    ],
+    "gancho": "“O que você vai ler às vezes terá um gosto tão ruim que terá vontade de cuspir. Mas vai engolir essas palavras a…”",
+    "capa": "Verity.jpg",
+    "nota": 5,
+    "ficha": {
+      "Autor": "Colleen Hoover",
+      "Editora": "Galera Record",
+      "Gênero": "Thriller Psicológico",
+      "Páginas": "320",
+      "Data de Publicação": "2020"
+    },
+    "citacao": "\"O que você vai ler às vezes terá um gosto tão ruim que terá vontade de cuspir. Mas vai engolir essas palavras a ponto de elas fazerem parte de você, das suas vísceras, a ponto de elas te machucarem. E mesmo com esse meu aviso generoso... Vai continuar ingerindo minhas palavras, porque este é você. Humano. Curioso. Pode continuar.\"",
+    "paragrafos": [
+      "O livro nos apresenta Verity Crawford, autora de uma série de sucesso, que está no auge do sucesso, que é terrivelmente interrompido por um acidente que a deixa sem condições de terminar a história",
+      "É nesse contexto, que seu marido, Jeremy sai em busca de uma autora que possa concluir os livros e entregar aos fãs o que agora Verity não pode",
+      "Somos, então, apresentados à Lowen, uma escritora que está à beira da falência e concorda em escrever a série, sob um pseudônimo, para salvar sua carreira",
+      "Para entender melhor a mente criativa da autora, Lowen vai passar uns dias na casa dos Crawford, e acaba imersa no escritório de Verity, onde acha os rascunhos de uma terrível autobiografia, que detalha os bastidores das tragédias que rondam a família",
+      "Agora ela está confusa com o que leu, envolvida em uma rede de mentiras e segredos aterrorizantes, e atraída por Jeremy",
+      "Lowen já não sabe mais o que é verdade ou mentira, e onde ela se encaixa nesse jogo macabro criado por Verity",
+      "A trama desenrola-se com reviravoltas surpreendentes, enquanto os personagens são habilmente desenvolvidos",
+      "A dualidade entre realidade e ficção é explorada de forma fascinante, levantando questões profundas sobre a natureza da escrita e da verdade, mesclando suspense e romance de maneira hábil",
+      "Um livro fluido e envolvente da autora contribui para uma experiência de leitura cativante, culminando em um desfecho que deixa uma impressão duradoura"
+    ]
+  }
+]

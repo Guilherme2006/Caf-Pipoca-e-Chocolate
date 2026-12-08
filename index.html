@@ -1,311 +1,352 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resenha de Livros - Café pipoca e chocolate</title>
+    <title>Café, Pipoca &amp; Chocolate | Histórias em Cartaz</title>
+    <meta name="description" content="Resenhas de livros e filmes da Giu, direto de Tietê/SP. Transformando histórias em experiências, com post novo todo dia.">
+    <meta name="theme-color" content="#341f1f">
+    <meta property="og:title" content="Café, Pipoca &amp; Chocolate | Histórias em Cartaz">
+    <meta property="og:description" content="Resenhas de livros e filmes da Giu, direto de Tietê/SP. Transformando histórias em experiências, com post novo todo dia.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
-
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./resenhas.html">Resenhas</a></li>
-                <li><a href="./contato.html">Contato</a></li>
-            </ul>
-        </nav>
-        <div class="logo-ribbon">
-            <span class="logo-text">Café Pipoca & Chocolate</span>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+        <div class="container">
+            <a href="./index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
+                <span class="logo-text">Café Pipoca &amp; Chocolate</span>
+            </a>
+            <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="./index.html" aria-current="page">Início</a></li>
+                    <li><a href="./resenhas.html">Resenhas</a></li>
+                    <li><a href="./sobre.html">Sobre</a></li>
+                    <li><a href="./sobre.html#parcerias">Parcerias</a></li>
+                    <li><a href="./contato.html" class="nav-cta">Fale comigo</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
-    <ul class="main-menu">
-        <li>
-            <a href="#">Livros</a>
-            <ul class="sub-menu">
-                <li><a href="./SubMenu/Livros/Romance.html">Romance</a></li>
-                <li><a href="./SubMenu/Livros/Ficcao.html">Ficção</a></li>
-                <li><a href="./SubMenu/Livros/Aventura.html">Aventura</a></li>
-            </ul>
-        </li>
-        <li>
-            <a href="#">Filmes</a>
-            <ul class="sub-menu">
-                <li><a href="./SubMenu/Livros/Romance.html">Romance</a></li>
-                <li><a href="./SubMenu/Livros/Ficcao.html">Ficção</a></li>
-                <li><a href="./SubMenu/Livros/Aventura.html">Aventura</a></li>
-            </ul>
-        </li>
-        <li>
-            <a href="#">Series</a>
-            <ul class="sub-menu">
-                <li><a href="./SubMenu/Livros/Romance.html">Romance</a></li>
-                <li><a href="./SubMenu/Livros/Ficcao.html">Ficção</a></li>
-                <li><a href="./SubMenu/Livros/Aventura.html">Aventura</a></li>
-            </ul>
-        </li>
-        <li>
-            <a href="#">Animes</a>
-            <ul class="sub-menu">
-                <li><a href="./SubMenu/Livros/Romance.html">Romance</a></li>
-                <li><a href="./SubMenu/Livros/Ficcao.html">Ficção</a></li>
-                <li><a href="./SubMenu/Livros/Aventura.html">Aventura</a></li>
-            </ul>
-        </li>
-        <li>
-            <a href="#">Autores</a>
-            <ul class="sub-menu">
-                <li><a href="./SubMenu/Livros/Romance.html">Romance</a></li>
-                <li><a href="./SubMenu/Livros/Ficcao.html">Ficção</a></li>
-                <li><a href="./SubMenu/Livros/Aventura.html">Aventura</a></li>
-            </ul>
-        </li>
-        <li><a href="#">Textos Autorais</a></li>
-        <li><a href="#">Diário de Leitura</a></li>
-        <li><a href="#">Diversos</a></li>
-    </ul>
-    <div class="carousel-container">
-        <h2>Últimas Resenhas</h2>
-        <div class="carousel">
-            <div class="carousel-inner">
-                <!-- Clones para rotação infinita -->
-                <div class="carousel-item">
-                    <a href="./resenha-livro1.html" class="no-style">
-                        <img src="./images/capadolivro1.jpg" alt="Harry Potter e a Pedra Filosofal">
-                        <h3>Harry Potter e a Pedra Filosofal</h3>
-                    </a>
-                    <div class="stars">★★★★☆</div>
-                </div>
 
-                <div class="carousel-item">
-                    <a href="./resenha-livro2.html" class="no-style">
-                        <img src="./images/capadolivro2.jpg" alt="Harry Potter e a Camara Secreta">
-                        <h3>Harry Potter e a Camara Secreta</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
+    <main id="conteudo">
+        <section class="hero">
+            <div class="container">
+                <div class="letreiro">
+                    <span class="selo">📍 Tietê/SP · post novo todo dia</span>
+                    <h1>Histórias <em>em cartaz</em></h1>
+                    <p class="lead">Transformando histórias em experiências. Resenhas de livros e filmes servidas com café meio frio, pipoca e chocolate quente.</p>
+                    <div class="acoes">
+                        <a href="./resenhas.html" class="btn">🎟️ Ver a programação</a>
+                        <a href="https://www.instagram.com/cafepipocaechocolate/" class="btn btn-amarelo" target="_blank" rel="noopener">Seguir no Instagram</a>
+                    </div>
                 </div>
-
-                <div class="carousel-item">
-                    <a href="./resenha-livro3.html" class="no-style">
-                        <img src="./images/capadolivro3.jpg"
-                            alt="luz latente sobre o subterrâneo dos anti-humanos vol 1">
-                        <h3>luz latente sobre o subterrâneo dos anti-humanos vol 1</h3>
-                    </a>
-                    <div class="stars">★★★★☆</div>
+                <div class="hero-foto">
+                    <svg class="selo-giratorio" viewBox="0 0 300 300" aria-hidden="true">
+                        <defs><path id="circulo" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/></defs>
+                        <text><textPath href="#circulo">☕ café · 🍿 pipoca · 🍫 chocolate · histórias em cartaz ·</textPath></text>
+                    </svg>
+                    <img src="./images/resenhista.jpg" alt="Giulianna, a resenhista do Café Pipoca & Chocolate">
+                    <span class="flutuante f1" aria-hidden="true">🍿</span>
+                    <span class="flutuante f2" aria-hidden="true">☕</span>
+                    <span class="flutuante f3" aria-hidden="true">🍫</span>
                 </div>
-
-                <div class="carousel-item">
-                    <a href="./resenha-livro4.html" class="no-style">
-                        <img src="./images/capadolivro4.jpg" alt="Cuidado Com O Que Vem Das Águas">
-                        <h3>Cuidado Com O Que Vem Das Águas</h3>
-                    </a>
-                    <div class="stars">★★★★☆</div>
-                </div>
-
-                <div class="carousel-item">
-                    <a href="./resenha-livro5.html" class="no-style">
-                        <img src="./images/capadolivro5.jpg" alt="O Poderoso Chefão">
-                        <h3>O Poderoso Chefão</h3>
-                    </a>
-                    <div class="stars">★★★★☆</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro6.html" class="no-style">
-                        <img src="./images/capadolivro6.jpg" alt="Harry Potter e o Prisioneiro de Azkaban">
-                        <h3>Harry Potter e o Prisioneiro de Azkaban</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-
-                <!-- Repetição dos itens para efeito infinito -->
-                <div class="carousel-item">
-                    <a href="link-do-livro" class="no-style">
-                        <img src="./images/como-eu-era-antes-de-voce.jpg" alt="As Cinco Feridas Emocionais">
-                        <h3>As Cinco Feridas Emocionais</h3>
-                    </a>
-                    <div class="stars">★★★★☆</div>
-                </div>
-
-                <div class="carousel-item">
-                    <a href="./resenha-livro1.html" class="no-style">
-                        <img src="./images/o-sorriso-das-mulheres.jpg" alt="O Sorriso das Mulheres">
-                        <h3>O Sorriso das Mulheres</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro7.html" class="no-style">
-                        <img src="./images/corte-de-nevoa-e-furia.png" alt="corte de nevoa e furia">
-                        <h3>corte de nevoa e furia</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro8.html" class="no-style">
-                        <img src="./images/um-paraiso-para-dante.png" alt="um paraiso para dante">
-                        <h3>Um paraiso para Dante</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro9.html" class="no-style">
-                        <img src="./images/para-casar-com-um-capitao.jpg" alt="Para Casar com um Capitão">
-                        <h3>Para Casar com um Capitão</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro10.html" class="no-style">
-                        <img src="./images/Dom-Quixote.png" alt="Dom Quixote">
-                        <h3>Dom Quixote</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro11.html" class="no-style">
-                        <img src="./images/corte-de-Asas-e-Ruina.jpg" alt="Corte de Asas e Ruina">
-                        <h3>Corte de Asas e Ruina</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro12.html" class="no-style">
-                        <img src="./images/o-rei-da-terra-do-nunca.jpg" alt="O rei da Terra do Nunca">
-                        <h3>O rei da Terra do Nunca</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro13.html" class="no-style">
-                        <img src="./images/Verity.jpg" alt="Verity">
-                        <h3>Verity</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-                <div class="carousel-item">
-                    <a href="./resenha-livro14.html" class="no-style">
-                        <img src="./images/corte-de-Asas-e-Ruina.jpg" alt="Corte de Asas e Ruina">
-                        <h3>Corte de Asas e Ruina</h3>
-                    </a>
-                    <div class="stars">★★★★★</div>
-                </div>
-            </div>
-            <button class="prev-btn">&#10094;</button>
-            <button class="next-btn">&#10095;</button>
-        </div>
-    </div>
-    </div>
-    <!-- Descrição do Site -->
-    <section class="descricao-site" style="animation: fadeInLeft 1.5s;">
-        <h2>Bem-vindo ao Café pipoca e chocolate</h2>
-        <p>Seu espaço para descobrir, explorar e se apaixonar por livros incríveis...</p>
-    </section>
-
-    <div class="conteudo-geral">
-        <!-- Sobre a Resenhista -->
-        <div class="sobre-resenhista">
-            <div class="quadro-resenhista">
-                <img src="./images/resenhista.jpg" alt="Foto da resenhista" class="resenhista-photo">
-                <h2>Giulianna</h2>
-                <p class="resenhista-descricao">
-                    Apaixonada por livros, chocolate, pipoca e tudo que envolva uma boa história. Tenho como missão
-                    compartilhar minhas experiências literárias e cinematográficas com vocês.
-                </p>
-                <div class="social-icons">
-                    <a href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank"><img
-                            src="./images/youtube-icon.webp" alt="YouTube"></a>
-                    <a href="https://www.instagram.com/cafepipocaechocolate/" target="_blank"><img
-                            src="./images/instagram.svg" alt="Instagram"></a>
-                    <a href="https://www.facebook.com/cafepipocaechocolatecpc?locale=pt_BR" target="_blank"><img
-                            src="./images/facebook.svg" alt="facebook"></a>
-                    <a href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank"><img
-                            src="./images/tiktok.svg" alt="TikTok"></a>
-                </div>
-            </div>
-        </div>
-        <section class="autores-section">
-            <h1>Escolha os Autores</h1>
-            <div class="generos-container">
-                <button class="btn-genero" onclick="mostrarAutores('nacionais')">
-                    <img src="./images/nacional.png" alt="Nacionais">
-                    <span>Autores Nacionais</span>
-                </button>
-                <button class="btn-genero" onclick="mostrarAutores('internacionais')">
-                    <img src="./images/internacional.jpg" alt="Internacionais">
-                    <span>Autores Internacionais</span>
-                </button>
-            </div>
-
-            <!-- Container dos autores -->
-            <div id="autores-container" class="autores-container">
-                <!-- Autores serão carregados aqui -->
             </div>
         </section>
-    </div>
 
-</body>
-    
-    <body>
-        <div class="video-container">
-            <!-- Video 1 -->
-            <div class="video-item">
-                <div class="video-overlay">Resenha: Orgulho e Preconceito</div>
-                <video src="./Videos/Orgulho e Preconceito_UTC.mp4" controls></video>
-            </div>
-    
-            <!-- Video 2 -->
-            <div class="video-item">
-                <div class="video-overlay">Resenha: Poliana</div>
-                <video src="./Videos/Poliana_UTC.mp4" controls></video>
-            </div>
-    
-            <!-- Video 3 -->
-            <div class="video-item">
-                <div class="video-overlay">Resenha: O Poderoso Chefão</div>
-                <video src="./Videos/O Poderoso Chefão_UTC.mp4" controls></video>
-            </div>
-
-            <div class="video-item">
-                <div class="video-overlay">Resenha: O Paraiso para Dante </div>
-                <video src="./Videos/O paraiso para Dante_UTC.mp4" controls></video>
-            </div>
-    
-            <!-- Adicione mais vídeos conforme necessário -->
-        </div>
-    </body>
-
-    <!-- Seção de Desafios Literários -->
-    <section class="desafios-literarios">
-        <h2>Desafios Literários</h2>
-        <div class="desafios-container">
-            <div class="desafio-item">
-                <img src="./images/os 5.jpg" alt="Desafio 1">
-                <h3>Maratona de Leitura</h3>
-                <p>Leia 5 livros em 1 mês e compartilhe sua experiência conosco!</p>
-                <a href="#" class="botao-desafio">Participar</a>
-            </div>
-
-            <div class="desafio-item">
-                <img src="./images/pipoca e refri.jpg" alt="Desafio 2">
-                <h3>Desafio Cinematográfico</h3>
-                <p>Assista a 3 filmes de diretores diferentes e comente suas opiniões.</p>
-                <a href="#" class="botao-desafio">Participar</a>
+        <div class="faixa" aria-hidden="true">
+            <div class="faixa-trilho">
+                <span>☕ Livros 🇧🇷</span><span>🍿 Livros 🌎</span><span>🍫 Filmes</span><span>☕ Leituras coletivas</span><span>🍿 Parcerias</span><span>🍫 Post novo todo dia</span><span>☕ Livros 🇧🇷</span><span>🍿 Livros 🌎</span><span>🍫 Filmes</span><span>☕ Leituras coletivas</span><span>🍿 Parcerias</span><span>🍫 Post novo todo dia</span><span>☕ Livros 🇧🇷</span><span>🍿 Livros 🌎</span><span>🍫 Filmes</span><span>☕ Leituras coletivas</span><span>🍿 Parcerias</span><span>🍫 Post novo todo dia</span><span>☕ Livros 🇧🇷</span><span>🍿 Livros 🌎</span><span>🍫 Filmes</span><span>☕ Leituras coletivas</span><span>🍿 Parcerias</span><span>🍫 Post novo todo dia</span>
             </div>
         </div>
-    </section>
-</div>
 
-</html>
-</main>
-<footer>
-    <p>&copy; 2024 Café pipoca e chocolate</p>
-</footer>
+        <section class="secao">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <div>
+                        <span class="sobretitulo">estreias da semana</span>
+                        <h2>Em cartaz agora</h2>
+                    </div>
+                    <p>As resenhas mais fresquinhas, direto do Instagram para cá. Pega a pipoca e escolhe a sua sessão.</p>
+                </div>
 
-<div class="marca-dagua">Café pipoca e chocolate</div>
+                <a class="destaque revelar" href="./resenha-corpos-herdados.html" style="text-decoration:none;color:inherit">
+                    <div class="destaque-arte">
+                        <span class="carimbo">Estreia</span>
+                        <span class="emoji-gigante" aria-hidden="true">🌿</span>
+                    </div>
+                    <div class="destaque-texto">
+                        <div class="etiquetas"><span class="etiqueta tipo">Recebido</span><span class="etiqueta">Nacionais</span><span class="etiqueta">Histórias reais</span></div>
+                        <h3>Corpos Herdados: Reza, Cicatriz e Ancestralidade</h3>
+                        <p class="por">por Vânia dos Santos Silva</p>
+                        <blockquote>Contos que atravessam gerações de mulheres negras, entre memória, ancestralidade e resistência.</blockquote>
+                        <span class="btn" style="align-self:flex-start">Ler agora →</span>
+                    </div>
+                </a>
 
-<script src="./js/script.js"></script>
+                <div class="ingressos">
+                    <a class="ingresso" href="./resenha-fantasia-sombria-criatura.html" data-cats="fantasia|suspense" data-tags="narrativas-abstratas-e-fora-do-convencional|jogos-psicologicos-e-conflitos-internos|fantasia-sombria-e-atmosferas-perturbadoras|historias-que-deixam-espaco-para-interpretacoes|leituras-que-desafiam-a-mente-e-provocam-sensacoes">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🌗</span><span class="dia">04</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Fantasia</span><span class="etiqueta">Suspense</span></div>
+                    <h3>E se a realidade fosse só mais uma versão da nossa mente?</h3>
+                    
+                    <p class="gancho">Uma criatura em conflito psicológico, uma narrativa em atos e muitas camadas.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-maven-e-elara.html" data-cats="romance|nacionais" data-tags="romances-universitarios|enemies-to-lovers|mocinho-arrogante-mas-vulneravel|amizade-que-se-transforma-em-algo-mais|segredos-conflitos-familiares-e-descobertas">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🏈</span><span class="dia">04</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Maven &amp; Elara: o astro do futebol e a futura jornalista</h3>
+                    
+                    <p class="gancho">E se quem você quer longe fosse justamente quem desperta os sentimentos mais inesperados?</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-outono-a-dois.html" data-cats="romance|nacionais|lendo-agora" data-tags="cozy-romance|slow-burn|segundas-chances|autora-nacional">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🍂</span><span class="dia">02</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Lendo agora</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Outono a Dois</h3>
+                    <p class="por">por Luciana Falcão</p>
+                    <p class="gancho">Um fotógrafo do outono, uma cidade serrana e um amor que chega devagar, como folhas ao vento.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-teo-e-maya.html" data-cats="romance" data-tags="cowboys-de-temperamento-dificil-e-coracao-apaixonado|romances-de-segunda-chance|enemies-to-lovers|slow-burn|cidades-pequenas-e-fazendas">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🤠</span><span class="dia">02</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Romance</span></div>
+                    <h3>Téo &amp; Maya: botas, poeira e um amor mal resolvido</h3>
+                    
+                    <p class="gancho">Uma herança de terras coloca frente a frente um cowboy orgulhoso e uma mulher que não abre mão do que é seu.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-maria-das-dores.html" data-cats="historias-reais|nacionais" data-tags="sagas-familiares-inspiradas-em-historias-reais|mulheres-fortes-e-suas-trajetorias|maternidade-perdas-e-luto|literatura-que-provoca-reflexoes-sociais|coragem-resistencia-e-recomecos">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">🕯️</span><span class="dia">02</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Histórias reais</span><span class="etiqueta">Nacionais</span></div>
+                    <h3>Maria das Dores: uma saga familiar real</h3>
+                    
+                    <p class="gancho">Um relato real que começa em 1915, no interior de Minas Gerais, sobre coragem e recomeço.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a><a class="ingresso" href="./resenha-vanessa-energia-negra.html" data-cats="fantasia" data-tags="fantasias-com-guerras-e-grandes-ameacas|protagonistas-com-poderes-extraordinarios|treinamentos-e-desafios-intensos|mundos-sombrios-e-cheios-de-misterios|conspiracoes-e-sentimentos-inesperados">
+                <div class="canhoto" aria-hidden="true"><span class="emoji">⚔️</span><span class="dia">01</span><span class="mes">dez</span></div>
+                <div class="ingresso-corpo">
+                    
+                    <div class="etiquetas"><span class="etiqueta tipo">Resenha</span><span class="etiqueta">Fantasia</span></div>
+                    <h3>Vanessa e a Energia Negra</h3>
+                    
+                    <p class="gancho">Ela nunca sonhou em ser heroína, até uma convocação militar revelar um poder que precisa esconder.</p>
+                    <span class="ler">Ler resenha</span>
+                </div>
+            </a>
+                </div>
+                <p class="centro mt"><a href="./resenhas.html" class="btn btn-amarelo">Ver toda a programação 🎟️</a></p>
+            </div>
+        </section>
+
+        <section class="secao secao-clara">
+            <div class="container">
+                <div class="numeros">
+                    <div class="numero revelar"><strong>3,2 mil</strong><span>leitores no Instagram</span></div>
+                    <div class="numero revelar"><strong>490+</strong><span>posts publicados</span></div>
+                    <div class="numero revelar"><strong>1 por dia</strong><span>post novo, sempre</span></div>
+                    <div class="numero revelar"><strong>23</strong><span>resenhas aqui no site</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao secao-rosa">
+            <div class="container centro">
+                <span class="sobretitulo">escolha pelo clima</span>
+                <h2 class="titulo-grande" style="margin-bottom:34px">Um livro para quem gosta de…</h2>
+                <div class="nuvem"><a class="chip" href="./resenhas.html?tag=slow-burn">🤎 Slow burn</a><a class="chip" href="./resenhas.html?tag=enemies-to-lovers">🤎 Enemies to lovers</a><a class="chip" href="./resenhas.html?tag=ficcao-cientifica">🤎 Ficção científica</a><a class="chip" href="./resenhas.html?tag=contos">🤎 Contos</a><a class="chip" href="./resenhas.html?tag=cozy-romance">🤎 Cozy romance</a><a class="chip" href="./resenhas.html?tag=ancestralidade">🤎 Ancestralidade</a><a class="chip" href="./resenhas.html?tag=mulheres-fortes">🤎 Mulheres fortes</a><a class="chip" href="./resenhas.html?tag=autora-nacional">🤎 Autora nacional</a><a class="chip" href="./resenhas.html?tag=segundas-chances">🤎 Segundas chances</a><a class="chip" href="./resenhas.html?tag=fantasia-nacional">🤎 Fantasia nacional</a><a class="chip" href="./resenhas.html?tag=realidade-paralela">🤎 Realidade paralela</a><a class="chip" href="./resenhas.html?tag=sociedades-secretas">🤎 Sociedades secretas</a><a class="chip" href="./resenhas.html?tag=romances-universitarios">🤎 Romances universitários</a><a class="chip" href="./resenhas.html?tag=literatura-afro-brasileira">🤎 Literatura afro-brasileira</a><a class="chip" href="./resenhas.html?tag=romances-de-segunda-chance">🤎 Romances de segunda chance</a><a class="chip" href="./resenhas.html?tag=maternidade-perdas-e-luto">🤎 Maternidade, perdas e luto</a><a class="chip" href="./resenhas.html?tag=cidades-pequenas-e-fazendas">🤎 Cidades pequenas e fazendas</a><a class="chip" href="./resenhas.html?tag=maternidade-e-amadurecimento">🤎 Maternidade e amadurecimento</a><a class="chip" href="./resenhas.html?tag=classicos-da-literatura-gotica">🤎 Clássicos da literatura gótica</a><a class="chip" href="./resenhas.html?tag=mocinho-arrogante-mas-vulneravel">🤎 Mocinho arrogante mas vulnerável</a><a class="chip" href="./resenhas.html?tag=coragem-resistencia-e-recomecos">🤎 Coragem, resistência e recomeços</a><a class="chip" href="./resenhas.html?tag=treinamentos-e-desafios-intensos">🤎 Treinamentos e desafios intensos</a><a class="chip" href="./resenhas.html?tag=terror-com-reflexoes-filosoficas">🤎 Terror com reflexões filosóficas</a><a class="chip" href="./resenhas.html?tag=solidao-rejeicao-e-pertencimento">🤎 Solidão, rejeição e pertencimento</a></div>
+            </div>
+        </section>
+
+        <section class="secao secao-escura" data-trilho>
+            <div class="container">
+                <div class="cabeca-secao">
+                    <div>
+                        <span class="sobretitulo">sessões clássicas</span>
+                        <h2>Do acervo</h2>
+                    </div>
+                    <div class="setas">
+                        <button class="seta" data-dir="ant" aria-label="Voltar">←</button>
+                        <button class="seta" data-dir="prox" aria-label="Avançar">→</button>
+                    </div>
+                </div>
+                <div class="trilho"><a class="capa-card" href="./resenha-livro13.html">
+                    <img src="./images/Verity.jpg" alt="" loading="lazy">
+                    <h3>Verity</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro12.html">
+                    <img src="./images/o-rei-da-terra-do-nunca.jpg" alt="" loading="lazy">
+                    <h3>O Rei da Terra do Nunca</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro11.html">
+                    <img src="./images/corte-de-Asas-e-Ruina.jpg" alt="" loading="lazy">
+                    <h3>Corte de Asas e Ruína</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro10.html">
+                    <img src="./images/Dom-Quixote.png" alt="" loading="lazy">
+                    <h3>Dom Quixote</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro9.html">
+                    <img src="./images/para-casar-com-um-capitao.jpg" alt="" loading="lazy">
+                    <h3>Para Casar com um Capitão</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro8.html">
+                    <img src="./images/um-paraiso-para-dante.png" alt="" loading="lazy">
+                    <h3>Um Paraíso para Dante</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro7.html">
+                    <img src="./images/corte-de-nevoa-e-furia.png" alt="" loading="lazy">
+                    <h3>Corte de Névoa e Fúria</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro6.html">
+                    <img src="./images/capadolivro6.jpg" alt="" loading="lazy">
+                    <h3>Harry Potter e o Prisioneiro de Azkaban</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro5.html">
+                    <img src="./images/capadolivro5.jpg" alt="" loading="lazy">
+                    <h3>O Poderoso Chefão</h3>
+                    <span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                </a><a class="capa-card" href="./resenha-livro4.html">
+                    <img src="./images/capadolivro4.jpg" alt="" loading="lazy">
+                    <h3>Cuidado com o que Vem das Águas</h3>
+                    <span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                </a><a class="capa-card" href="./resenha-livro3.html">
+                    <img src="./images/capadolivro3.jpg" alt="" loading="lazy">
+                    <h3>Luz Latente sobre o Subterrâneo dos Anti-Humanos — Vol. 1</h3>
+                    <span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                </a><a class="capa-card" href="./resenha-livro2.html">
+                    <img src="./images/capadolivro2.jpg" alt="" loading="lazy">
+                    <h3>Harry Potter e a Câmara Secreta</h3>
+                    <span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                </a><a class="capa-card" href="./resenha-livro1.html">
+                    <img src="./images/capadolivro1.jpg" alt="" loading="lazy">
+                    <h3>Harry Potter e a Pedra Filosofal</h3>
+                    <span class="stars" role="img" aria-label="Nota 4 de 5">★★★★☆</span>
+                </a></div>
+                <div class="cabeca-secao" style="margin:50px 0 24px">
+                    <div><span class="sobretitulo">autoras da casa</span></div>
+                </div>
+                <div class="redes">
+                    <a class="rede" href="./AutoresNacionais/SilvanaBarosa/SilvanaBarbosa.html"><img src="./images/SilvanaBarbosa.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover">Silvana Barbosa 🇧🇷</a>
+                    <a class="rede" href="./AutoresInternacionais/SarahJMaas/SarahJMaas.html"><img src="./images/SarahJMaas.jpg" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover">Sarah J. Maas 🌎</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="container sobre-grid">
+                <figure class="polaroid revelar">
+                    <img src="./images/resenhista.jpg" alt="Foto da Giu">
+                    <figcaption>a Giu 🖤</figcaption>
+                </figure>
+                <div class="sobre-texto revelar">
+                    <span class="sobretitulo">quem está por trás</span>
+                    <h2 class="titulo-grande" style="margin-bottom:18px">Prazer, Giu!</h2>
+                    <p class="grande">“Sou feita de palavras, cafés meio frios, chocolates quentes, listas de leitura infinitas e uma paixão quase caótica por histórias que mexem com a alma.”</p>
+                    <p>Por aqui, compartilho tudo o que me inspira: livros, filmes, ideias e sentimentos. Se você também ama esse universo, sinta-se em casa 🖤</p>
+                    <ul class="fatos">
+                        <li class="chip">📍 Tietê/SP</li><li class="chip">📖 Livros 🇧🇷 e 🌎</li>
+                        <li class="chip">🎬 Filmes</li><li class="chip">💅 Unhas literárias</li><li class="chip">👭 Leituras coletivas</li>
+                    </ul>
+                    <a href="./sobre.html" class="btn">Conhecer mais →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao secao-escura">
+            <div class="container">
+                <div class="parceria revelar">
+                    <div>
+                        <span class="sobretitulo">para autores, editoras e marcas</span>
+                        <h2>Vamos colocar a sua história em cartaz?</h2>
+                        <p>Leitura, resenha, divulgação e publis com o carinho (e a sinceridade) de sempre. Confira o Mídia Kit e vamos conversar.</p>
+                        <div style="display:flex;gap:14px;flex-wrap:wrap">
+                            <a href="https://www.canva.com/design/DAGxpnKWgfw/kjb_tZuNjoydwgPKHaBOYw/view?utm_content=DAGxpnKWgfw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=he28617f59e" class="btn" target="_blank" rel="noopener">📊 Ver Mídia Kit</a>
+                            <a href="./contato.html" class="btn btn-escuro">Propor parceria</a>
+                        </div>
+                    </div>
+                    <ul>
+                        <li><span>📚</span>Resenhas completas no feed</li>
+                        <li><span>🎬</span>Reels e vídeos de primeiras impressões</li>
+                        <li><span>👭</span>Leituras coletivas e livro viajante</li>
+                        <li><span>📦</span>Recebidos e divulgação de lançamentos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <div>
+                        <span class="sobretitulo">direto do feed</span>
+                        <h2>No Instagram</h2>
+                    </div>
+                    <a href="https://www.instagram.com/cafepipocaechocolate/" class="btn" target="_blank" rel="noopener">@cafepipocaechocolate ↗</a>
+                </div>
+                <div class="insta-grid"><div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgsmQGlBIOR/" data-instgrm-version="14">
+                    <a class="insta-fallback" href="https://www.instagram.com/reel/DgsmQGlBIOR/" target="_blank" rel="noopener">📸 Ver este post no Instagram ↗</a>
+                </blockquote></div><div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dgil8ksGzk1/" data-instgrm-version="14">
+                    <a class="insta-fallback" href="https://www.instagram.com/p/Dgil8ksGzk1/" target="_blank" rel="noopener">📸 Ver este post no Instagram ↗</a>
+                </blockquote></div><div><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dgh817hm3xN/" data-instgrm-version="14">
+                    <a class="insta-fallback" href="https://www.instagram.com/p/Dgh817hm3xN/" target="_blank" rel="noopener">📸 Ver este post no Instagram ↗</a>
+                </blockquote></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="rodape-grande">Histórias<br><em>em cartaz.</em></p>
+            <div class="rodape-grid">
+                <div>
+                    <h3>Café, Pipoca &amp; Chocolate</h3>
+                    <p style="margin-bottom:18px;max-width:380px">Transformando histórias em experiências. Resenhas de livros e filmes feitas com café meio frio, chocolate quente e muito carinho, direto de Tietê/SP. ☕🍿🍫</p>
+                    <div class="redes"><a class="rede" href="https://www.instagram.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/instagram.svg" alt="">Instagram</a><a class="rede" href="https://www.youtube.com/@CafePipocaeChocolate" target="_blank" rel="noopener noreferrer"><img src="./images/youtube-icon.webp" alt="">YouTube</a><a class="rede" href="https://www.tiktok.com/@cafepipocaechocolate" target="_blank" rel="noopener noreferrer"><img src="./images/tiktok.svg" alt="">TikTok</a><a class="rede" href="https://www.facebook.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><img src="./images/facebook.svg" alt="">Facebook</a><a class="rede" href="https://www.skoob.com.br/usuario/5628193" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📚</span>Skoob</a><a class="rede" href="https://br.pinterest.com/cafepipocaechocolate/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📌</span>Pinterest</a><a class="rede" href="https://k.kwai.com/u/@cafepipocaechocolate/B9CLl1fL" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span>Kwai</a></div>
+                </div>
+                <div>
+                    <h3>Navegue</h3>
+                    <ul>
+                        <li><a href="./index.html">Início</a></li>
+                        <li><a href="./resenhas.html">Todas as resenhas</a></li>
+                        <li><a href="./sobre.html">Sobre a Giu</a></li>
+                        <li><a href="./sobre.html#parcerias">Parcerias &amp; Mídia Kit</a></li>
+                        <li><a href="./contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Categorias</h3>
+                    <ul><li><a href="./resenhas.html?cat=romance">💕 Romance</a></li><li><a href="./resenhas.html?cat=fantasia">🐉 Fantasia</a></li><li><a href="./resenhas.html?cat=classicos">🏛️ Clássicos</a></li><li><a href="./resenhas.html?cat=suspense">🌑 Suspense & sombrios</a></li><li><a href="./resenhas.html?cat=nacionais">🇧🇷 Nacionais</a></li><li><a href="./resenhas.html?cat=historias-reais">🕯️ Histórias reais</a></li><li><a href="./resenhas.html?cat=lendo-agora">📖 Lendo agora</a></li></ul>
+                </div>
+            </div>
+            <div class="copy">
+                <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
+                <span>Feito com ☕ 🍿 🍫</span>
+            </div>
+        </div>
+    </footer>
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+    <script src="./js/script.js" defer></script>
+    <script async src="https://www.instagram.com/embed.js"></script>
 </body>
-
 </html>

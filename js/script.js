@@ -1,124 +1,128 @@
-const carouselInner = document.querySelector('.carousel-inner');
-const carouselItems = document.querySelectorAll('.carousel-item');
-const prevBtn = document.querySelector('.prev-btn');
-const nextBtn = document.querySelector('.next-btn');
-let currentIndex = 0;
-let autoPlay;
+/* Café Pipoca & Chocolate — scripts */
+document.addEventListener('DOMContentLoaded', () => {
+    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const normalizar = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
-const totalItems = carouselItems.length;
-const itemsToShow = 5; // Quantos itens aparecem ao mesmo tempo no carrossel
-
-// Clona os primeiros itens e adiciona ao final
-for (let i = 0; i < itemsToShow; i++) {
-    const clone = carouselItems[i].cloneNode(true);
-    carouselInner.appendChild(clone);
-}
-
-// Clona os últimos itens e adiciona ao início
-for (let i = totalItems - itemsToShow; i < totalItems; i++) {
-    const clone = carouselItems[i].cloneNode(true);
-    carouselInner.insertBefore(clone, carouselInner.firstChild);
-}
-
-// Função para atualizar a posição do carrossel
-function updateCarousel() {
-    const itemWidth = document.querySelector('.carousel-item').offsetWidth;
-    carouselInner.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
-}
-
-// Função para rodar automaticamente
-function autoPlayCarousel() {
-    currentIndex++;
-    if (currentIndex === totalItems + itemsToShow) {
-        carouselInner.style.transition = 'none';
-        currentIndex = itemsToShow; // Volta ao início invisivelmente
-        updateCarousel();
-        setTimeout(() => {
-            carouselInner.style.transition = 'transform 0.5s ease-in-out'; // Restaura a transição
-        }, 50);
+    /* Menu no celular */
+    const topo = document.querySelector('.topo');
+    const menuBtn = document.querySelector('.menu-btn');
+    if (topo && menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            const aberto = topo.classList.toggle('aberto');
+            menuBtn.setAttribute('aria-expanded', aberto);
+            menuBtn.textContent = aberto ? '✕' : '☰';
+        });
     }
-    updateCarousel();
-}
 
-// Função para iniciar o autoplay
-function startAutoPlay() {
-    autoPlay = setInterval(autoPlayCarousel, 3000); // Define o intervalo de tempo (3 segundos)
-}
-
-// Função para parar o autoplay quando o mouse estiver sobre o carrossel
-carouselInner.addEventListener('mouseover', () => {
-    clearInterval(autoPlay);
-});
-
-// Função para reiniciar o autoplay quando o mouse sair do carrossel
-carouselInner.addEventListener('mouseout', () => {
-    startAutoPlay();
-});
-
-// Função para o botão "próximo"
-nextBtn.addEventListener('click', () => {
-    clearInterval(autoPlay); // Para o autoplay temporariamente
-    currentIndex++;
-    if (currentIndex === totalItems + itemsToShow) {
-        carouselInner.style.transition = 'none';
-        currentIndex = itemsToShow;
-        updateCarousel();
-        setTimeout(() => {
-            carouselInner.style.transition = 'transform 0.5s ease-in-out';
-        }, 50);
-    }
-    updateCarousel();
-    startAutoPlay(); // Reinicia o autoplay
-});
-
-// Função para o botão "anterior"
-prevBtn.addEventListener('click', () => {
-    clearInterval(autoPlay); // Para o autoplay temporariamente
-    currentIndex--;
-    if (currentIndex < 0) {
-        carouselInner.style.transition = 'none';
-        currentIndex = totalItems;
-        updateCarousel();
-        setTimeout(() => {
-            carouselInner.style.transition = 'transform 0.5s ease-in-out';
-        }, 50);
-    }
-    updateCarousel();
-    startAutoPlay(); // Reinicia o autoplay
-});
-
-// Inicializa o autoplay
-startAutoPlay();
-function mostrarAutores(tipo) {
-    const autoresContainer = document.getElementById('autores-container');
-    autoresContainer.innerHTML = ''; // Limpa autores anteriores
-
-    const autoresNacionais = [
-        { nome: 'Silvanabarbosa', img: './images/Silvanabarbosa.jpg', link: './AutoresNacionais/SilvanaBarosa/SilvanaBarbosa.html' },
-        { nome: 'Autor Nacional 2', img: 'autor-nacional2.jpg', link: 'link-autor-nacional2.html' }
-    ];
-
-    const autoresInternacionais = [
-        { nome: 'SarahJMaas', img: './images/SarahJMaas.jpg', link: './AutoresInternacionais/SarahJMaas/SarahJMaas.html' },
-        { nome: 'Autor Internacional 2', img: 'autor-internacional2.jpg', link: 'link-autor-internacional2.html' }
-    ];
-
-    let autores = tipo === 'nacionais' ? autoresNacionais : autoresInternacionais;
-
-    autores.forEach(autor => {
-        const autorDiv = document.createElement('div');
-        autorDiv.classList.add('autor');
-
-        autorDiv.innerHTML = `
-            <a href="${autor.link}">
-                <img src="${autor.img}" alt="Foto de ${autor.nome}">
-                <h2>${autor.nome}</h2>
-            </a>
-        `;
-        autoresContainer.appendChild(autorDiv);
+    /* Trilho do acervo */
+    document.querySelectorAll('[data-trilho]').forEach((wrap) => {
+        const trilho = wrap.querySelector('.trilho');
+        const passo = () => (trilho.querySelector('.capa-card')?.offsetWidth || 190) * 2 + 48;
+        wrap.querySelector('[data-dir="prox"]')?.addEventListener('click', () => {
+            const fim = trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 5;
+            trilho.scrollTo({ left: fim ? 0 : trilho.scrollLeft + passo() });
+        });
+        wrap.querySelector('[data-dir="ant"]')?.addEventListener('click', () => {
+            trilho.scrollTo({ left: trilho.scrollLeft <= 5 ? trilho.scrollWidth : trilho.scrollLeft - passo() });
+        });
     });
 
-    autoresContainer.style.display = 'flex';
-}
+    /* Filtros da página de resenhas */
+    const lista = document.getElementById('lista-resenhas');
+    if (lista) {
+        const cards = [...lista.querySelectorAll('.ingresso')];
+        const busca = document.getElementById('busca');
+        const chips = [...document.querySelectorAll('[data-cat]')];
+        const contador = document.getElementById('contador');
+        const vazio = document.getElementById('vazio');
+        const tagBox = document.getElementById('filtro-tag');
+        const params = new URLSearchParams(location.search);
+        let cat = params.get('cat') || 'todas';
+        let tag = params.get('tag') || '';
 
+        const aplicar = () => {
+            const termo = normalizar(busca.value);
+            let n = 0;
+            cards.forEach((c) => {
+                const okCat = cat === 'todas' || (c.dataset.cats || '').split('|').includes(cat);
+                const okTag = !tag || (c.dataset.tags || '').split('|').includes(tag);
+                const okBusca = !termo || normalizar(c.textContent + ' ' + c.dataset.tags).includes(termo);
+                const mostra = okCat && okTag && okBusca;
+                c.hidden = !mostra;
+                if (mostra) n++;
+            });
+            chips.forEach((ch) => ch.setAttribute('aria-pressed', ch.dataset.cat === cat));
+            contador.textContent = `${n} ${n === 1 ? 'história' : 'histórias'} em cartaz`;
+            vazio.hidden = n !== 0;
+            if (tag) {
+                const nome = document.querySelector(`[data-tag-nome="${tag}"]`)?.dataset.tagLabel || tag;
+                tagBox.querySelector('span').textContent = `Para quem gosta de: ${nome}`;
+                tagBox.classList.add('ativo');
+            } else {
+                tagBox.classList.remove('ativo');
+            }
+        };
 
+        chips.forEach((ch) => ch.addEventListener('click', () => { cat = ch.dataset.cat; aplicar(); }));
+        busca.addEventListener('input', aplicar);
+        tagBox.querySelector('button').addEventListener('click', () => {
+            tag = '';
+            history.replaceState(null, '', location.pathname);
+            aplicar();
+        });
+        aplicar();
+    }
+
+    /* Formulário de contato (EmailJS) */
+    const form = document.getElementById('contact-form');
+    if (form) {
+        const status = document.getElementById('status');
+        const botao = form.querySelector('button[type="submit"]');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (typeof emailjs === 'undefined') {
+                status.textContent = 'Não consegui carregar o envio agora. Me chama no Instagram, tá? 🖤';
+                status.className = 'status erro';
+                return;
+            }
+            botao.disabled = true;
+            botao.textContent = 'Enviando...';
+            emailjs.sendForm('service_3d0j0yn', 'template_ofoyvju', form)
+                .then(() => {
+                    status.textContent = 'Mensagem enviada! Obrigada pelo carinho ☕🍿🍫';
+                    status.className = 'status ok';
+                    form.reset();
+                }, () => {
+                    status.textContent = 'Ops, não foi dessa vez. Tenta de novo ou me chama no Instagram 🖤';
+                    status.className = 'status erro';
+                })
+                .finally(() => {
+                    botao.disabled = false;
+                    botao.textContent = 'Enviar mensagem ✉️';
+                });
+        });
+    }
+
+    /* Revelar ao rolar */
+    const revelar = document.querySelectorAll('.revelar');
+    if ('IntersectionObserver' in window && !calmo) {
+        const obs = new IntersectionObserver((entradas) => {
+            entradas.forEach((en) => {
+                if (en.isIntersecting) { en.target.classList.add('visivel'); obs.unobserve(en.target); }
+            });
+        }, { threshold: 0.1 });
+        revelar.forEach((el) => obs.observe(el));
+    } else {
+        revelar.forEach((el) => el.classList.add('visivel'));
+    }
+
+    /* Voltar ao topo */
+    const topoBtn = document.querySelector('.topo-btn');
+    if (topoBtn) {
+        addEventListener('scroll', () => topoBtn.classList.toggle('visivel', scrollY > 600), { passive: true });
+        topoBtn.addEventListener('click', () => scrollTo({ top: 0 }));
+    }
+
+    /* Ano */
+    document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+});
