@@ -1,0 +1,10 @@
+// Configuração do Cloudflare (Workers com arquivos estáticos).
+// O "name" precisa ser igual ao nome do projeto no painel do Cloudflare.
+{
+  "name": "cafe-pipoca-e-chocolate",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}

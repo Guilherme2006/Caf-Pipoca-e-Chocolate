@@ -597,7 +597,7 @@ pagina('sobre.html', './', 'Sobre a Giu | Café Pipoca & Chocolate',
 ''')
 
 # ------------------------------------------------------------------ contato
-contato_js = '\n    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>\n    <script>window.emailjs && emailjs.init(\'blI8cJkOP5gKIbZZC\');</script>'
+contato_js = '\n    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>'
 pagina('contato.html', './', 'Contato | Café Pipoca & Chocolate',
        'Fale com a Giu: parcerias, indicações de leitura, leituras coletivas ou só um oi.', 'contato', f'''
     <main id="conteudo">
@@ -670,6 +670,21 @@ for arq, cat in [('Romance', 'romance'), ('Ficcao', 'fantasia'), ('Aventura', 'f
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=../../resenhas.html?cat={cat}">
 <title>Resenhas | Café Pipoca & Chocolate</title></head>
 <body><a href="../../resenhas.html?cat={cat}">Ver resenhas</a></body></html>
+''')
+
+# ------------------------------------------------------------------ 404
+pagina('404.html', '/', 'Página não encontrada | Café Pipoca & Chocolate',
+       'Essa página saiu de cartaz.', '', '''
+    <main id="conteudo">
+        <section class="cabecalho-pagina">
+            <div class="container">
+                <span class="sobretitulo">erro 404</span>
+                <h1>Essa sessão <em>saiu de cartaz</em></h1>
+                <p>A página que você procurou não existe (ou mudou de lugar). Que tal escolher outra história?</p>
+                <p style="margin-top:28px"><a class="btn" href="/resenhas.html">🎟️ Ver a programação</a></p>
+            </div>
+        </section>
+    </main>
 ''')
 
 print('Site gerado:', len(resenhas), 'resenhas')

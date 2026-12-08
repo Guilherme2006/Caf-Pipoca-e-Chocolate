@@ -76,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* Formulário de contato (EmailJS) */
     const form = document.getElementById('contact-form');
     if (form) {
+        if (typeof emailjs !== 'undefined') emailjs.init('blI8cJkOP5gKIbZZC'); // chave pública do EmailJS
         const status = document.getElementById('status');
         const botao = form.querySelector('button[type="submit"]');
         form.addEventListener('submit', (e) => {

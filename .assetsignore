@@ -1,0 +1,13 @@
+# Arquivos do repositório que NÃO vão para o site no ar
+.git
+.github
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+*.md
+automacao/
+dados/
+__pycache__/
+.pytest_cache/
+node_modules/
