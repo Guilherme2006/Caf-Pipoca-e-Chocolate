@@ -1,14 +1,22 @@
 name: Buscar resenhas no Instagram
 
-# Todo dia às 20h17 (horário de Brasília) e também quando você clicar em "Run workflow".
+# Roda:
+#  - todo dia às 20h17 (horário de Brasília);
+#  - quando você clica em "Run workflow";
+#  - quando alguém muda dados/ ou automacao/ no main (só gera as páginas de novo).
 on:
   schedule:
     - cron: '17 23 * * *'
   workflow_dispatch:
     inputs:
       max_posts:
-        description: 'Quantos posts recentes olhar (use 100 para buscar resenhas mais antigas)'
+        description: 'Quantos posts recentes olhar (só vale para a API oficial)'
         default: '50'
+  push:
+    branches: [main]
+    paths:
+      - 'dados/**'
+      - 'automacao/**'
 
 permissions:
   contents: write
@@ -21,13 +29,10 @@ jobs:
   atualizar:
     runs-on: ubuntu-latest
     env:
-      GH_PAT: ${{ secrets.GH_PAT }}
+      RENOVAR: ${{ secrets.IG_TOKEN != '' && secrets.GH_PAT != '' }}
     steps:
       - name: Baixar o site
         uses: actions/checkout@v4
-        with:
-          # o Cloudflare publica sozinho a cada envio para o main
-          token: ${{ secrets.GH_PAT || github.token }}
 
       - name: Preparar o Python
         uses: actions/setup-python@v5
@@ -41,7 +46,9 @@ jobs:
         run: python -m pytest -q automacao/testes
 
       - name: Buscar posts novos no Instagram
+        if: github.event_name != 'push'
         env:
+          BEHOLD_FEED: ${{ secrets.BEHOLD_FEED }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           MAX_POSTS: ${{ github.event.inputs.max_posts || '50' }}
         run: python automacao/buscar_instagram.py
@@ -50,19 +57,21 @@ jobs:
         run: python automacao/gerar_site.py
 
       - name: Publicar as novidades
+        # o Cloudflare publica sozinho a cada envio para o main
         run: |
           git config user.name "Robô do Café Pipoca & Chocolate"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "Nenhuma novidade hoje ☕"
+            echo "Nenhuma novidade ☕"
             exit 0
           fi
-          git commit -m "Resenhas novas do Instagram ($(TZ=America/Sao_Paulo date +%d/%m/%Y))"
+          git commit -m "Atualização automática do site ($(TZ=America/Sao_Paulo date +%d/%m/%Y))"
           git push
 
+      # Só para quem usa a API oficial da Meta (IG_TOKEN). Com o Behold, não precisa.
       - name: Renovar a chave do Instagram por mais 60 dias
-        if: env.GH_PAT != ''
+        if: env.RENOVAR == 'true' && github.event_name != 'push'
         continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
