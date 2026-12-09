@@ -1,7 +1,9 @@
 """Busca os posts do @cafepipocaechocolate e adiciona as resenhas novas em dados/resenhas.json.
 
-Precisa da variável de ambiente IG_TOKEN (chave de acesso da API do Instagram).
-Uso:  IG_TOKEN=... python automacao/buscar_instagram.py
+Funciona com UMA destas fontes (variáveis de ambiente):
+  BEHOLD_FEED  endereço do feed JSON do behold.so  (mais fácil, recomendado)
+  IG_TOKEN     chave da API oficial do Instagram    (alternativa, exige app na Meta)
+Uso:  BEHOLD_FEED=https://feeds.behold.so/... python automacao/buscar_instagram.py
 
 O que ele faz:
   1. atualiza seguidores e número de posts em dados/site.json;
@@ -54,9 +56,9 @@ def pedir(url, params=None):
             return json.load(r)
     except urllib.error.HTTPError as e:
         corpo = e.read().decode('utf-8', 'replace')
-        raise SystemExit(f'Erro da API do Instagram ({e.code}): {corpo}\n'
-                         'Se a mensagem fala de token expirado/inválido, gere uma chave nova '
-                         '(veja AUTOMACAO.md) e atualize o segredo IG_TOKEN.')
+        raise SystemExit(f'Erro ao ler o Instagram ({e.code}): {corpo[:500]}\n'
+                         'Behold: confira se o endereço do feed (BEHOLD_FEED) está certo e se a conta não foi pausada. '
+                         'API oficial: a chave IG_TOKEN pode ter vencido. Veja AUTOMACAO.md.')
 
 
 def codigo_do_post(permalink):
@@ -88,29 +90,57 @@ def baixar_foto(midia, codigo):
     return f'images/ig/{nome}'
 
 
-def main():
-    token = os.environ.get('IG_TOKEN', '').strip()
-    if not token:
-        raise SystemExit('Falta a chave IG_TOKEN. Veja o passo a passo em AUTOMACAO.md.')
-    maximo = int(os.environ.get('MAX_POSTS', '50'))
+def do_behold(url):
+    """Lê o feed JSON do Behold e devolve (perfil, posts) no formato da API do Instagram."""
+    feed = pedir(url)
+    perfil = {'username': feed.get('username'), 'followers_count': feed.get('followersCount')}
+    midias = []
+    for p in feed.get('posts', []):
+        tamanhos = p.get('sizes') or {}
+        foto = (tamanhos.get('large') or tamanhos.get('medium') or {}).get('mediaUrl')
+        if not foto:
+            foto = p.get('thumbnailUrl') if p.get('mediaType') == 'VIDEO' else p.get('mediaUrl')
+        midias.append({
+            'caption': p.get('caption'), 'permalink': p.get('permalink'), 'timestamp': p.get('timestamp'),
+            'media_type': 'IMAGE', 'media_url': foto,
+        })
+    return perfil, midias
 
-    # 1. números do perfil
+
+def da_api_oficial(token, maximo):
     perfil = pedir(f'{API}/me', {'fields': 'username,followers_count,media_count', 'access_token': token})
-    site = ler('site.json', {})
-    site['seguidores'] = perfil.get('followers_count', site.get('seguidores'))
-    site['posts'] = perfil.get('media_count', site.get('posts'))
-    site['atualizado_em'] = dt.datetime.now(FUSO).strftime('%Y-%m-%d')
-    salvar('site.json', site)
-    print(f"@{perfil.get('username')}: {site['seguidores']} seguidores, {site['posts']} posts")
-
-    # 2. posts recentes
     midias, url = [], f'{API}/me/media'
     params = {'fields': CAMPOS, 'limit': 25, 'access_token': token}
     while url and len(midias) < maximo:
         pagina = pedir(url, params)
         midias += pagina.get('data', [])
         url, params = pagina.get('paging', {}).get('next'), None
-    midias = midias[:maximo]
+    return perfil, midias[:maximo]
+
+
+def main():
+    feed = os.environ.get('BEHOLD_FEED', '').strip()
+    token = os.environ.get('IG_TOKEN', '').strip()
+    maximo = int(os.environ.get('MAX_POSTS', '50'))
+
+    if feed:
+        print('Fonte: Behold')
+        perfil, midias = do_behold(feed)
+    elif token:
+        print('Fonte: API oficial do Instagram')
+        perfil, midias = da_api_oficial(token, maximo)
+    else:
+        print('::warning::Nenhuma fonte do Instagram configurada (BEHOLD_FEED ou IG_TOKEN). '
+              'Pulei a busca; veja AUTOMACAO.md.')
+        return
+
+    # números do perfil
+    site = ler('site.json', {})
+    site['seguidores'] = perfil.get('followers_count') or site.get('seguidores')
+    site['posts'] = perfil.get('media_count') or site.get('posts')
+    site['atualizado_em'] = dt.datetime.now(FUSO).strftime('%Y-%m-%d')
+    salvar('site.json', site)
+    print(f"@{perfil.get('username')}: {site['seguidores']} seguidores, {site['posts']} posts")
 
     resenhas = ler('resenhas.json', [])
     ignorar = set(ler('ignorar.json', []))

@@ -12,47 +12,53 @@ Posts de unhas, bastidores, memes etc. são ignorados automaticamente.
 
 ---
 
-## Configuração (uma vez só, uns 20–30 minutos)
+## Configuração (uma vez só, uns 10 minutos)
 
-### 1. Gerar a chave do Instagram (precisa do login da Giu)
+### Caminho fácil: Behold (recomendado)
 
-1. Entre em <https://developers.facebook.com/apps> e clique em **Criar app**.
-2. Escolha o tipo **Empresa (Business)**.
-3. No painel do app, abra no menu da esquerda **Instagram → Configuração da API com login comercial do Instagram**
-   (*Instagram → API setup with Instagram business login*).
-4. Clique em **Gerar token** ao lado da conta **@cafepipocaechocolate** e faça o login no Instagram.
-   - Se a conta não aparecer, adicione-a no botão **Adicionar conta**. Se o Instagram pedir para aceitar um convite
-     de testador, aceite em *Instagram → Configurações → Apps e sites → Convites de testador*.
-5. Copie a chave (um texto grande). Ela vale **60 dias**, mas o robô renova sozinha (passo 2).
+O [Behold](https://behold.so) conecta no Instagram com o login normal da Giu e entrega os posts num
+endereço. Não precisa criar app na Meta nem renovar chave: ele cuida disso.
 
-> ⚠️ Essa chave é como uma senha: não cole em lugar nenhum além do GitHub.
+1. Crie uma conta grátis em <https://behold.so>.
+2. Clique em **Connect Instagram** (ou *Add source*) e entre com a conta **@cafepipocaechocolate**.
+3. Clique em **+ Add Feed**, escolha **JSON**, dê um nome (ex.: `site`) e clique em **Create feed**.
+4. Abra o feed e, nas configurações, deixe **Number of posts** no máximo do plano (6 no grátis)
+   e todos os tipos de post marcados.
+5. Copie o **endereço do feed** (algo como `https://feeds.behold.so/AbCdEf123`).
+6. No GitHub, abra o repositório e vá em **Settings → Secrets and variables → Actions →
+   New repository secret**:
+   - Name: `BEHOLD_FEED`
+   - Secret: o endereço copiado
+7. Aba **Actions** → **Buscar resenhas no Instagram** → **Run workflow**.
+   Em ~1 minuto as resenhas novas entram e o Cloudflare publica.
 
-### 2. Criar a chave do GitHub (para o robô renovar a chave do Instagram sozinho)
+**Limites do plano grátis do Behold:** 6 posts por feed, atualização 1 vez por dia e 1.200 visualizações por mês.
+O robô lê o feed só 1 vez por dia, então fica bem abaixo do limite. Se a Giu publicar mais de 6 posts num
+mesmo dia, os mais antigos daquele dia podem ficar de fora.
 
-1. Abra <https://github.com/settings/personal-access-tokens/new>.
-2. Nome: `robo-cafe-pipoca` · Validade: a maior possível.
-3. **Repository access → Only select repositories →** `Caf-Pipoca-e-Chocolate`.
-4. Em **Permissions → Repository permissions**, marque:
-   - **Contents:** Read and write
-   - **Secrets:** Read and write
-5. Clique em **Generate token** e copie.
+**Se a Giu trocar a senha do Instagram**, entre no Behold e reconecte a conta (*reauthorize*).
 
-### 3. Guardar as duas chaves no repositório
+### Caminho alternativo: API oficial da Meta
 
-No repositório, vá em **Settings → Secrets and variables → Actions → New repository secret** e crie:
+Só use se não quiser o Behold. Dá mais trabalho e precisa de duas chaves.
 
-| Nome        | Valor                              |
-|-------------|------------------------------------|
-| `IG_TOKEN`  | a chave do Instagram (passo 1)     |
-| `GH_PAT`    | a chave do GitHub (passo 2)        |
+1. Em <https://developers.facebook.com/apps>, crie um app do tipo **Empresa (Business)**.
+2. No painel do app: **Instagram → Configuração da API com login comercial do Instagram** →
+   **Gerar token** ao lado da conta **@cafepipocaechocolate** (login no Instagram).
+   Se pedir, aceite o convite de testador em *Instagram → Configurações → Apps e sites*.
+3. Crie uma chave do GitHub em <https://github.com/settings/personal-access-tokens/new>:
+   só este repositório, permissões **Contents: Read and write** e **Secrets: Read and write**.
+4. Salve os segredos `IG_TOKEN` (chave do Instagram) e `GH_PAT` (chave do GitHub).
+   A chave do Instagram vale 60 dias e o robô a renova sozinho a cada execução.
 
-### 4. Ligar e testar
+Se `BEHOLD_FEED` existir, o robô usa o Behold e ignora a API oficial.
 
-1. Aba **Actions** → se aparecer um aviso, clique em **I understand… enable them**.
-2. Clique em **Buscar resenhas no Instagram → Run workflow**.
-   - Para trazer resenhas mais antigas na primeira vez, troque o número para `100`.
-3. Em ~1 minuto o robô termina. Se tiver resenha nova, ele faz um commit
-   "Resenhas novas do Instagram" e o site atualiza em seguida.
+---
+
+## Editar o site pelo GitHub
+
+Mudou algo em `dados/` (por exemplo, o título de uma resenha) direto no GitHub? O robô percebe a mudança,
+gera as páginas de novo e o Cloudflare publica. Não precisa de terminal.
 
 ---
 
@@ -84,17 +90,17 @@ Tudo fica em **`dados/resenhas.json`** e dá para editar pelo próprio site do G
 - **esconder um post**: coloque o código dele (ex.: `"p/DgYSxeXGxwK"`) em `dados/ignorar.json`
   e apague o item correspondente de `dados/resenhas.json`.
 
-Depois de editar, rode o robô de novo (Actions → Run workflow) para o site ser gerado.
+Depois de salvar, o site é gerado e publicado sozinho em 1 ou 2 minutos.
 
 ## Para quem mexe no código
 
 ```
 dados/                  ← conteúdo do site (resenhas, acervo, autoras, números)
 automacao/
-  buscar_instagram.py   ← lê a API do Instagram e atualiza dados/
+  buscar_instagram.py   ← lê o Behold (ou a API oficial) e atualiza dados/
   legenda.py            ← entende o formato das legendas da Giu
   gerar_site.py         ← gera todas as páginas .html a partir de dados/
-  renovar_token.py      ← renova a chave do Instagram
+  renovar_token.py      ← renova a chave da API oficial (não usado com o Behold)
   testes/               ← python -m pytest automacao/testes
 .github/workflows/instagram.yml  ← agenda do robô
 ```

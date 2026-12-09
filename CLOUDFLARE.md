@@ -69,5 +69,5 @@ Até lá, os dois funcionam ao mesmo tempo.
 - Os endereços ficam sem `.html`: `/sobre`, `/resenhas`, `/resenha-frankenstein`.
   Links antigos com `.html` continuam funcionando, porque são redirecionados.
 - O robô do Instagram continua igual (veja `AUTOMACAO.md`). Ele envia para o `main` e o
-  Cloudflare publica. O segredo `GH_PAT` agora só serve para o robô renovar a chave do Instagram.
+  Cloudflare publica. Com o Behold, não precisa de nenhuma chave além de `BEHOLD_FEED`.
 - O plano grátis do Cloudflare não cobra pelo acesso às páginas estáticas.
