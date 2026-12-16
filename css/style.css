@@ -59,6 +59,9 @@ em { font-style: italic; }
 
 .container { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
 
+/* elementos escondidos pelo JavaScript (filtros, enquete, reações) somem de verdade */
+[hidden] { display: none !important; }
+
 .pular { position: absolute; left: -9999px; top: 0; z-index: 3000; background: var(--marrom); color: var(--amarelo); padding: 10px 16px; }
 .pular:focus { left: 0; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
