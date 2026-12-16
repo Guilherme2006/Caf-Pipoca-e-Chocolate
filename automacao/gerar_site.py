@@ -51,6 +51,7 @@ for n in sorted(carregar('resenhas.json'), key=lambda x: x['data'], reverse=True
         dia=d, mes=MESES[int(m) - 1], data_txt=f"{int(d)} de {MESES[int(m)-1]}. {a}",
         capa=None, imagem=n.get('imagem'), nota=None, ficha=None, citacao=None, paragrafos=n['texto'],
         pergunta=n.get('pergunta'), obs=n.get('nota'), post=n.get('post'), notas=n.get('notas'),
+        harmoniza=n.get('harmoniza'), playlist=n.get('playlist'), slug=n['slug'],
         extra=(n['primeiras_impressoes'], 'Primeiras impressões (reel)') if n.get('primeiras_impressoes') else None,
         nova=True))
 
@@ -60,7 +61,7 @@ for v in carregar('acervo.json'):
         cats=v['cats'], tags=[], gancho=v['gancho'], tipo='Acervo', dia=None, mes=None, data_txt=None,
         capa=v['capa'], imagem=None, nota=v['nota'], ficha=v['ficha'], citacao=v['citacao'],
         paragrafos=v['paragrafos'], pergunta=None, obs=None, post=None, extra=None, nova=False, num=v['num'],
-        notas=v.get('notas')))
+        notas=v.get('notas'), harmoniza=v.get('harmoniza'), playlist=v.get('playlist'), slug=f"livro{v['num']}"))
 
 # tags que mais aparecem (para a nuvem)
 contagem = {}
@@ -146,6 +147,8 @@ def head(root, titulo, desc):
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="{FAVICON}">
+    <link rel="manifest" href="{root}manifest.webmanifest">
+    <link rel="apple-touch-icon" href="{root}images/icones/icone-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -174,6 +177,7 @@ def cabecalho(root, ativo):
                 <ul>
                     {item("Início", "index.html", "inicio")}
                     {item("Resenhas", "resenhas.html", "resenhas")}
+                    {item("Explorar", "explorar.html", "explorar")}
                     {item("Sobre", "sobre.html", "sobre")}
                     {item("Parcerias", "sobre.html#parcerias", "parcerias")}
                     {item("Fale comigo", "contato.html", "contato", "nav-cta")}
@@ -220,10 +224,21 @@ def rodape(root, extra=''):
                     </ul>
                 </div>
                 <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="{root}estante.html">📚 Estante</a></li>
+                        <li><a href="{root}trilhas.html">🗺️ Trilhas de leitura</a></li>
+                        <li><a href="{root}tropes.html">💘 Dicionário de tropes</a></li>
+                        <li><a href="{root}grifos.html">🖍️ Grifos da Giu</a></li>
+                        <li><a href="{root}imprimiveis.html">🎁 Imprimíveis grátis</a></li>
+                    </ul>
+                </div>
+                <div>
                     <h3>Categorias</h3>
                     <ul>{cats}</ul>
                 </div>
             </div>
+            {bloco_apoio(root, compacto=True)}
             <div class="copy">
                 <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
                 <span>Feito com ☕ 🍿 🍫</span>
@@ -235,6 +250,53 @@ def rodape(root, extra=''):
 </body>
 </html>
 '''
+
+
+def bloco_newsletter(root):
+    usuario = (SITE.get('newsletter_buttondown') or '').strip()
+    if not re.fullmatch(r'[A-Za-z0-9_-]{2,40}', usuario):
+        return ''
+    return f'''<section class="secao secao-rosa"><div class="container newsletter">
+            <div><span class="sobretitulo">toda semana, no seu e-mail</span>
+            <h2 class="titulo-grande">Café da semana ☕</h2>
+            <p>As resenhas novas, a leitura do momento e um mimo de vez em quando. Sem spam, prometo.</p></div>
+            <form class="form-newsletter" action="https://buttondown.com/api/emails/embed-subscribe/{usuario}" method="post" target="_blank">
+                <label for="nl-email" class="sr">Seu e-mail</label>
+                <input type="email" name="email" id="nl-email" placeholder="seu@email.com" required maxlength="120">
+                <button type="submit" class="btn">Quero receber</button>
+            </form></div></section>'''
+
+
+def bloco_apoio(root, compacto=False):
+    ap = SITE.get('apoio') or {}
+    botoes = []
+    if (ap.get('pix') or '').strip():
+        botoes.append(f'<button type="button" class="btn btn-amarelo copiar-pix" data-pix="{esc(ap["pix"].strip())}">💸 Copiar chave Pix</button>')
+    for chave, nome in (('apoiase', 'Apoia.se'), ('kofi', 'Ko-fi')):
+        url = (ap.get(chave) or '').strip()
+        if url.startswith('https://'):
+            botoes.append(f'<a class="btn btn-amarelo" href="{esc(url)}" target="_blank" rel="noopener">☕ {nome}</a>')
+    if not botoes:
+        return ''
+    if compacto:
+        return f'<div class="apoio-rodape"><span>Gosta do CPC? Paga um cafezinho pra Giu:</span>{"".join(botoes)}</div>'
+    return f'''<section class="secao"><div class="container apoio">
+            <span class="sobretitulo">se quiser e puder</span><h2 class="titulo-grande">Paga um cafezinho? ☕</h2>
+            <p>O CPC é feito com amor e muitas horas de leitura. Qualquer apoio ajuda a manter tudo funcionando.</p>
+            <div class="acoes">{"".join(botoes)}</div><p class="status" role="status" aria-live="polite"></p></div></section>'''
+
+
+def bloco_enquete():
+    enq = SITE.get('enquete') or {}
+    opcoes = [o for o in enq.get('opcoes') or [] if isinstance(o, str) and o.strip()][:4]
+    if not enq.get('ativa') or len(opcoes) < 2 or not re.fullmatch(r'[a-z0-9-]{3,40}', enq.get('id') or ''):
+        return ''
+    botoes = ''.join(f'<button type="button" class="opcao" data-opcao="{i}"><span class="opcao-texto">{esc(o)}</span><span class="opcao-barra"></span><span class="opcao-pct"></span></button>' for i, o in enumerate(opcoes))
+    return f'''<section class="secao secao-clara enquete-secao" hidden><div class="container centro">
+            <span class="sobretitulo">sua vez de escolher</span>
+            <h2 class="titulo-grande">{esc(enq.get("pergunta") or "Qual a próxima leitura?")}</h2>
+            <div class="enquete" data-enquete="{enq["id"]}" data-total="{len(opcoes)}">{botoes}</div>
+            <p class="enquete-info" aria-live="polite"></p></div></section>'''
 
 
 def escrever(caminho, texto):
@@ -333,6 +395,28 @@ for idx, r in enumerate(ordem):
         lateral.append(f'<div class="caixa"><h2>Mais resenhas</h2><p style="margin-bottom:12px">Tem resenha nova todo dia no Instagram!</p><a class="btn" href="{LINKS["instagram"]}" target="_blank" rel="noopener">Seguir @cafepipocaechocolate</a></div>')
 
     emb = f'<section class="embed-post" aria-label="Post no Instagram">{embed(r["post"])}</section>' if r['post'] else ''
+    harm = ''
+    if r.get('harmoniza'):
+        hz = r['harmoniza']
+        harm = f'''<section class="harmoniza" aria-labelledby="h-harm">
+            <h2 id="h-harm"><span class="sobretitulo">a sessão completa</span>Harmoniza com…</h2>
+            <div class="harm-cards">
+                <div class="harm"><span class="harm-ic">☕</span><small>no café</small><strong>{esc(hz.get("cafe", ""))}</strong></div>
+                <div class="harm"><span class="harm-ic">🍿</span><small>na pipoca</small><strong>{esc(hz.get("pipoca", ""))}</strong></div>
+                <div class="harm"><span class="harm-ic">🍫</span><small>no chocolate</small><strong>{esc(hz.get("chocolate", ""))}</strong></div>
+            </div></section>'''
+    trilha = ''
+    m_pl = re.match(r'https://open\.spotify\.com/(?:intl-[a-z]+/)?(playlist|album)/([A-Za-z0-9]{10,40})', r.get('playlist') or '')
+    if m_pl:
+        trilha = f'''<section class="trilha-sonora"><h2>🎧 Trilha sonora da leitura</h2>
+            <iframe title="Playlist da leitura" src="https://open.spotify.com/embed/{m_pl.group(1)}/{m_pl.group(2)}" width="100%" height="352" loading="lazy" allow="encrypted-media"></iframe></section>'''
+    reacoes = f'''<section class="reacoes" data-slug="{r["slug"]}" hidden aria-label="Reações">
+            <p>Essa resenha te deu vontade de quê?</p>
+            <div class="reacoes-botoes">
+                <button type="button" data-reacao="cafe" aria-pressed="false">☕ <span>café</span> <b>0</b></button>
+                <button type="button" data-reacao="pipoca" aria-pressed="false">🍿 <span>pipoca</span> <b>0</b></button>
+                <button type="button" data-reacao="chocolate" aria-pressed="false">🍫 <span>chocolate</span> <b>0</b></button>
+            </div></section>'''
     html_ = f'''
     <main id="conteudo">
         <div class="pipoca-progresso" aria-hidden="true"><div class="pipoca-barra"><span class="pipoca-ponta">🍿</span></div></div>
@@ -357,6 +441,12 @@ for idx, r in enumerate(ordem):
             <aside class="lateral">
                 {"".join(lateral)}
             </aside>
+        </div>
+
+        <div class="depois-resenha">
+        {harm}
+        {trilha}
+        {reacoes}
         </div>
 
         <nav class="navegacao" aria-label="Outras resenhas">
@@ -571,6 +661,9 @@ pagina('index.html', './', 'Café, Pipoca & Chocolate | Histórias em Cartaz',
             </div>
         </section>
 
+        {bloco_enquete()}
+        {bloco_newsletter('./')}
+
         <section class="secao">
             <div class="container">
                 <div class="cabeca-secao">
@@ -672,14 +765,15 @@ pagina('contato.html', './', 'Contato | Café Pipoca & Chocolate',
                 <div class="caixa nota">📍 Tietê/SP · post novo todo dia no Instagram</div>
             </div>
             <form id="contact-form">
-                <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
-                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required maxlength="80"></div>
+                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"></div>
                 <div class="campo"><label for="assunto">Assunto</label>
                     <select id="assunto" name="assunto">
-                        <option>Parceria ou publi</option><option>Indicação de leitura</option>
+                        <option>Parceria ou publi</option><option>Envio de livro para resenha</option>
+                        <option>Indicação de leitura</option><option>Clube do livro</option>
                         <option>Leitura coletiva</option><option>Só passei para dar um oi</option>
                     </select></div>
-                <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required></textarea></div>
+                <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required maxlength="4000"></textarea></div>
                 <button type="submit" class="btn">Enviar mensagem ✉️</button>
                 <p id="status" class="status" role="status" aria-live="polite"></p>
             </form>
@@ -728,6 +822,270 @@ for arq, cat in [('Romance', 'romance'), ('Ficcao', 'fantasia'), ('Aventura', 'f
 <title>Resenhas | Café Pipoca & Chocolate</title></head>
 <body><a href="../../resenhas.html?cat={cat}">Ver resenhas</a></body></html>
 ''')
+
+# ------------------------------------------------------------------ páginas do "Explorar"
+POR_URL = {r['url']: r for r in resenhas}
+
+
+def mini(r, root='./'):
+    if r.get('capa'):
+        arte = f'<img src="{root}images/{r["capa"]}" alt="" loading="lazy">'
+    elif r.get('imagem'):
+        arte = f'<img src="{root}{r["imagem"]}" alt="" loading="lazy">'
+    else:
+        arte = f'<span class="mini-emoji" aria-hidden="true">{r["emoji"]}</span>'
+    autor = f'<small>{esc(r["autor"])}</small>' if r.get('autor') else ''
+    return f'<a class="mini" href="{root}{r["url"]}"><span class="mini-arte">{arte}</span><span class="mini-texto"><strong>{esc(r["titulo"])}</strong>{autor}</span></a>'
+
+
+def topo_pagina(sobre, titulo_html, texto):
+    return f'''<section class="cabecalho-pagina"><div class="container">
+                <span class="sobretitulo">{sobre}</span><h1>{titulo_html}</h1><p>{texto}</p></div></section>'''
+
+
+def em_breve(emoji, titulo, texto, botao=''):
+    return f'''<div class="em-breve"><div class="emoji" aria-hidden="true">{emoji}</div><h2>{titulo}</h2><p>{texto}</p>{botao}</div>'''
+
+
+EXPLORAR = [
+    ('estante.html', '📚', 'Estante', 'O que a Giu está lendo, o que já leu e o que quer ler.'),
+    ('trilhas.html', '🗺️', 'Trilhas de leitura', 'Listas para começar em um gênero ou mergulhar num clima.'),
+    ('tropes.html', '💘', 'Dicionário de tropes', 'Enemies to lovers, slow burn, segunda chance… e onde encontrar.'),
+    ('sagas.html', '📖', 'Sagas em ordem', 'A ordem certinha de leitura e o que já tem resenha.'),
+    ('grifos.html', '🖍️', 'Grifos da Giu', 'Os trechos que ficaram marcados, prontos para compartilhar.'),
+    ('unhas.html', '💅', 'Unhas literárias', 'Cada unha inspirada num livro. Sim, é arte.'),
+    ('clube.html', '👭', 'Clube do livro', 'Leituras coletivas, livro viajante e a leitura do mês.'),
+    ('imprimiveis.html', '🎁', 'Imprimíveis grátis', 'Marcadores de página e papéis de parede do CPC.'),
+    ('envie-seu-livro.html', '📬', 'Envie seu livro', 'Para autores e editoras que querem uma sessão no CPC.'),
+]
+cards_exp = ''.join(f'''<a class="exp-card revelar" href="./{u}"><span class="exp-emoji" aria-hidden="true">{e}</span>
+                <strong>{t}</strong><span>{d}</span><span class="ler">Entrar</span></a>''' for u, e, t, d in EXPLORAR)
+pagina('explorar.html', './', 'Explorar | Café Pipoca & Chocolate', 'Estante, trilhas, tropes, sagas, grifos, unhas e muito mais do Café Pipoca & Chocolate.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('tem mais coisa em cartaz', 'Explore o <em>CPC</em>', 'Além das resenhas, um monte de cantinhos para quem ama histórias.')}
+        <section class="secao"><div class="container"><div class="exp-grid">{cards_exp}</div></div></section>
+    </main>
+''')
+
+# --- Estante
+EST = carregar('estante.json')
+ano = EST.get('ano') or 2026
+lendo = [r for r in resenhas if 'Lendo agora' in r['cats']]
+lidos = [r for r in resenhas if r['nova'] and r['tipo'] == 'Resenha' and str(r.get('data_txt', '')).endswith(str(ano))]
+todos_lidos = [r for r in resenhas if r['tipo'] in ('Resenha', 'Acervo')]
+CORES = ['var(--rosa)', 'var(--amarelo)', 'var(--rosa-claro)', 'var(--branco)']
+
+
+def lombadas(lista, root='./'):
+    out = []
+    for i, r in enumerate(lista):
+        alt = 210 + (len(r['titulo']) * 7 + i * 13) % 70
+        out.append(f'''<a class="lombada" href="{root}{r["url"]}" style="--cor:{CORES[i % 4]};--alt:{alt}px" title="{esc(r["titulo"])}">
+                    <span class="lombada-emoji" aria-hidden="true">{r["emoji"]}</span><span class="lombada-titulo">{esc(r["titulo"])}</span></a>''')
+    return '<div class="prateleira">' + ''.join(out) + '</div>'
+
+
+meta = EST.get('meta_do_ano')
+meta_html = ''
+if isinstance(meta, int) and meta > 0:
+    feitos = len(lidos)
+    pct = min(100, round(feitos * 100 / meta))
+    meta_html = f'''<div class="meta-ano"><div class="meta-topo"><strong>Meta de {ano}</strong><span>{feitos} de {meta} livros</span></div>
+            <div class="meta-barra" role="progressbar" aria-valuenow="{feitos}" aria-valuemin="0" aria-valuemax="{meta}"><span style="width:{pct}%"></span></div></div>'''
+ql = [q for q in EST.get('quero_ler') or [] if isinstance(q, dict) and q.get('titulo')]
+quero_html = ''.join(f'<li class="chip">📌 {esc(q["titulo"])}{(" · " + esc(q["autor"])) if q.get("autor") else ""}</li>' for q in ql)
+quero_bloco = f'<ul class="nuvem quero-ler">{quero_html}</ul>' if quero_html else em_breve('📌', 'Lista em construção', 'Os próximos da fila vão aparecer aqui em breve.')
+pagina('estante.html', './', 'Estante | Café Pipoca & Chocolate', 'O que a Giu está lendo, os livros lidos e a lista de quero ler.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('a estante da Giu', 'Estante <em>virtual</em>', 'Passe o mouse nas lombadas e tire um livro da prateleira.')}
+        <section class="secao"><div class="container">
+            {meta_html}
+            <div class="cabeca-secao"><div><span class="sobretitulo">na mesa de cabeceira</span><h2>Lendo agora</h2></div></div>
+            {lombadas(lendo) if lendo else em_breve('📖', 'Nada na cabeceira', 'Assim que começar uma leitura nova, ela aparece aqui.')}
+            <div class="cabeca-secao mt"><div><span class="sobretitulo">já passaram por aqui</span><h2>Lidos e resenhados</h2></div></div>
+            {lombadas(todos_lidos)}
+            <div class="cabeca-secao mt"><div><span class="sobretitulo">a fila não para</span><h2>Quero ler</h2></div></div>
+            {quero_bloco}
+        </div></section>
+    </main>
+''')
+
+# --- Trilhas
+blocos = []
+for t in carregar('trilhas.json'):
+    itens = [POR_URL[u] for u in t.get('resenhas', []) if u in POR_URL]
+    if not itens:
+        continue
+    blocos.append(f'''<section class="trilha revelar"><div class="trilha-cabeca"><span class="trilha-emoji" aria-hidden="true">{t.get("emoji", "📚")}</span>
+            <div><h2>{esc(t["titulo"])}</h2><p>{esc(t.get("descricao", ""))}</p></div><span class="trilha-qtd">{len(itens)} livros</span></div>
+            <ol class="trilha-lista">{"".join(f"<li>{mini(r)}</li>" for r in itens)}</ol></section>''')
+pagina('trilhas.html', './', 'Trilhas de leitura | Café Pipoca & Chocolate', 'Listas de leitura do Café Pipoca & Chocolate para cada clima e gênero.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('por onde começar?', 'Trilhas de <em>leitura</em>', 'Escolha um caminho e siga na ordem, ou pule direto para o que chamar mais.')}
+        <section class="secao"><div class="container trilhas">{"".join(blocos)}</div></section>
+    </main>
+''')
+
+# --- Tropes
+blocos = []
+indice = []
+for tp in carregar('tropes.json'):
+    chaves = [c.lower() for c in tp.get('chaves', [])]
+    achados = [r for r in resenhas if any(c in ' '.join(r['tags']).lower() for c in chaves)]
+    ident = slug(tp['nome'])
+    indice.append(f'<a class="chip" href="#{ident}">{tp["emoji"]} {esc(tp["nome"])}</a>')
+    lista = ''.join(mini(r) for r in achados) if achados else '<p class="vazio-mini">Ainda sem resenha com esse trope por aqui.</p>'
+    blocos.append(f'''<article class="trope revelar" id="{ident}"><h2><span aria-hidden="true">{tp["emoji"]}</span> {esc(tp["nome"])}</h2>
+            <p>{esc(tp["explicacao"])}</p><div class="trope-livros">{lista}</div></article>''')
+pagina('tropes.html', './', 'Dicionário de tropes | Café Pipoca & Chocolate', 'O que é enemies to lovers, slow burn, segunda chance e outros tropes, com livros resenhados de cada um.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('pra quem ficou boiando no booktok', 'Dicionário de <em>tropes</em>', 'Os clichês que a gente ama, explicados, com livros para cada um.')}
+        <section class="secao"><div class="container">
+            <nav class="nuvem" aria-label="Tropes">{"".join(indice)}</nav>
+            <div class="tropes mt">{"".join(blocos)}</div>
+        </div></section>
+    </main>
+''')
+
+# --- Sagas
+blocos = []
+for sg in carregar('sagas.json'):
+    feitos = sum(1 for l in sg['livros'] if l.get('resenha') in POR_URL)
+    itens = []
+    for i, l in enumerate(sg['livros'], 1):
+        if l.get('resenha') in POR_URL:
+            itens.append(f'<li class="feito"><span class="num">{i}</span><a href="./{l["resenha"]}">{esc(l["titulo"])}</a><span class="selo-mini">✓ tem resenha</span></li>')
+        else:
+            itens.append(f'<li><span class="num">{i}</span><span>{esc(l["titulo"])}</span><span class="selo-mini vazio">em breve</span></li>')
+    pct = round(feitos * 100 / max(1, len(sg['livros'])))
+    blocos.append(f'''<section class="saga revelar"><div class="saga-cabeca"><span class="trilha-emoji" aria-hidden="true">{sg["emoji"]}</span>
+            <div><h2>{esc(sg["nome"])}</h2><p>de {esc(sg["autor"])} · {feitos} de {len(sg["livros"])} resenhados</p></div></div>
+            <div class="meta-barra"><span style="width:{pct}%"></span></div>
+            <ol class="saga-lista">{"".join(itens)}</ol></section>''')
+pagina('sagas.html', './', 'Sagas em ordem | Café Pipoca & Chocolate', 'Ordem de leitura das sagas resenhadas no Café Pipoca & Chocolate.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('sem spoiler, sem confusão', 'Sagas em <em>ordem</em>', 'A ordem certinha de leitura e quais volumes já ganharam resenha.')}
+        <section class="secao"><div class="container sagas">{"".join(blocos)}</div></section>
+    </main>
+''')
+
+# --- Grifos
+cartoes = []
+for i, g in enumerate(carregar('grifos.json')):
+    txt = g['texto']
+    if len(txt) > 260:
+        txt = txt[:250].rsplit(' ', 1)[0] + '…'
+    link = f'<a href="./{g["resenha"]}">{esc(g["livro"])}</a>' if g.get('resenha') in POR_URL else esc(g['livro'])
+    autor = f' · {esc(g["autor"])}' if g.get('autor') else ''
+    cartoes.append(f'''<figure class="grifo revelar" style="--cor:{CORES[i % 4]}"><blockquote>{esc(txt)}”</blockquote>
+            <figcaption>{link}{autor}</figcaption></figure>''')
+pagina('grifos.html', './', 'Grifos da Giu | Café Pipoca & Chocolate', 'Trechos marcantes dos livros resenhados no Café Pipoca & Chocolate.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('marca-texto na mão', 'Grifos da <em>Giu</em>', 'Os trechos que ficaram com a gente depois da última página.')}
+        <section class="secao"><div class="container grifos">{"".join(cartoes)}</div></section>
+    </main>
+''')
+
+# --- Unhas
+UN = [u for u in carregar('unhas.json') if u.get('imagem')]
+if UN:
+    grade = ''.join(f'''<figure class="unha revelar"><img src="./{u["imagem"]}" alt="Unha inspirada em {esc(u.get("livro") or "um livro")}" loading="lazy">
+            <figcaption>{esc(u.get("legenda") or "")}<a href="https://www.instagram.com/{u["post"]}/" target="_blank" rel="noopener">ver no Instagram ↗</a></figcaption></figure>''' for u in UN)
+    corpo_unhas = f'<div class="unhas">{grade}</div>'
+else:
+    corpo_unhas = em_breve('💅', 'A galeria está secando o esmalte', 'As unhas literárias da Giu vão aparecer aqui automaticamente a cada post novo. Enquanto isso, tem todas no destaque do Instagram.',
+                           f'<a class="btn" href="{LINKS["instagram"]}" target="_blank" rel="noopener">Ver no Instagram ↗</a>')
+pagina('unhas.html', './', 'Unhas literárias | Café Pipoca & Chocolate', 'Unhas inspiradas em livros, feitas pela Giu do Café Pipoca & Chocolate.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('arte na ponta dos dedos', 'Unhas <em>literárias</em>', 'Cada esmaltação inspirada num livro. Dá vontade de ler e de pintar.')}
+        <section class="secao"><div class="container">{corpo_unhas}</div></section>
+    </main>
+''')
+
+# --- Clube do livro
+CL = carregar('clube.json')
+lm = CL.get('leitura_do_mes')
+if isinstance(lm, dict) and lm.get('titulo'):
+    grupo = lm.get('link_grupo') or ''
+    botao = f'<a class="btn" href="{esc(grupo)}" target="_blank" rel="noopener">Entrar no grupo</a>' if grupo.startswith('https://') else \
+        '<a class="btn" href="./contato.html?assunto=Clube%20do%20livro">Quero participar</a>'
+    datas = f'<p>De {esc(lm.get("inicio", ""))} a {esc(lm.get("fim", ""))}</p>' if lm.get('inicio') else ''
+    leitura = f'''<div class="destaque-clube"><span class="carimbo">Leitura do mês</span><h2>{esc(lm["titulo"])}</h2>
+            <p class="por">{esc(lm.get("autor", ""))}</p>{datas}{botao}</div>'''
+else:
+    leitura = em_breve('👭', 'O clube do livro CPC está chegando', 'Uma leitura por mês, com bate-papo e muito café. Deixa seu nome que a Giu te avisa quando abrir.',
+                       '<a class="btn" href="./contato.html?assunto=Clube%20do%20livro">Quero participar</a>')
+parceiras = ''.join(f'''<a class="rede" href="https://www.instagram.com/{esc(p["perfil"])}/" target="_blank" rel="noopener">@{esc(p["perfil"])}<small>{esc(p.get("descricao", ""))}</small></a>'''
+                    for p in CL.get('parceiras', []) if re.fullmatch(r'[A-Za-z0-9_.]{2,40}', p.get('perfil', '')))
+pagina('clube.html', './', 'Clube do livro | Café Pipoca & Chocolate', 'Clube do livro, leituras coletivas e livro viajante com a Giu.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('ler junto é melhor', 'Clube do <em>livro</em>', 'Leitura do mês, leituras coletivas e livro viajante.')}
+        <section class="secao"><div class="container">{leitura}</div></section>
+        <section class="secao secao-clara"><div class="container">
+            <div class="cabeca-secao"><div><span class="sobretitulo">onde a Giu lê junto</span><h2>Leituras coletivas</h2></div>
+            <p>Perfis que organizam as leituras coletivas e o livro viajante de que o CPC participa.</p></div>
+            <div class="redes parceiras">{parceiras}</div>
+        </div></section>
+    </main>
+''')
+
+# --- Envie seu livro
+gen = {}
+for r in resenhas:
+    for c in r['cats']:
+        if c not in ('Lendo agora',):
+            gen[c] = gen.get(c, 0) + 1
+gen_txt = ', '.join(c.lower() for c, _ in sorted(gen.items(), key=lambda x: -x[1])[:4])
+pagina('envie-seu-livro.html', './', 'Envie seu livro | Café Pipoca & Chocolate', 'Como enviar seu livro para resenha no Café Pipoca & Chocolate.', 'parcerias', f'''
+    <main id="conteudo">
+        {topo_pagina('para autores e editoras', 'Envie seu <em>livro</em>', 'Quer ver sua história em cartaz no CPC? Funciona assim.')}
+        <section class="secao"><div class="container envio">
+            <ol class="passos">
+                <li class="revelar"><span>1</span><div><h2>Conheça o CPC</h2><p>Dê uma olhada no Mídia Kit e em algumas resenhas para ver se o seu livro combina com o perfil.</p></div></li>
+                <li class="revelar"><span>2</span><div><h2>Mande a proposta</h2><p>Envie título, sinopse, gênero, número de páginas e formato (físico, e-book ou Kindle Unlimited) pelo formulário de contato.</p></div></li>
+                <li class="revelar"><span>3</span><div><h2>Combinamos juntos</h2><p>Se fizer sentido, a Giu responde com o prazo de leitura e o formato da divulgação: resenha, reels, stories ou leitura coletiva.</p></div></li>
+                <li class="revelar"><span>4</span><div><h2>Sessão especial</h2><p>A resenha sai no Instagram e aqui no site, com a opinião sincera de sempre, com carinho e sem nota garantida.</p></div></li>
+            </ol>
+            <aside class="caixa"><h2>O que mais combina</h2><ul>
+                <li>Gêneros mais lidos por aqui: {gen_txt}</li>
+                <li>Autores nacionais e independentes são muito bem-vindos</li>
+                <li>Físico, e-book ou Kindle Unlimited</li></ul>
+                <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn" href="{LINKS["midiakit"]}" target="_blank" rel="noopener">📊 Mídia Kit</a>
+                <a class="btn btn-amarelo" href="./contato.html?assunto=Envio%20de%20livro%20para%20resenha">Enviar proposta</a></p>
+            </aside>
+        </div></section>
+    </main>
+''')
+
+# --- Imprimíveis
+IMP = [
+    ('downloads/marcadores-cpc.pdf', '🔖', 'Marcadores de página', '4 marcadores numa folha A4. Imprima, recorte e boa leitura!', 'images/imprimiveis/previa-marcadores.png'),
+    ('downloads/wallpaper-cpc-historias-em-cartaz.png', '📱', 'Wallpaper "Histórias em cartaz"', 'Papel de parede para celular, no tamanho 1080 × 2340.', 'images/imprimiveis/previa-wallpaper-1.png'),
+    ('downloads/wallpaper-cpc-cafe-pipoca-chocolate.png', '📱', 'Wallpaper "Café, pipoca e chocolate"', 'Papel de parede para celular, no tamanho 1080 × 2340.', 'images/imprimiveis/previa-wallpaper-2.png'),
+]
+cards_imp = ''.join(f'''<article class="imp revelar"><img src="./{prev}" alt="Prévia: {t}" loading="lazy">
+            <div><h2>{e} {t}</h2><p>{d}</p><a class="btn" href="./{arq}" download>Baixar grátis ⬇️</a></div></article>''' for arq, e, t, d, prev in IMP)
+pagina('imprimiveis.html', './', 'Imprimíveis grátis | Café Pipoca & Chocolate', 'Marcadores de página e papéis de parede grátis do Café Pipoca & Chocolate.', 'explorar', f'''
+    <main id="conteudo">
+        {topo_pagina('mimos de graça', 'Imprimíveis <em>grátis</em>', 'Leve um pedacinho do CPC para a sua estante e para o seu celular.')}
+        <section class="secao"><div class="container imps">{cards_imp}</div></section>
+    </main>
+''')
+
+# --- Página offline do app
+pagina('offline.html', '/', 'Sem internet | Café Pipoca & Chocolate', 'Você está sem internet.', '', f'''
+    <main id="conteudo">
+        {topo_pagina('a conexão saiu para buscar pipoca', 'Sem <em>internet</em>', 'As resenhas que você já abriu continuam disponíveis. Assim que a conexão voltar, é só atualizar.')}
+        <section class="secao"><div class="container centro"><a class="btn" href="/">Voltar ao início</a></div></section>
+    </main>
+''')
+
+# ------------------------------------------------------------------ enquete (config pública para o Worker)
+_enq = SITE.get('enquete') or {}
+_ops = [o for o in _enq.get('opcoes') or [] if isinstance(o, str) and o.strip()][:4]
+_ativa = bool(_enq.get('ativa')) and len(_ops) >= 2 and bool(re.fullmatch(r'[a-z0-9-]{3,40}', _enq.get('id') or ''))
+escrever('enquete.json', json.dumps({'ativa': _ativa, 'id': _enq.get('id') if _ativa else None, 'total': len(_ops) if _ativa else 0}))
 
 # ------------------------------------------------------------------ 404
 pagina('404.html', '/', 'Página não encontrada | Café Pipoca & Chocolate',

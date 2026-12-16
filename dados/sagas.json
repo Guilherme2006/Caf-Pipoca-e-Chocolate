@@ -1,0 +1,64 @@
+[
+  {
+    "nome": "Harry Potter",
+    "autor": "J. K. Rowling",
+    "emoji": "🪄",
+    "livros": [
+      {
+        "titulo": "Harry Potter e a Pedra Filosofal",
+        "resenha": "resenha-livro1.html"
+      },
+      {
+        "titulo": "Harry Potter e a Câmara Secreta",
+        "resenha": "resenha-livro2.html"
+      },
+      {
+        "titulo": "Harry Potter e o Prisioneiro de Azkaban",
+        "resenha": "resenha-livro6.html"
+      },
+      {
+        "titulo": "Harry Potter e o Cálice de Fogo",
+        "resenha": null
+      },
+      {
+        "titulo": "Harry Potter e a Ordem da Fênix",
+        "resenha": null
+      },
+      {
+        "titulo": "Harry Potter e o Enigma do Príncipe",
+        "resenha": null
+      },
+      {
+        "titulo": "Harry Potter e as Relíquias da Morte",
+        "resenha": null
+      }
+    ]
+  },
+  {
+    "nome": "Corte de Espinhos e Rosas",
+    "autor": "Sarah J. Maas",
+    "emoji": "🌹",
+    "livros": [
+      {
+        "titulo": "Corte de Espinhos e Rosas",
+        "resenha": null
+      },
+      {
+        "titulo": "Corte de Névoa e Fúria",
+        "resenha": "resenha-livro7.html"
+      },
+      {
+        "titulo": "Corte de Asas e Ruína",
+        "resenha": "resenha-livro11.html"
+      },
+      {
+        "titulo": "Corte de Gelo e Estrelas",
+        "resenha": null
+      },
+      {
+        "titulo": "Corte de Chamas Prateadas",
+        "resenha": null
+      }
+    ]
+  }
+]

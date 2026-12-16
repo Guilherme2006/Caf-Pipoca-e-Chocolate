@@ -30,7 +30,14 @@
     "nota": "Livro viajante da @afraternidadedeescritores",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café coado na hora, de bule",
+      "pipoca": "Pipoca de panela",
+      "chocolate": "Chocolate com castanha-do-pará",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "fantasia-sombria-criatura",
@@ -68,7 +75,14 @@
     "nota": null,
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café preto bem forte",
+      "pipoca": "Pipoca com chocolate preto e branco",
+      "chocolate": "Chocolate 70% em pedacinhos",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "maven-e-elara",
@@ -104,7 +118,14 @@
     "nota": "E-book nacional · trilogia",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Latte gelado",
+      "pipoca": "Pipoca de cinema com manteiga",
+      "chocolate": "Bombom de chocolate ao leite",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "outono-a-dois",
@@ -138,7 +159,14 @@
     "nota": "Leitura atual da @fabulosalcde_jacke · Disponível no Kindle Unlimited",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Latte de abóbora com canela",
+      "pipoca": "Pipoca com canela",
+      "chocolate": "Chocolate ao leite com caramelo",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "teo-e-maya",
@@ -172,7 +200,14 @@
     "nota": "Livro lido na @fabulosalcde_jacke",
     "primeiras_impressoes": "reel/DgOXtAdBs3F",
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café de fazenda, coado no pano",
+      "pipoca": "Pipoca de milho de panela",
+      "chocolate": "Doce de leite com chocolate",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "maria-das-dores",
@@ -207,7 +242,14 @@
     "nota": "Leitura coletiva organizada pela @leituracomchocolate",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café com leite de vó",
+      "pipoca": "Pipoca de panela com sal",
+      "chocolate": "Chocolate quente de caneca",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "vanessa-energia-negra",
@@ -240,7 +282,14 @@
     "nota": null,
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café forte para a batalha",
+      "pipoca": "Pipoca com pimenta",
+      "chocolate": "Chocolate amargo com flor de sal",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "sao-paulo-entre-dimensoes",
@@ -274,7 +323,14 @@
     "nota": "Leitura atual da @fabulosalcde_jacke · Disponível no Kindle Unlimited",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café de padaria paulistana",
+      "pipoca": "Pipoca de carrinho, com bacon",
+      "chocolate": "Chocolate meio amargo",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "frankenstein",
@@ -309,7 +365,14 @@
     "nota": "Leitura coletiva @classicos_paraler",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Café preto forte em noite de tempestade",
+      "pipoca": "Pipoca salgada",
+      "chocolate": "Chocolate 70%",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "slug": "emy-e-tom",
@@ -343,6 +406,13 @@
     "nota": "E-book nacional",
     "primeiras_impressoes": null,
     "imagem": null,
-    "origem": "manual"
+    "origem": "manual",
+    "harmoniza": {
+      "cafe": "Chá com leite e mel",
+      "pipoca": "Pipoca doce",
+      "chocolate": "Chocolate ao leite derretendo",
+      "rascunho": true
+    },
+    "playlist": null
   }
 ]

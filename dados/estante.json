@@ -1,0 +1,6 @@
+{
+  "meta_do_ano": null,
+  "ano": 2026,
+  "quero_ler": [],
+  "_ajuda": "meta_do_ano: número de livros da meta (ex.: 60). quero_ler: lista de {\"titulo\": \"...\", \"autor\": \"...\"}. 'Lendo agora' e 'Lidos' vêm das resenhas."
+}

@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from legenda import analisar, slug  # noqa: E402
+from legenda import analisar, slug, e_post_de_unha, resumo_unha  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, 'dados')
@@ -113,6 +113,9 @@ def main():
     midias = midias[:maximo]
 
     resenhas = ler('resenhas.json', [])
+    unhas = ler('unhas.json', [])
+    unhas_posts = {u.get('post') for u in unhas}
+    novas_unhas = 0
     ignorar = set(ler('ignorar.json', []))
     por_post = {r.get('post'): r for r in resenhas}
     slugs = {r['slug'] for r in resenhas}
@@ -132,6 +135,16 @@ def main():
 
         info = analisar(m.get('caption'))
         if not info:
+            if e_post_de_unha(m.get('caption')):
+                if codigo not in unhas_posts:
+                    foto = baixar_foto(m, codigo)
+                    if foto:
+                        data_u = dt.datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z').astimezone(FUSO)
+                        unhas.append({'post': codigo, 'imagem': foto, 'data': data_u.strftime('%Y-%m-%d'),
+                                      'legenda': resumo_unha(m.get('caption')), 'livro': None})
+                        unhas_posts.add(codigo)
+                        novas_unhas += 1
+                        print(f"  💅 unha nova: {codigo}")
             continue
 
         data = dt.datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z').astimezone(FUSO)
@@ -156,6 +169,10 @@ def main():
 
     resenhas.sort(key=lambda r: r['data'], reverse=True)
     salvar('resenhas.json', resenhas)
+    unhas.sort(key=lambda u: u.get('data', ''), reverse=True)
+    salvar('unhas.json', unhas)
+    if novas_unhas:
+        print(f'{novas_unhas} unha(s) nova(s) na galeria.')
     print(f'Pronto: {novas} resenha(s) nova(s), {fotos} foto(s) baixada(s).')
 
     saida = os.environ.get('GITHUB_OUTPUT')

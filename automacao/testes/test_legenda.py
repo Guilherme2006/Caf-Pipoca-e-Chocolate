@@ -1,7 +1,7 @@
 """Testes do leitor de legendas. Rodar com:  python -m pytest automacao/testes"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
-from legenda import analisar
+from legenda import analisar, e_post_de_unha, resumo_unha
 
 RESENHA = """Olá, queridos leitores! 🖤
 
@@ -84,3 +84,10 @@ def test_notas_cpc_na_legenda():
 
 def test_sem_notas():
     assert analisar(RESENHA)['notas'] is None
+
+
+def test_post_de_unha():
+    leg = "Olá, queridos leitores! 🖤\nUnhas inspiradas em Corte de Névoa e Fúria, com estrelinhas e tudo ✨\n\n#unhasliterarias #nailart"
+    assert e_post_de_unha(leg)
+    assert resumo_unha(leg).startswith('Unhas inspiradas em Corte de Névoa e Fúria')
+    assert not e_post_de_unha(RESENHA)

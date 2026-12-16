@@ -1,0 +1,62 @@
+[
+  {
+    "titulo": "Para começar em fantasia",
+    "emoji": "🐉",
+    "descricao": "Mundos mágicos para quem está chegando agora e para quem nunca mais quer sair.",
+    "resenhas": [
+      "resenha-livro1.html",
+      "resenha-livro2.html",
+      "resenha-livro6.html",
+      "resenha-vanessa-energia-negra.html",
+      "resenha-livro7.html",
+      "resenha-livro11.html"
+    ]
+  },
+  {
+    "titulo": "Romances para o coração",
+    "emoji": "💕",
+    "descricao": "Para suspirar, torcer pelo casal e talvez chorar um pouquinho.",
+    "resenhas": [
+      "resenha-outono-a-dois.html",
+      "resenha-emy-e-tom.html",
+      "resenha-maven-e-elara.html",
+      "resenha-teo-e-maya.html",
+      "resenha-livro8.html",
+      "resenha-livro9.html"
+    ]
+  },
+  {
+    "titulo": "Nacionais que merecem hype",
+    "emoji": "🇧🇷",
+    "descricao": "Autoras e autores brasileiros que deviam estar em todas as estantes.",
+    "resenhas": [
+      "resenha-corpos-herdados.html",
+      "resenha-maria-das-dores.html",
+      "resenha-sao-paulo-entre-dimensoes.html",
+      "resenha-livro3.html",
+      "resenha-livro4.html",
+      "resenha-livro8.html"
+    ]
+  },
+  {
+    "titulo": "Clássicos que conversam com hoje",
+    "emoji": "🏛️",
+    "descricao": "Livros antigos com perguntas que continuam atuais.",
+    "resenhas": [
+      "resenha-frankenstein.html",
+      "resenha-livro10.html",
+      "resenha-livro5.html"
+    ]
+  },
+  {
+    "titulo": "Para ler de luz acesa",
+    "emoji": "🌑",
+    "descricao": "Suspense, mistério e histórias sombrias que não saem da cabeça.",
+    "resenhas": [
+      "resenha-livro13.html",
+      "resenha-livro12.html",
+      "resenha-fantasia-sombria-criatura.html",
+      "resenha-frankenstein.html"
+    ]
+  }
+]

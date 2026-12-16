@@ -171,3 +171,20 @@ def analisar(legenda):
         emoji=EMOJI_CATEGORIA[principal], gancho=gancho, texto=corpo, gosta=gosta,
         pergunta=pergunta, nota=' · '.join(observacoes) or None, notas=notas or None,
     )
+
+
+RE_UNHA = re.compile(r'\bunhas?\b|#unhas\w*|#nail\w*|nail ?art|esmalta[çc][ãa]o', re.I)
+
+
+def e_post_de_unha(legenda):
+    """Post de unha literária (vai para a galeria de unhas, não para as resenhas)."""
+    return bool(legenda and RE_UNHA.search(legenda))
+
+
+def resumo_unha(legenda):
+    """Primeira frase útil da legenda, sem saudação e sem hashtags."""
+    linhas = [l.strip() for l in legenda.replace('\r', '').split('\n') if l.strip()]
+    linhas = [l for l in linhas if not RE_SAUDACAO.match(l) and not re.fullmatch(r'(#\w+\s*)+', l, re.U)]
+    if not linhas:
+        return ''
+    return primeira_frase(re.sub(r'#\w+', '', linhas[0], flags=re.U).strip(), 140)

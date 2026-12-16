@@ -18,5 +18,18 @@
   },
   "seguidores": 3216,
   "posts": 490,
-  "atualizado_em": "2026-12-08"
+  "atualizado_em": "2026-12-08",
+  "newsletter_buttondown": "",
+  "apoio": {
+    "pix": "",
+    "apoiase": "",
+    "kofi": ""
+  },
+  "enquete": {
+    "ativa": false,
+    "id": "proxima-leitura-1",
+    "pergunta": "Qual deve ser a próxima leitura da Giu?",
+    "opcoes": []
+  },
+  "_ajuda": "newsletter_buttondown: nome de usuário no buttondown.com (deixe vazio para esconder). apoio: chave Pix e links (vazio esconde). enquete: para ligar, coloque 2 a 4 opções, ativa: true e um id novo a cada enquete (precisa do armazenamento KV do Cloudflare)."
 }

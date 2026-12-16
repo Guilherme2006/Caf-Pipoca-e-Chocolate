@@ -98,6 +98,11 @@ Tudo fica em **`dados/resenhas.json`** e dá para editar pelo próprio site do G
 
 Depois de editar, rode o robô de novo (Actions → Run workflow) para o site ser gerado.
 
+## Unhas literárias
+
+Posts de unha (com "unha", #unhasliterarias ou #nailart na legenda) que não são resenha vão sozinhos para a
+galeria de Unhas literárias, com a foto do post.
+
 ## Para quem mexe no código
 
 ```

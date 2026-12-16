@@ -34,7 +34,14 @@
       "É um livro que combina fantasia, mistério e aventura de forma magistral. J.K. Rowling cria um mundo rico e detalhado que continua a ganhar mais e mais leitores ao longo dos anos",
       "Uma leitura essencial para os fãs de fantasia de todas as idades, é o livro que nos coloca dentro do mundo mágico e nos introduz à jornada de Harry",
       "Em 2001, o livro ganhou uma adaptação cinematográfica que trouxe um grande e novo público ao livro do menino bruxo, apresentando-o definitivamente ao mundo, embora tenha algumas diferenças do livro, a história do filme se mantém fiel aos acontecimentos narrados."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Chocolate quente cremoso",
+      "pipoca": "Pipoca doce de caramelo",
+      "chocolate": "Sapos de chocolate (ou bombom)",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 2,
@@ -67,7 +74,14 @@
       "O livro continua focado nos temas que aborda, como a amizade, a coragem, o preconceito, a inclusão, e o amadurecimento dos personagens, além dos adicionais de mistério e investigação. Aprofundando os laços entre os personagens principais e superando novos desafios",
       "É uma continuação emocionante, que adiciona camadas de complexidade, expandindo o universo. Com uma narrativa rica, personagens memoráveis e elementos cativantes, é uma leitura essencial para todas as idades e fãs de fantasia, que nos convida cada vez mais a mergulhar na jornada de Harry",
       "Em 2002, o livro foi adaptado, assim como o seu anterior, e foi bem recebido pelo público e pela crítica, embora alguns tenham notado que o filme, assim como o livro, é um pouco mais complexo que o primeiro"
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Cappuccino com canela",
+      "pipoca": "Pipoca de manteiga",
+      "chocolate": "Chocolate ao leite com flocos",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 3,
@@ -101,7 +115,14 @@
       "Os personagens são habilmente construídos, com destaque para Calavera, uma mulher forte e determinada que revela seu lado mais suave ao longo da narrativa",
       "Sua relação com Solum adiciona uma dimensão adicional à história, destacando os laços de amizade e solidariedade que transcendem as circunstâncias",
       "Com uma escrita envolvente e personagens cativantes, é uma leitura que deixa uma marca duradoura na mente e no coração do leitor."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Café coado bem forte",
+      "pipoca": "Pipoca com páprica",
+      "chocolate": "Chocolate amargo 70%",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 4,
@@ -133,7 +154,14 @@
       "A narrativa flui suavemente, mantendo o leitor cativado do início ao fim",
       "Um dos pontos altos do conto é seu final surpreendente, que pega o leitor de surpresa e adiciona uma camada adicional de complexidade e profundidade à história",
       "É um desfecho que provoca reflexão e deixa uma impressão duradoura, convidando o leitor a questionar sobre os limites da realidade e da ficção."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Café gelado",
+      "pipoca": "Pipoca com sal grosso",
+      "chocolate": "Chocolate branco com coco",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 5,
@@ -166,7 +194,14 @@
       "O primeiro filme da trilogia é considerado por muitos como uma obra-prima cinematográfica. Acompanhando a maior parte dos acontecimentos do livro. A narrativa gira em torno de Don Vito Corleone, o patriarca da família, que tenta equilibrar a gestão de seus negócios ilícitos com a proteção de seus entes queridos. A história também foca em Michael Corleone, o filho mais novo de Vito, que inicialmente quer se distanciar do império criminoso da família, mas é inevitavelmente atraído para ele.",
       "Já o segundo filme parte para duas ramificações que não necessariamente são explicadas na leitura, um lado narra o passado de Vito Corleone e sua ascensão ao poder como imigrante na Nova York do início do século XX. Por outro lado, segue Michael Corleone nos anos 1950 enquanto luta para consolidar e expandir o império da família",
       "O capítulo final da trilogia, embora considerado o mais fraco dos três, ainda assim oferece um encerramento digno para a saga dos Corleone. Agora envelhecido e cansado, Michael Corleone tenta legitimar os negócios da família e se redimir pelos pecados do passado. A trama envolve a tentativa de Michael de sair do mundo do crime e de proteger sua família de novas ameaças, enquanto lida com a culpa e o arrependimento que acumulou ao longo dos anos"
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Espresso curto, sem açúcar",
+      "pipoca": "Pipoca com parmesão",
+      "chocolate": "Chocolate amargo com laranja",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 6,
@@ -197,7 +232,14 @@
       "Este livro é amplamente considerado um ponto de virada na série, introduzindo elementos mais sombrios e expandindo significativamente o mundo mágico, elevando a série a novos patamares emocionais e trazendo informações que têm um impacto duradouro dentro do desenvolvimento da série",
       "Explora, além dos temas já conhecidos, perdas, traumas e complexidades. Os personagens começam a demonstrar amadurecimento, deixando para trás os traços infantis e começando a se tornarem adolescentes, e seguem cativando os leitores ao redor do mundo, explorando, também, o mundo mágico criado pela autora e seus elementos",
       "Em 2004 o livro ganha a sua adaptação, que é considerado o melhor filme por uma grande maioria de fãs, e que, assim como o livro, traz esse aspecto mais adulto e não tão infantil à saga do menino bruxo, e com muito mais detalhes sobre a história que seus anteriores."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Chocolate quente com marshmallow",
+      "pipoca": "Pipoca doce colorida",
+      "chocolate": "Trufa de chocolate ao leite",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 7,
@@ -231,7 +273,14 @@
       "Além disso, a autora explora relacionamentos complexos e desenvolve personagens secundários que desempenham papéis significativos na história",
       "Sarah J. Maas cria um mundo rico e envolvente, repleto de magia, criaturas fantásticas e intriga política. Sua escrita é descritiva e emotiva, fazendo com que os leitores se sintam profundamente conectados aos personagens e ao universo que ela criou",
       "A trama é cheia de reviravoltas surpreendentes e momentos emocionantes que mantêm os leitores ansiosos por mais."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Café com especiarias",
+      "pipoca": "Pipoca com açúcar e canela",
+      "chocolate": "Chocolate meio amargo com frutas vermelhas",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 8,
@@ -265,7 +314,14 @@
       "Os amigos Mike, Noelle, Lila e Logan roubam a cena por diversas vezes e deixam a história mais divertida",
       "Dona Glória, mãe de Dante, também tem uma grande importância na formação dessa família, com todo o seu apoio e experiência",
       "A autora tem uma escrita muito fluida e leve. É um livro curto, mas ótimo para descontrair, e para quem é fã de um romance com um final gostoso e de deixar o coração quentinho"
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Café com leite bem quentinho",
+      "pipoca": "Pipoca de micro-ondas da sessão da tarde",
+      "chocolate": "Bombom de morango",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 9,
@@ -295,7 +351,14 @@
       "À medida que os protagonistas se veem envolvidos em uma parceria inusitada, a conexão entre eles começa a ficar clara, e somos envolvidos nesse romance que surge",
       "O contexto de uma Londres cheia de intrigas sociais e personalidades marcantes, uma mocinha convicta,  de personalidade forte e um libertino que só procurava sossego, aliado à intervenção de madrinhas casamenteiras, cria uma atmosfera cativante",
       "A autora nos apresenta uma trama explosiva, repleta de reviravoltas e paixões, tornando a obra cativante para os amantes de romances históricos"
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Chá preto com leite (bem inglês)",
+      "pipoca": "Pipoca doce",
+      "chocolate": "Chocolate ao leite com avelã",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 10,
@@ -327,7 +390,14 @@
       "Aborda temas como loucura, idealismo, verdade e ilusão. Ele questiona a validade das histórias românticas e destaca as consequências da busca incessante por um ideal inatingível",
       "Sua prosa é rica em ironia e humor, proporcionando uma experiência de leitura rica e multifacetada",
       "Com sua complexidade narrativa, personagens memoráveis e profundidade filosófica, o romance de Miguel de Cervantes é uma leitura essencial para qualquer amante da literatura clássica."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Café de bule, sem pressa",
+      "pipoca": "Pipoca simples",
+      "chocolate": "Chocolate amargo para ler devagar",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 11,
@@ -359,7 +429,14 @@
       "Além disso, o mundo rico e vibrante que a autora criou é mais uma vez um elemento fundamental da narrativa. A exploração de diferentes cortes, cada uma com sua própria cultura e desafios únicos, enriquece o cenário e oferece uma variedade de experiências para os personagens e leitores",
       "A trama é repleta de reviravoltas, ação intensa e momentos emocionantes, mantendo uma atmosfera de suspense ao longo do livro. Elementos de romance, magia e política são habilmente entrelaçados, criando uma narrativa envolvente",
       "Para aqueles que apreciam romances de fantasia épicos com uma dose saudável de intriga política e paixão arrebatadora, este livro é uma leitura obrigatória."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Mocha com chantilly",
+      "pipoca": "Pipoca caramelizada",
+      "chocolate": "Barra de chocolate inteira (vai precisar)",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 12,
@@ -390,7 +467,14 @@
       "A fusão de elementos dark, relacionamentos quentes e conturbados, juntamente com personagens impiedosos, promete criar uma atmosfera intensa e cheia de reviravoltas",
       "À medida que o rei da Terra do Nunca se prepara para capturar Winnie, as expectativas do leitor são alimentadas por uma narrativa que promete explorar a psicologia dos personagens e os limites morais de suas ações",
       "É uma leitura emocionante e sexy, redefinindo um clássico para os amantes de romances dark e fãs de histórias que desafiam convenções."
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Café preto de madrugada",
+      "pipoca": "Pipoca apimentada",
+      "chocolate": "Chocolate amargo 85%",
+      "rascunho": true
+    },
+    "playlist": null
   },
   {
     "num": 13,
@@ -421,6 +505,13 @@
       "A trama desenrola-se com reviravoltas surpreendentes, enquanto os personagens são habilmente desenvolvidos",
       "A dualidade entre realidade e ficção é explorada de forma fascinante, levantando questões profundas sobre a natureza da escrita e da verdade, mesclando suspense e romance de maneira hábil",
       "Um livro fluido e envolvente da autora contribui para uma experiência de leitura cativante, culminando em um desfecho que deixa uma impressão duradoura"
-    ]
+    ],
+    "harmoniza": {
+      "cafe": "Espresso duplo",
+      "pipoca": "Pipoca salgada, pra roer de nervoso",
+      "chocolate": "Chocolate amargo com pimenta",
+      "rascunho": true
+    },
+    "playlist": null
   }
 ]

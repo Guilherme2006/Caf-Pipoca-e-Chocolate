@@ -11,6 +11,8 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./images/icones/icone-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,6 +33,7 @@
                 <ul>
                     <li><a href="./index.html">Início</a></li>
                     <li><a href="./resenhas.html">Resenhas</a></li>
+                    <li><a href="./explorar.html">Explorar</a></li>
                     <li><a href="./sobre.html">Sobre</a></li>
                     <li><a href="./sobre.html#parcerias">Parcerias</a></li>
                     <li><a href="./contato.html" aria-current="page" class="nav-cta">Fale comigo</a></li>
@@ -54,14 +57,15 @@
                 <div class="caixa nota">📍 Tietê/SP · post novo todo dia no Instagram</div>
             </div>
             <form id="contact-form">
-                <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
-                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+                <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" required maxlength="80"></div>
+                <div class="campo"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"></div>
                 <div class="campo"><label for="assunto">Assunto</label>
                     <select id="assunto" name="assunto">
-                        <option>Parceria ou publi</option><option>Indicação de leitura</option>
+                        <option>Parceria ou publi</option><option>Envio de livro para resenha</option>
+                        <option>Indicação de leitura</option><option>Clube do livro</option>
                         <option>Leitura coletiva</option><option>Só passei para dar um oi</option>
                     </select></div>
-                <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required></textarea></div>
+                <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required maxlength="4000"></textarea></div>
                 <button type="submit" class="btn">Enviar mensagem ✉️</button>
                 <p id="status" class="status" role="status" aria-live="polite"></p>
             </form>
@@ -88,10 +92,21 @@
                     </ul>
                 </div>
                 <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="./estante.html">📚 Estante</a></li>
+                        <li><a href="./trilhas.html">🗺️ Trilhas de leitura</a></li>
+                        <li><a href="./tropes.html">💘 Dicionário de tropes</a></li>
+                        <li><a href="./grifos.html">🖍️ Grifos da Giu</a></li>
+                        <li><a href="./imprimiveis.html">🎁 Imprimíveis grátis</a></li>
+                    </ul>
+                </div>
+                <div>
                     <h3>Categorias</h3>
                     <ul><li><a href="./resenhas.html?cat=romance">💕 Romance</a></li><li><a href="./resenhas.html?cat=fantasia">🐉 Fantasia</a></li><li><a href="./resenhas.html?cat=classicos">🏛️ Clássicos</a></li><li><a href="./resenhas.html?cat=suspense">🌑 Suspense & sombrios</a></li><li><a href="./resenhas.html?cat=nacionais">🇧🇷 Nacionais</a></li><li><a href="./resenhas.html?cat=historias-reais">🕯️ Histórias reais</a></li><li><a href="./resenhas.html?cat=lendo-agora">📖 Lendo agora</a></li></ul>
                 </div>
             </div>
+            
             <div class="copy">
                 <span>&copy; 2024–<span data-ano>2026</span> Café Pipoca &amp; Chocolate · Giulianna Sucigan</span>
                 <span>Feito com ☕ 🍿 🍫</span>

@@ -1,0 +1,16 @@
+{
+  "name": "Café, Pipoca & Chocolate",
+  "short_name": "CPC",
+  "description": "Resenhas de livros e filmes da Giu. Histórias em cartaz.",
+  "lang": "pt-BR",
+  "start_url": "/?origem=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffde9e",
+  "theme_color": "#341f1f",
+  "icons": [
+    { "src": "/images/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/images/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
