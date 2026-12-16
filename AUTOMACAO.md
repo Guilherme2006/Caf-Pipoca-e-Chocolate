@@ -65,7 +65,19 @@ No repositório, vá em **Settings → Secrets and variables → Actions → New
 ✍️ Autora: Nome da Autora
 ```
 
-Sem isso, o robô usa a primeira frase da resenha como título. Fica bonito, mas o nome do livro é melhor para quem busca no site.
+Sem isso, o robô usa a primeira frase da resenha como título.
+
+**Para aparecerem as notas ☕🍿🍫** (de 0 a 5), coloque também:
+
+```
+☕ Escrita: 5
+🍿 Diversão: 4
+🍫 Coração: 5
+```
+
+Elas viram o quadro "As notas da Giu" na resenha e as notinhas nos cards.
+Para dar nota a uma resenha que já está no site, edite `dados/resenhas.json` e acrescente no item dela:
+`"notas": {"escrita": 5, "diversao": 4, "coracao": 5}`. Fica bonito, mas o nome do livro é melhor para quem busca no site.
 
 O robô reconhece sozinho:
 

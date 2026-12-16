@@ -124,6 +124,81 @@ document.addEventListener('DOMContentLoaded', () => {
         topoBtn.addEventListener('click', () => scrollTo({ top: 0 }));
     }
 
+    /* Modo "sessão da meia-noite" */
+    const temaBtn = document.querySelector('.tema-btn');
+    const corTema = document.querySelector('meta[name="theme-color"]');
+    const aplicarTema = (noite) => {
+        document.documentElement.toggleAttribute('data-tema', false);
+        if (noite) document.documentElement.setAttribute('data-tema', 'noite');
+        if (temaBtn) {
+            temaBtn.textContent = noite ? '☀️' : '🌙';
+            temaBtn.setAttribute('aria-pressed', noite);
+            temaBtn.title = noite ? 'Voltar para a sessão da tarde' : 'Sessão da meia-noite';
+        }
+        if (corTema) corTema.content = noite ? '#341f1f' : '#ffde9e';
+    };
+    aplicarTema(document.documentElement.getAttribute('data-tema') === 'noite');
+    temaBtn?.addEventListener('click', () => {
+        const noite = document.documentElement.getAttribute('data-tema') !== 'noite';
+        aplicarTema(noite);
+        try { localStorage.setItem('cpc-tema', noite ? 'noite' : 'dia'); } catch (e) { /* sem armazenamento */ }
+    });
+
+    /* Barra de pipoca: enche conforme a leitura da resenha */
+    const barra = document.querySelector('.pipoca-barra');
+    const papel = document.querySelector('.papel');
+    if (barra && papel) {
+        let agendado = false;
+        const atualizar = () => {
+            agendado = false;
+            const inicio = papel.offsetTop - innerHeight * 0.3;
+            const fim = papel.offsetTop + papel.offsetHeight - innerHeight * 0.8;
+            const p = Math.min(1, Math.max(0, (scrollY - inicio) / Math.max(1, fim - inicio)));
+            barra.style.width = `${(p * 100).toFixed(1)}%`;
+            barra.classList.toggle('cheia', p >= 1);
+        };
+        addEventListener('scroll', () => {
+            if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
+        }, { passive: true });
+        addEventListener('resize', atualizar);
+        atualizar();
+    }
+
+    /* Pipoca estourando ao clicar em filtros e em "Ler resenha" */
+    const estourar = (x, y) => {
+        if (calmo) return;
+        for (let i = 0; i < 10; i++) {
+            const p = document.createElement('span');
+            p.className = 'pipoca-voa';
+            p.textContent = '🍿';
+            p.setAttribute('aria-hidden', 'true');
+            p.style.left = `${x}px`;
+            p.style.top = `${y}px`;
+            p.style.setProperty('--dx', `${Math.round(Math.random() * 180 - 90)}px`);
+            p.style.setProperty('--dy', `${Math.round(-60 - Math.random() * 110)}px`);
+            p.style.setProperty('--giro', `${Math.round(Math.random() * 540 - 270)}deg`);
+            p.style.animationDelay = `${Math.round(Math.random() * 60)}ms`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1100);
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const alvo = e.target.closest('.chip, .ingresso, .capa-card');
+        if (!alvo || e.button !== 0) return;
+        const caixa = alvo.getBoundingClientRect();
+        const x = e.clientX || caixa.left + caixa.width / 2;
+        const y = e.clientY || caixa.top + caixa.height / 2;
+        estourar(x, y);
+
+        // em links, espera a pipoca estourar antes de trocar de página
+        const link = alvo.closest('a[href]');
+        if (link && !calmo && !link.target && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) {
+            e.preventDefault();
+            setTimeout(() => { location.href = link.href; }, 380);
+        }
+    });
+
     /* Ano */
     document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 });

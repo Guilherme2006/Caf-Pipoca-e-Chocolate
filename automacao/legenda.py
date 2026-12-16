@@ -20,6 +20,12 @@ Para o site saber o NOME do livro e da autora, basta colocar na legenda
 
 Sem essas linhas, o título vira o gancho da resenha (dá para trocar depois
 em dados/resenhas.json).
+
+Para as notas aparecerem no site (de 0 a 5), coloque também:
+
+    ☕ Escrita: 5
+    🍿 Diversão: 4
+    🍫 Coração: 5
 """
 import re
 import unicodedata
@@ -47,6 +53,8 @@ RE_LENDO = re.compile(r'leitura atual|lendo agora|sinopse', re.I)
 RE_RECEBIDO = re.compile(r'\brecebi\b|recebido', re.I)
 RE_NOTA = re.compile(r'^(livro lido|leitura (atual|realizada|coletiva)|lido na|lendo na|dispon[íi]vel|lc\b|@|fotos?\b|parceria|publi)', re.I)
 RE_LIVRO = re.compile(r'^\W*(?:livro|t[íi]tulo|obra)\s*:\s*(.+)$', re.I)
+RE_NOTA_CPC = re.compile(r'^\W*(escrita|divers[ãa]o|cora[çc][ãa]o)\s*[:=-]\s*([0-5])(?:[.,]\d)?\s*(?:/\s*5)?\s*\W*$', re.I)
+CHAVE_NOTA = {'escrita': 'escrita', 'diversão': 'diversao', 'diversao': 'diversao', 'coração': 'coracao', 'coracao': 'coracao'}
 RE_AUTOR = re.compile(r'^\W*(?:autor[a]?|autor\(a\)|escritor[a]?)\s*:\s*(.+)$', re.I)
 SO_EMOJI = re.compile(r'^[\s☕🍿🍫🖤🤎♥❤️]+$')
 MARCADOR = re.compile(r'^[\s🤎♥❤️💛🖤•\-–*✨📌]+')
@@ -85,7 +93,8 @@ def analisar(legenda):
         return None
 
     titulo = autor = None
-    gosta, notas, corpo = [], [], []
+    notas = {}
+    gosta, observacoes, corpo = [], [], []
     depois_assinatura = False
 
     for b in blocos:
@@ -97,6 +106,9 @@ def analisar(legenda):
                 titulo = RE_LIVRO.match(l).group(1).strip()
             elif RE_AUTOR.match(l) and not autor:
                 autor = RE_AUTOR.match(l).group(1).strip()
+            elif RE_NOTA_CPC.match(l):
+                m = RE_NOTA_CPC.match(l)
+                notas[CHAVE_NOTA[m.group(1).lower()]] = int(m.group(2))
             else:
                 sobra.append(l)
         linhas = sobra
@@ -113,10 +125,10 @@ def analisar(legenda):
             continue
         if RE_ASSINATURA.match(primeira):
             depois_assinatura = True
-            notas += linhas[1:]
+            observacoes += linhas[1:]
             continue
         if depois_assinatura:
-            notas += linhas
+            observacoes += linhas
             continue
         if RE_GOSTA.search(primeira):
             for l in linhas[1:]:
@@ -127,7 +139,7 @@ def analisar(legenda):
         if RE_CPC.match(primeira):
             continue
         if all(RE_NOTA.match(l) for l in linhas):
-            notas += linhas
+            observacoes += linhas
             continue
         corpo.append(' '.join(linhas))
 
@@ -157,5 +169,5 @@ def analisar(legenda):
     return dict(
         titulo=titulo, autor=autor, titulo_automatico=titulo_automatico, tipo=tipo, cats=cats,
         emoji=EMOJI_CATEGORIA[principal], gancho=gancho, texto=corpo, gosta=gosta,
-        pergunta=pergunta, nota=' · '.join(notas) or None,
+        pergunta=pergunta, nota=' · '.join(observacoes) or None, notas=notas or None,
     )
