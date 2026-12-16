@@ -50,7 +50,7 @@ for n in sorted(carregar('resenhas.json'), key=lambda x: x['data'], reverse=True
         cats=n['cats'], tags=n.get('gosta') or [], gancho=n['gancho'], tipo=n.get('tipo') or 'Resenha',
         dia=d, mes=MESES[int(m) - 1], data_txt=f"{int(d)} de {MESES[int(m)-1]}. {a}",
         capa=None, imagem=n.get('imagem'), nota=None, ficha=None, citacao=None, paragrafos=n['texto'],
-        pergunta=n.get('pergunta'), obs=n.get('nota'), post=n.get('post'),
+        pergunta=n.get('pergunta'), obs=n.get('nota'), post=n.get('post'), notas=n.get('notas'),
         extra=(n['primeiras_impressoes'], 'Primeiras impressões (reel)') if n.get('primeiras_impressoes') else None,
         nova=True))
 
@@ -59,7 +59,8 @@ for v in carregar('acervo.json'):
         url=f"resenha-livro{v['num']}.html", titulo=v['titulo'], autor=v.get('autor'), emoji=v['emoji'],
         cats=v['cats'], tags=[], gancho=v['gancho'], tipo='Acervo', dia=None, mes=None, data_txt=None,
         capa=v['capa'], imagem=None, nota=v['nota'], ficha=v['ficha'], citacao=v['citacao'],
-        paragrafos=v['paragrafos'], pergunta=None, obs=None, post=None, extra=None, nova=False, num=v['num']))
+        paragrafos=v['paragrafos'], pergunta=None, obs=None, post=None, extra=None, nova=False, num=v['num'],
+        notas=v.get('notas')))
 
 # tags que mais aparecem (para a nuvem)
 contagem = {}
@@ -74,8 +75,61 @@ def mil(n):
     return f"{n/1000:.1f} mil".replace('.', ',') if n >= 1000 else str(n)
 
 
-def estrelas(n):
-    return f'<span class="stars" role="img" aria-label="Nota {n} de 5">{"★" * n}{"☆" * (5 - n)}</span>'
+NOTAS = [('escrita', '☕', 'Escrita'), ('diversao', '🍿', 'Diversão'), ('coracao', '🍫', 'Coração')]
+
+
+def icones(n, icone='☕'):
+    n = max(0, min(5, int(n)))
+    return ''.join(f'<i class="cheia">{icone}</i>' for _ in range(n)) + \
+        ''.join(f'<i class="vazia">{icone}</i>' for _ in range(5 - n))
+
+
+def xicaras(n, rotulo='Nota da Giu'):
+    return f'<span class="xicaras" role="img" aria-label="{rotulo}: {n} de 5">{icones(n)}</span>'
+
+
+def notas_validas(r):
+    ns = r.get('notas') or {}
+    return {k: int(ns[k]) for k, _, _ in NOTAS if isinstance(ns.get(k), (int, float)) and 0 <= ns[k] <= 5} or None
+
+
+def notas_mini(r):
+    """Notas compactas para os cards."""
+    ns = notas_validas(r)
+    if ns:
+        partes = ''.join(f'<span>{ic}<b>{ns[k]}</b></span>' for k, ic, _ in NOTAS if k in ns)
+        desc = ', '.join(f'{rot} {ns[k]}' for k, _, rot in NOTAS if k in ns)
+        return f'<span class="notas-mini" role="img" aria-label="Notas da Giu: {desc}, de 5">{partes}</span>'
+    if r.get('nota'):
+        return xicaras(r['nota'])
+    return ''
+
+
+def boletim(r):
+    """Quadro de notas da página da resenha."""
+    ns = notas_validas(r)
+    if ns:
+        linhas = ''.join(f'''<div class="nota-linha"><span class="nota-rotulo">{ic} {rot}</span>
+                            <span class="xicaras" role="img" aria-label="{rot}: {ns[k]} de 5">{icones(ns[k], ic)}</span><b>{ns[k]}/5</b></div>'''
+                         for k, ic, rot in NOTAS if k in ns)
+    elif r.get('nota'):
+        linhas = f'''<div class="nota-linha"><span class="nota-rotulo">☕ Nota geral</span>
+                            {xicaras(r['nota'])}<b>{r['nota']}/5</b></div>'''
+    else:
+        return ''
+    return f'<div class="boletim"><span class="boletim-titulo">As notas da Giu</span>{linhas}</div>'
+
+
+def tempo_leitura(r):
+    texto = ' '.join([r.get('citacao') or ''] + list(r['paragrafos']))
+    palavras = len(re.sub(r'<[^>]+>', ' ', texto).split())
+    minutos = max(1, round(palavras / 200))
+    bebida = 'dá um espresso' if minutos <= 2 else 'dá um cafezinho' if minutos <= 5 else 'pega um cappuccino'
+    return f'☕ {minutos} min de leitura · {bebida}'
+
+
+def livro3d(img):
+    return f'<span class="livro3d">{img}</span>'
 
 
 def head(root, titulo, desc):
@@ -96,6 +150,7 @@ def head(root, titulo, desc):
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{root}css/style.css">
+    <script src="{root}js/tema.js"></script>
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -113,6 +168,7 @@ def cabecalho(root, ativo):
             <a href="{root}index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
                 <span class="logo-text">Café Pipoca &amp; Chocolate</span>
             </a>
+            <button class="tema-btn" type="button" aria-pressed="false" aria-label="Modo sessão da meia-noite" title="Sessão da meia-noite">🌙</button>
             <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
             <nav class="nav" id="nav" aria-label="Principal">
                 <ul>
@@ -205,7 +261,7 @@ def ingresso(r, root='./'):
     else:
         capa = ''
     por = f'<p class="por">por {esc(r["autor"])}</p>' if r['autor'] else ''
-    nota = estrelas(r['nota']) if r['nota'] else ''
+    nota = notas_mini(r)
     etqs = f'<span class="etiqueta tipo">{r["tipo"]}</span>' + ''.join(f'<span class="etiqueta">{c}</span>' for c in r['cats'] if c != 'Lendo agora')
     return f'''<a class="ingresso" href="{root}{r["url"]}" data-cats="{cats}" data-tags="{tags}">
                 <div class="canhoto" aria-hidden="true">{canhoto}</div>
@@ -238,13 +294,13 @@ for idx, r in enumerate(ordem):
     if r['imagem']:
         arte = f'<img class="capa foto-post" src="./{r["imagem"]}" alt="Foto do post sobre {esc(r["titulo"])}">'
     elif r['capa']:
-        arte = f'<img class="capa" src="./images/{r["capa"]}" alt="Capa de {esc(r["titulo"])}">'
+        arte = livro3d(f'<img src="./images/{r["capa"]}" alt="Capa de {esc(r["titulo"])}">')
     else:
         arte = f'<div class="arte-emoji" aria-hidden="true">{r["emoji"]}</div>'
     etqs = f'<span class="etiqueta tipo">{r["tipo"]}</span>' + ''.join(f'<a class="etiqueta" href="./resenhas.html?cat={CAT_SLUG[c]}" style="text-decoration:none">{c}</a>' for c in r['cats'])
     por = f'<p class="por">por <strong>{esc(r["autor"])}</strong></p>' if r['autor'] else ''
     data = f'<p class="por">Publicada em {r["data_txt"]}</p>' if r['data_txt'] else ''
-    nota = estrelas(r['nota']) if r['nota'] else ''
+    nota = f'<p class="por tempo">{tempo_leitura(r)}</p>' + boletim(r)
 
     corpo = []
     if r['citacao']:
@@ -279,6 +335,7 @@ for idx, r in enumerate(ordem):
     emb = f'<section class="embed-post" aria-label="Post no Instagram">{embed(r["post"])}</section>' if r['post'] else ''
     html_ = f'''
     <main id="conteudo">
+        <div class="pipoca-progresso" aria-hidden="true"><div class="pipoca-barra"><span class="pipoca-ponta">🍿</span></div></div>
         <section class="resenha-topo">
             <div class="container">
                 <a class="voltar" href="./resenhas.html">← Todas as resenhas</a>
@@ -359,9 +416,9 @@ dest = novas[0]
 grade = ''.join(ingresso(r) for r in novas[1:7])
 nuvem = ''.join(f'<a class="chip" href="./resenhas.html?tag={slug(t)}">🤎 {esc(t)}</a>' for t in TAGS_NUVEM)
 acervo = ''.join(f'''<a class="capa-card" href="./{r["url"]}">
-                    <img src="./images/{r["capa"]}" alt="" loading="lazy">
+                    {livro3d(f'<img src="./images/{r["capa"]}" alt="" loading="lazy">')}
                     <h3>{esc(r["titulo"])}</h3>
-                    {estrelas(r["nota"])}
+                    {xicaras(r["nota"])}
                 </a>''' for r in reversed(velhas))
 embeds = ''.join(f'<div>{embed(r["post"])}</div>' for r in novas[:3])
 
@@ -409,7 +466,7 @@ pagina('index.html', './', 'Café, Pipoca & Chocolate | Histórias em Cartaz',
                     <p>As resenhas mais fresquinhas, direto do Instagram para cá. Pega a pipoca e escolhe a sua sessão.</p>
                 </div>
 
-                <a class="destaque revelar" href="./{dest["url"]}" style="text-decoration:none;color:inherit">
+                <a class="destaque revelar" href="./{dest["url"]}">
                     <div class="destaque-arte">
                         <span class="carimbo">Estreia</span>
                         {(f'<img class="destaque-foto" src="./{dest["imagem"]}" alt="">' if dest.get("imagem") else f'<span class="emoji-gigante" aria-hidden="true">{dest["emoji"]}</span>')}
@@ -636,7 +693,7 @@ pagina('contato.html', './', 'Contato | Café Pipoca & Chocolate',
 def pagina_autor(a):
     root = '../../'
     cards = ''.join(f'''<a class="capa-card" href="{o['url']}" target="_blank" rel="noopener noreferrer">
-                    <img src="{root}images/{o['imagem']}" alt="" loading="lazy"><h3>{o['titulo']}</h3><small>Ver na Amazon ↗</small></a>''' for o in a['obras'])
+                    {livro3d(f'<img src="{root}images/{o["imagem"]}" alt="" loading="lazy">')}<h3>{o['titulo']}</h3><small>Ver na Amazon ↗</small></a>''' for o in a['obras'])
     rs = [r for r in resenhas if r['autor'] and a['filtro'] in r['autor']]
     resenhas_html = ''
     if rs:

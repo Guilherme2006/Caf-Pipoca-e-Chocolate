@@ -15,6 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/style.css">
+    <script src="../../js/tema.js"></script>
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -24,6 +25,7 @@
             <a href="../../index.html" class="logo-ribbon" aria-label="Café Pipoca &amp; Chocolate, página inicial">
                 <span class="logo-text">Café Pipoca &amp; Chocolate</span>
             </a>
+            <button class="tema-btn" type="button" aria-pressed="false" aria-label="Modo sessão da meia-noite" title="Sessão da meia-noite">🌙</button>
             <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
             <nav class="nav" id="nav" aria-label="Principal">
                 <ul>
@@ -47,9 +49,9 @@
         <section class="secao"><div class="container">
             <div class="cabeca-secao"><div><span class="sobretitulo">para colocar na lista</span><h2>Obras</h2></div></div>
             <div class="obras"><a class="capa-card" href="https://www.amazon.com.br/voc%C3%AA-Libertinos-Portuguese-Silvana-Barbosa/dp/1520162049/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=O3NY5JJYW1C2&dib=eyJ2IjoiMSJ9.DmRwn9rE7WfgNTVg-7X3TV8nkZhkAVGMvt6zDUZb8QnGjHj071QN20LucGBJIEps.9spB9l1e2NQBsy7H0xWR5ZuEVcB_UH3vuFnF_2uTL1I&dib_tag=se&keywords=por+voce+silvana&qid=1726407282&sprefix=por+voce+silvana%2Caps%2C172&sr=8-1&ufe=app_do%3Aamzn1.fos.a492fd4a-f54d-4e8d-8c31-35e0a04ce61e" target="_blank" rel="noopener noreferrer">
-                    <img src="../../images/por-você.jpg" alt="" loading="lazy"><h3>Por Você</h3><small>Ver na Amazon ↗</small></a><a class="capa-card" href="https://www.amazon.com.br/Ou%C3%A7a-meu-cora%C3%A7%C3%A3o-Libertinos-Livro-ebook/dp/B07HFM87G3/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=3G0J6LETZJ5G2&dib=eyJ2IjoiMSJ9.SlCCD8CCEgHm889g96onxA.l3iHiy3EwTRvSc8zFegm_OkOdyYnyZqhlWZSbhM4sh8&dib_tag=se&keywords=ou%C3%A7a+meu+cora%C3%A7%C3%A3o+silvana&qid=1726407392&sprefix=ou%C3%A7a+meu+cora%C3%A7ao+silvana%2Caps%2C205&sr=8-1" target="_blank" rel="noopener noreferrer">
-                    <img src="../../images/ouça-meu-coração.jpg" alt="" loading="lazy"><h3>Ouça Meu Coração</h3><small>Ver na Amazon ↗</small></a><a class="capa-card" href="https://www.amazon.com.br/Somente-teus-bra%C3%A7os-Libertinos-Livro-ebook/dp/B06XZBW5HX/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=8VBJOPOK6ZTU&dib=eyJ2IjoiMSJ9.2zOC4Igd3ZIrAlVkcfNevmYVtK5eY0EueKjqunA2eZHGjHj071QN20LucGBJIEps.evgzZbU-s15LWyOsUtoE6mzGMW5R89-9SM-Amf3w7tE&dib_tag=se&keywords=Somente+Em+Teus+Bra%C3%A7os&qid=1726407877&sprefix=somente+em+teus+bra%C3%A7os%2Caps%2C298&sr=8-1" target="_blank" rel="noopener noreferrer">
-                    <img src="../../images/somente-em-teus-braços.jpg" alt="" loading="lazy"><h3>Somente Em Teus Braços</h3><small>Ver na Amazon ↗</small></a></div>
+                    <span class="livro3d"><img src="../../images/por-você.jpg" alt="" loading="lazy"></span><h3>Por Você</h3><small>Ver na Amazon ↗</small></a><a class="capa-card" href="https://www.amazon.com.br/Ou%C3%A7a-meu-cora%C3%A7%C3%A3o-Libertinos-Livro-ebook/dp/B07HFM87G3/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=3G0J6LETZJ5G2&dib=eyJ2IjoiMSJ9.SlCCD8CCEgHm889g96onxA.l3iHiy3EwTRvSc8zFegm_OkOdyYnyZqhlWZSbhM4sh8&dib_tag=se&keywords=ou%C3%A7a+meu+cora%C3%A7%C3%A3o+silvana&qid=1726407392&sprefix=ou%C3%A7a+meu+cora%C3%A7ao+silvana%2Caps%2C205&sr=8-1" target="_blank" rel="noopener noreferrer">
+                    <span class="livro3d"><img src="../../images/ouça-meu-coração.jpg" alt="" loading="lazy"></span><h3>Ouça Meu Coração</h3><small>Ver na Amazon ↗</small></a><a class="capa-card" href="https://www.amazon.com.br/Somente-teus-bra%C3%A7os-Libertinos-Livro-ebook/dp/B06XZBW5HX/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=8VBJOPOK6ZTU&dib=eyJ2IjoiMSJ9.2zOC4Igd3ZIrAlVkcfNevmYVtK5eY0EueKjqunA2eZHGjHj071QN20LucGBJIEps.evgzZbU-s15LWyOsUtoE6mzGMW5R89-9SM-Amf3w7tE&dib_tag=se&keywords=Somente+Em+Teus+Bra%C3%A7os&qid=1726407877&sprefix=somente+em+teus+bra%C3%A7os%2Caps%2C298&sr=8-1" target="_blank" rel="noopener noreferrer">
+                    <span class="livro3d"><img src="../../images/somente-em-teus-braços.jpg" alt="" loading="lazy"></span><h3>Somente Em Teus Braços</h3><small>Ver na Amazon ↗</small></a></div>
         </div></section>
         <section class="secao secao-clara"><div class="container">
             <div class="cabeca-secao"><div><span class="sobretitulo">já passou por aqui</span><h2>Resenhas no blog</h2></div></div>
@@ -59,7 +61,7 @@
                     <img class="ingresso-capa" src="../../images/um-paraiso-para-dante.png" alt="" loading="lazy">
                     <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
                     <h3>Um Paraíso para Dante</h3>
-                    <p class="por">por Silvana Barbosa</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="por">por Silvana Barbosa</p><span class="xicaras" role="img" aria-label="Nota da Giu: 5 de 5"><i class="cheia">☕</i><i class="cheia">☕</i><i class="cheia">☕</i><i class="cheia">☕</i><i class="cheia">☕</i></span>
                     <p class="gancho">“Uma família. Filhos. O amor incondicional deles. Ele compreendia Caitlin. Era tudo o que ele também queria. Não…”</p>
                     <span class="ler">Ler resenha</span>
                 </div>
@@ -69,7 +71,7 @@
                     <img class="ingresso-capa" src="../../images/para-casar-com-um-capitao.jpg" alt="" loading="lazy">
                     <div class="etiquetas"><span class="etiqueta tipo">Acervo</span><span class="etiqueta">Romance</span><span class="etiqueta">Nacionais</span></div>
                     <h3>Para Casar com um Capitão</h3>
-                    <p class="por">por Silvana Barbosa</p><span class="stars" role="img" aria-label="Nota 5 de 5">★★★★★</span>
+                    <p class="por">por Silvana Barbosa</p><span class="xicaras" role="img" aria-label="Nota da Giu: 5 de 5"><i class="cheia">☕</i><i class="cheia">☕</i><i class="cheia">☕</i><i class="cheia">☕</i><i class="cheia">☕</i></span>
                     <p class="gancho">“Isso mesmo. Um bom marido. O seu marido. E o mais apaixonado dos homens. Eu te amo, Stephie. - Alexander encostou…”</p>
                     <span class="ler">Ler resenha</span>
                 </div>

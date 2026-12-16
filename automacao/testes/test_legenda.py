@@ -73,3 +73,14 @@ def test_lendo_agora():
 def test_post_que_nao_e_resenha_e_ignorado():
     assert analisar(OUTRO) is None
     assert analisar('') is None
+
+
+def test_notas_cpc_na_legenda():
+    legenda = COM_TITULO.replace("✍️ Autora: Mary Shelley", "✍️ Autora: Mary Shelley\n☕ Escrita: 5\n🍿 Diversão: 3/5\n🍫 Coração: 4")
+    r = analisar(legenda)
+    assert r['notas'] == {'escrita': 5, 'diversao': 3, 'coracao': 4}
+    assert not any('Escrita' in p for p in r['texto'])
+
+
+def test_sem_notas():
+    assert analisar(RESENHA)['notas'] is None

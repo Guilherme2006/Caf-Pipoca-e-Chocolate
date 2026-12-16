@@ -144,7 +144,7 @@ def main():
             slug=s, data=data.strftime('%Y-%m-%d'), post=codigo,
             titulo=info['titulo'], autor=info['autor'], tipo=info['tipo'], cats=info['cats'],
             emoji=info['emoji'], gancho=info['gancho'], texto=info['texto'], gosta=info['gosta'],
-            pergunta=info['pergunta'], nota=info['nota'], primeiras_impressoes=None,
+            pergunta=info['pergunta'], nota=info['nota'], notas=info['notas'], primeiras_impressoes=None,
             imagem=baixar_foto(m, codigo), origem='instagram',
             titulo_automatico=info['titulo_automatico'],
         )
