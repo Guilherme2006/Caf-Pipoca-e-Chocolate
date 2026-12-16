@@ -55,6 +55,18 @@ Se algo do Instagram ou do formulário não carregar, aperte **F12 → Console**
 mensagem com "Content Security Policy". Ela diz qual endereço foi bloqueado: é só incluir esse
 endereço na linha `Content-Security-Policy` do arquivo `_headers`.
 
+### 4b. Ligar as reações ☕🍿🍫 e a enquete (opcional)
+As reações e a enquete precisam de um armazenamento pequeno (grátis) no Cloudflare, o **KV**.
+1. No painel, abra **Storage & databases → Workers KV** e clique em **Create** (nome: `cpc-reacoes`).
+2. Copie o **ID** que aparece (um código grande).
+3. No GitHub, abra `wrangler.jsonc`, apague as barras `//` da linha do `kv_namespaces`
+   e troque `COLE_O_ID_AQUI` pelo ID copiado. Salve.
+4. Em 1 ou 2 minutos as reações aparecem no fim das resenhas.
+
+Proteções que já estão no código: só aceita pedidos vindos do próprio site, valida tudo o que chega
+e permite 1 reação por pessoa por resenha por dia e 1 voto por pessoa por enquete. O IP do visitante
+nunca é guardado, só um código embaralhado dele.
+
 ### 5. (Opcional) Domínio próprio
 Se tiver um domínio (ex.: `cafepipocaechocolate.com.br`): no projeto, abra **Settings → Domains & Routes →
 Add → Custom domain** e siga as instruções. Pelo Cloudflare, o certificado HTTPS é automático.

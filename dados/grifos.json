@@ -1,0 +1,80 @@
+[
+  {
+    "texto": "Há coisas que não se pode fazer junto sem acabar gostando um do outro, e derrubar um trasgo montanhês de quase quatro metros de altura é uma dessas coisas",
+    "livro": "Harry Potter e a Pedra Filosofal",
+    "autor": "J. K. Rowling",
+    "resenha": "resenha-livro1.html"
+  },
+  {
+    "texto": "– São as nossas escolhas, Harry, que revelam quem realmente somos, muito mais do que as nossas qualidades.",
+    "livro": "Harry Potter e a Câmara Secreta",
+    "autor": "J. K. Rowling",
+    "resenha": "resenha-livro2.html"
+  },
+  {
+    "texto": "Nunca mais tinha conseguido sonhar com ela, mas nesses dias voltei a revê-la nos sonhos. Fiquei perto da morte e consegui sonhar com ela. E nos sonhos ela dizia para não desistir. Por isso eu decidi morrer lá fora, por ela.",
+    "livro": "Luz Latente sobre o Subterrâneo dos Anti-Humanos — Vol. 1",
+    "autor": "Everton Gullar",
+    "resenha": "resenha-livro3.html"
+  },
+  {
+    "texto": "Ele era o mais belo entre todos os homens. Arrancava suspiros até das mais sérias e comprometidas. Lena não conseguia desviar o olhar, como todas as demais mulheres ali.",
+    "livro": "Cuidado com o que Vem das Águas",
+    "autor": "Josy Souza",
+    "resenha": "resenha-livro4.html"
+  },
+  {
+    "texto": "Se a vida lhe negar um sonho, seja forte o suficiente para lhe negar uma lágrima.",
+    "livro": "O Poderoso Chefão",
+    "autor": "Mario Puzo",
+    "resenha": "resenha-livro5.html"
+  },
+  {
+    "texto": "Aqueles que nos amam nunca nos deixam de verdade.",
+    "livro": "Harry Potter e o Prisioneiro de Azkaban",
+    "autor": "J. K. Rowling",
+    "resenha": "resenha-livro6.html"
+  },
+  {
+    "texto": "-Às pessoas que olham para as estrelas e desejam, Rhys. -Às estrelas que ouvem e aos sonhos que são atendidos.",
+    "livro": "Corte de Névoa e Fúria",
+    "autor": "Sarah J. Maas",
+    "resenha": "resenha-livro7.html"
+  },
+  {
+    "texto": "Uma família. Filhos. O amor incondicional deles. Ele compreendia Caitlin. Era tudo o que ele também queria. Não imediatamente, mas... agora que ela falava sobre isso... Parecia bom demais!",
+    "livro": "Um Paraíso para Dante",
+    "autor": "Silvana Barbosa",
+    "resenha": "resenha-livro8.html"
+  },
+  {
+    "texto": "-Isso mesmo. Um bom marido. O seu marido. E o mais apaixonado dos homens. Eu te amo, Stephie. - Alexander encostou sua testa na de Stephanie. - Por favor, me aceite. Nem que seja para ter oportunidade de se vingar e puxar minha orelha todos os dias.",
+    "livro": "Para Casar com um Capitão",
+    "autor": "Silvana Barbosa",
+    "resenha": "resenha-livro9.html"
+  },
+  {
+    "texto": "À força de tanto ler e imaginar, fui me distanciando da realidade ao ponto de já não poder distinguir em que dimensão vivo",
+    "livro": "Dom Quixote",
+    "autor": "Miguel de Cervantes",
+    "resenha": "resenha-livro10.html"
+  },
+  {
+    "texto": "Sempre considerei a morte como um tipo de boas-vindas pacífico; uma cantiga doce e triste que me atrairia para o que quer que esperasse depois.",
+    "livro": "Corte de Asas e Ruína",
+    "autor": "Sarah J. Maas",
+    "resenha": "resenha-livro11.html"
+  },
+  {
+    "texto": "Bom. Ela precisa saber... não há cavaleiros brancos aqui. Apenas monstros. E eu sou o pior",
+    "livro": "O Rei da Terra do Nunca",
+    "autor": "Nikki St. Crowe",
+    "resenha": "resenha-livro12.html"
+  },
+  {
+    "texto": "O que você vai ler às vezes terá um gosto tão ruim que terá vontade de cuspir. Mas vai engolir essas palavras a ponto de elas fazerem parte de você, das suas vísceras, a ponto de elas te machucarem. E mesmo com esse meu aviso generoso... Vai continuar ingerindo minhas palavras, porque este é você. Humano. Curioso. Pode continuar.",
+    "livro": "Verity",
+    "autor": "Colleen Hoover",
+    "resenha": "resenha-livro13.html"
+  }
+]

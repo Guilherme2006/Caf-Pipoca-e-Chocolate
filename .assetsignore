@@ -11,3 +11,7 @@ dados/
 __pycache__/
 .pytest_cache/
 node_modules/
+worker/
+package.json
+package-lock.json
+.wrangler/

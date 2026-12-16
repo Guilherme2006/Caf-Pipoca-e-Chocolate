@@ -1,0 +1,95 @@
+[
+  {
+    "nome": "Enemies to lovers",
+    "emoji": "⚔️💕",
+    "explicacao": "Os protagonistas começam se detestando (ou fingindo que se detestam) e, entre farpas e provocações, acabam se apaixonando.",
+    "chaves": [
+      "enemies to lovers"
+    ]
+  },
+  {
+    "nome": "Slow burn",
+    "emoji": "🔥",
+    "explicacao": "O romance acontece devagarinho, com muita tensão antes do primeiro beijo. A espera faz parte da graça.",
+    "chaves": [
+      "slow burn"
+    ]
+  },
+  {
+    "nome": "Segunda chance",
+    "emoji": "🔁",
+    "explicacao": "Pessoas que já se amaram (ou quase) se reencontram e têm uma nova oportunidade de dar certo.",
+    "chaves": [
+      "segunda chance",
+      "segundas chances",
+      "segundas oportunidades"
+    ]
+  },
+  {
+    "nome": "Friends to lovers",
+    "emoji": "🤝💕",
+    "explicacao": "A amizade vira algo mais: o amor nasce da convivência e da cumplicidade.",
+    "chaves": [
+      "amizade que se transforma"
+    ]
+  },
+  {
+    "nome": "Mocinho arrogante (mas vulnerável)",
+    "emoji": "😏",
+    "explicacao": "Ele parece ter tudo e se acha demais, mas por trás da pose existe alguém inseguro e cheio de feridas.",
+    "chaves": [
+      "mocinho arrogante"
+    ]
+  },
+  {
+    "nome": "Romance universitário",
+    "emoji": "🎓",
+    "explicacao": "Faculdade, festas, provas e paixões: o amor no meio da vida acadêmica.",
+    "chaves": [
+      "universit"
+    ]
+  },
+  {
+    "nome": "Cozy romance",
+    "emoji": "☕",
+    "explicacao": "Histórias aconchegantes, sem grandes tragédias, para ler debaixo da coberta com uma bebida quente.",
+    "chaves": [
+      "cozy"
+    ]
+  },
+  {
+    "nome": "Cidade pequena",
+    "emoji": "🏡",
+    "explicacao": "Todo mundo se conhece, fofoca corre rápido e o cenário vira quase um personagem.",
+    "chaves": [
+      "cidade pequena",
+      "cidades pequenas"
+    ]
+  },
+  {
+    "nome": "Escolhida(o) com poderes",
+    "emoji": "✨",
+    "explicacao": "Alguém comum descobre um poder extraordinário e precisa aprender a lidar com ele enquanto o mundo desmorona.",
+    "chaves": [
+      "poderes extraordinários"
+    ]
+  },
+  {
+    "nome": "Fantasia sombria",
+    "emoji": "🌑",
+    "explicacao": "Magia com atmosfera pesada, perigos reais e personagens moralmente cinzentos.",
+    "chaves": [
+      "fantasia sombria",
+      "mundos sombrios"
+    ]
+  },
+  {
+    "nome": "Saga familiar",
+    "emoji": "👵",
+    "explicacao": "Histórias que atravessam gerações de uma mesma família, com heranças, segredos e recomeços.",
+    "chaves": [
+      "sagas familiares",
+      "ancestralidade"
+    ]
+  }
+]

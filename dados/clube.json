@@ -1,0 +1,22 @@
+{
+  "leitura_do_mes": null,
+  "_ajuda": "leitura_do_mes: {\"titulo\": \"...\", \"autor\": \"...\", \"inicio\": \"2027-01-05\", \"fim\": \"2027-01-31\", \"link_grupo\": \"https://chat.whatsapp.com/...\"}",
+  "parceiras": [
+    {
+      "perfil": "fabulosalcde_jacke",
+      "descricao": "Leituras coletivas de romances e nacionais"
+    },
+    {
+      "perfil": "leituracomchocolate",
+      "descricao": "Leituras coletivas com muito chocolate"
+    },
+    {
+      "perfil": "classicos_paraler",
+      "descricao": "Leituras coletivas de clássicos"
+    },
+    {
+      "perfil": "afraternidadedeescritores",
+      "descricao": "Livro viajante entre leitores"
+    }
+  ]
+}

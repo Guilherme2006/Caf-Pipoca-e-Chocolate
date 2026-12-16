@@ -199,6 +199,155 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+    const lerGuardado = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const api = async (caminho, corpo) => {
+        const r = await fetch(caminho, corpo ? {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
+        } : {});
+        if (!r.ok) throw r;
+        return r.json();
+    };
+
+    /* Reações ☕🍿🍫 nas resenhas (só aparecem se a API estiver ligada) */
+    const blocoReacoes = document.querySelector('.reacoes');
+    if (blocoReacoes) {
+        const slug = blocoReacoes.dataset.slug;
+        const botoes = [...blocoReacoes.querySelectorAll('[data-reacao]')];
+        const minha = () => lerGuardado(`cpc-reacao-${slug}`);
+        const mostrar = (cont) => {
+            botoes.forEach((b) => {
+                b.querySelector('b').textContent = cont[b.dataset.reacao] ?? 0;
+                b.setAttribute('aria-pressed', b.dataset.reacao === minha());
+                b.disabled = !!minha();
+            });
+        };
+        api(`/api/reacoes?slug=${encodeURIComponent(slug)}`).then((cont) => {
+            blocoReacoes.hidden = false;
+            mostrar(cont);
+            botoes.forEach((b) => b.addEventListener('click', async () => {
+                const box = b.getBoundingClientRect();
+                estourar(box.left + box.width / 2, box.top);
+                guardar(`cpc-reacao-${slug}`, b.dataset.reacao);
+                try { mostrar(await api('/api/reacoes', { slug, reacao: b.dataset.reacao })); } catch (e) { mostrar(cont); }
+            }));
+        }).catch(() => { /* API desligada: a seção continua escondida */ });
+    }
+
+    /* Enquete */
+    const enquete = document.querySelector('.enquete');
+    if (enquete) {
+        const secao = enquete.closest('.enquete-secao');
+        const id = enquete.dataset.enquete;
+        const info = secao.querySelector('.enquete-info');
+        const opcoes = [...enquete.querySelectorAll('.opcao')];
+        let jaVotou = false;
+        const resultado = (votos) => {
+            const total = votos.reduce((a, b) => a + b, 0) || 1;
+            opcoes.forEach((o, i) => {
+                const pct = Math.round((votos[i] || 0) * 100 / total);
+                o.querySelector('.opcao-barra').style.width = `${pct}%`;
+                o.querySelector('.opcao-pct').textContent = `${pct}%`;
+                o.disabled = true;
+                o.classList.toggle('escolhida', lerGuardado(`cpc-voto-${id}`) === String(i));
+            });
+            enquete.classList.add('votada');
+            const n = votos.reduce((a, b) => a + b, 0);
+            info.textContent = `${n} ${n === 1 ? 'voto' : 'votos'} até agora. ${jaVotou ? 'Seu voto já estava contado, ' : ''}Obrigada por votar! 🖤`;
+        };
+        api('/api/enquete').then((d) => {
+            if (d.id !== id) return;
+            secao.hidden = false;
+            if (lerGuardado(`cpc-voto-${id}`) !== null) { resultado(d.votos); return; }
+            opcoes.forEach((o) => o.addEventListener('click', async () => {
+                guardar(`cpc-voto-${id}`, o.dataset.opcao);
+                try { resultado((await api('/api/enquete', { id, opcao: Number(o.dataset.opcao) })).votos); } catch (e) { jaVotou = e && e.status === 429; resultado(d.votos); }
+            }));
+        }).catch(() => { /* API desligada: enquete escondida */ });
+    }
+
+    /* Copiar chave Pix */
+    document.querySelectorAll('.copiar-pix').forEach((b) => b.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(b.dataset.pix);
+            b.textContent = '✅ Chave Pix copiada!';
+        } catch (e) {
+            b.textContent = `Pix: ${b.dataset.pix}`;
+        }
+    }));
+
+    /* Contato: já escolhe o assunto vindo do link (?assunto=...) */
+    const assunto = document.getElementById('assunto');
+    const pedido = new URLSearchParams(location.search).get('assunto');
+    if (assunto && pedido) {
+        const op = [...assunto.options].find((o) => o.text === pedido);
+        if (op) assunto.value = op.value;
+    }
+
+    /* Chuva (pipoca no easter egg, neve de pipoca no Natal, morcegos no Halloween) */
+    const chover = (icones, quantidade, { continuo = false, classe = '' } = {}) => {
+        const camada = document.createElement('div');
+        camada.className = `chuva ${classe}`;
+        camada.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < quantidade; i++) {
+            const g = document.createElement('span');
+            g.textContent = icones[i % icones.length];
+            g.style.left = `${Math.random() * 100}%`;
+            g.style.fontSize = `${14 + Math.random() * 16}px`;
+            g.style.animationDuration = `${continuo ? 9 + Math.random() * 9 : 1.6 + Math.random() * 1.6}s`;
+            g.style.animationDelay = `${continuo ? -Math.random() * 18 : Math.random() * 0.8}s`;
+            g.style.setProperty('--balanco', `${Math.round(Math.random() * 60 - 30)}px`);
+            if (continuo) g.style.animationIterationCount = 'infinite';
+            camada.appendChild(g);
+        }
+        document.body.appendChild(camada);
+        if (!continuo) setTimeout(() => camada.remove(), 4000);
+        return camada;
+    };
+
+    /* Easter egg: digite "pipoca" em qualquer lugar do site */
+    let digitado = '';
+    document.addEventListener('keydown', (e) => {
+        if (e.target.closest('input, textarea, select, [contenteditable]') || e.key.length !== 1) return;
+        digitado = (digitado + e.key.toLowerCase()).slice(-6);
+        if (digitado === 'pipoca' && !calmo) { chover(['🍿'], 70); digitado = ''; }
+    });
+
+    /* Temas da estação */
+    const hoje = new Date();
+    const md = (hoje.getMonth() + 1) * 100 + hoje.getDate();
+    const pedidoEstacao = new URLSearchParams(location.search).get('estacao');
+    const porData = (md >= 1201 || md <= 106) ? 'natal' : (md >= 1024 && md <= 1102) ? 'halloween' : '';
+    const estacao = pedidoEstacao === null ? porData : (['natal', 'halloween'].includes(pedidoEstacao) ? pedidoEstacao : '');
+    if (estacao && !calmo) {
+        const chave = `cpc-estacao-off-${hoje.getFullYear()}-${estacao}`;
+        const icones = estacao === 'natal' ? ['🍿', '❄️', '🍿', '⭐'] : ['🦇', '🎃', '🦇', '🕸️'];
+        document.documentElement.dataset.estacao = estacao;
+        let camada = lerGuardado(chave) ? null : chover(icones, 22, { continuo: true, classe: 'chuva-estacao' });
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'estacao-btn';
+        const rotulo = () => {
+            const ligado = !!camada;
+            botao.textContent = estacao === 'natal' ? (ligado ? '❄️ Desligar neve' : '❄️ Ligar neve') : (ligado ? '🦇 Desligar morcegos' : '🦇 Ligar morcegos');
+            botao.setAttribute('aria-pressed', ligado);
+        };
+        botao.addEventListener('click', () => {
+            if (camada) { camada.remove(); camada = null; guardar(chave, '1'); } else {
+                camada = chover(icones, 22, { continuo: true, classe: 'chuva-estacao' });
+                try { localStorage.removeItem(chave); } catch (e) { /* ok */ }
+            }
+            rotulo();
+        });
+        rotulo();
+        document.body.appendChild(botao);
+    }
+
+    /* "App" no celular: guarda as páginas para abrir sem internet */
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('/sw.js').catch(() => { /* sem app, tudo bem */ });
+    }
+
     /* Ano */
     document.querySelectorAll('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 });

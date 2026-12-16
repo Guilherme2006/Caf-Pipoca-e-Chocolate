@@ -1,10 +1,17 @@
-// Configuração do Cloudflare (Workers com arquivos estáticos).
+// Configuração do Cloudflare (Worker + arquivos estáticos).
 // O "name" precisa ser igual ao nome do projeto no painel do Cloudflare.
 {
   "name": "cafe-pipoca-e-chocolate",
   "compatibility_date": "2026-12-01",
+  // API das reações e da enquete (worker/index.js). Só roda em /api/*.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
+  // Para ligar as reações e a enquete, crie um KV no Cloudflare e descomente
+  // o bloco abaixo, trocando o id (veja CLOUDFLARE.md):
+  // ,"kv_namespaces": [{ "binding": "CPC_KV", "id": "COLE_O_ID_AQUI" }]
 }
